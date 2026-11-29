@@ -1,0 +1,300 @@
+PASS K0: the default-color table of this test matches style.css (every literal found)
+PASS K0 light (OS scheme light, no saved theme): the computed colors are exactly the stylesheet defaults
+PASS K0 light: loading wrote nothing to localStorage and set none of the color properties inline
+PASS K0 light: no page errors or console errors
+PASS K0 dark (OS scheme dark, no saved theme): the computed colors are exactly the stylesheet defaults
+PASS K0 dark: loading wrote nothing to localStorage and set none of the color properties inline
+PASS K0 dark: no page errors or console errors
+PASS K0 saved theme "light" over the opposite OS scheme: computed colors are the light defaults
+PASS K0 saved theme "dark" over the opposite OS scheme: computed colors are the dark defaults
+PASS K0: handleAct has no duplicate case labels and exactly one "colors"
+PASS K0: exactly one header button with the accessible name "Colors"
+PASS K0: opening the dialog shows five pickers holding the CURRENT defaults, labelled "Default #…", with every Reset disabled
+PASS K0: opening the dialog changed nothing: same computed colors, same localStorage, same inline style, no IndexedDB write, no network request
+PASS K0: closing the dialog returns focus to the Colors button
+PASS K0: no page errors or console errors
+PASS K1: ccHex accepts exactly #rrggbb (any case, normalized to lower case) and refuses all 45 other inputs (names, functions, short/long hex, whitespace, newlines, CSS payloads, full-width and unicode look-alikes, non-strings, objects)
+PASS K1: the strict record reader accepts and refuses exactly what the contract says for 43 records (valid, empty, upper-case, short hex, unknown key, wrong v, arrays, nulls, nested values, CSS payloads, __proto__, trailing text, over-long, non-strings); a refused record yields no colors at all
+PASS K1: ccSet refuses every invalid color and every unknown role (including __proto__ and constructor)
+PASS K1: after all those refusals nothing changed: same computed colors, same inline style, same localStorage, CC.rec still empty
+PASS K1 light: for 300 accents (extremes, borderline greys, the theme's own backgrounds, 280 seeded random) --accent is exact, --accent-text is exactly the documented minimal shade of the accent and has at least 4.5:1 against --bg, --panel and --raise, --on-accent has at least 4.5:1 on the accent, --sel carries the accent at the right alpha
+PASS K1 dark: for 300 accents (extremes, borderline greys, the theme's own backgrounds, 280 seeded random) --accent is exact, --accent-text is exactly the documented minimal shade of the accent and has at least 4.5:1 against --bg, --panel and --raise, --on-accent has at least 4.5:1 on the accent, --sel carries the accent at the right alpha
+PASS K1: after the generated runs a reset leaves no color property inline
+PASS K1: no page errors or console errors
+PASS K2 start: every color property is the custom value or the light default, as expected
+PASS K2 start: localStorage "ps-colors" is exactly absent
+PASS K2 start: exactly the properties of the customised roles are set inline (no others)
+PASS K2 accent set: every color property is the custom value or the light default, as expected
+PASS K2 accent set: localStorage "ps-colors" is exactly {"v":1,"accent":"#2255cc"}
+PASS K2 accent set: exactly the properties of the customised roles are set inline (no others)
+PASS K2 accent set: the status line says what happened and that it was saved
+PASS K2 accent set: its row reads "Custom #2255cc" with Reset enabled; the other rows still read "Default …" with Reset disabled; Reset all is enabled
+PASS K2 accent set: the LED colors did not move (roles are independent)
+PASS K2 after setting r: every color property is the custom value or the light default, as expected
+PASS K2 after setting r: localStorage "ps-colors" is exactly {"v":1,"accent":"#2255cc","r":"#ff00ff"}
+PASS K2 after setting r: exactly the properties of the customised roles are set inline (no others)
+PASS K2 after setting g: every color property is the custom value or the light default, as expected
+PASS K2 after setting g: localStorage "ps-colors" is exactly {"v":1,"accent":"#2255cc","g":"#00ff00","r":"#ff00ff"}
+PASS K2 after setting g: exactly the properties of the customised roles are set inline (no others)
+PASS K2 after setting off: every color property is the custom value or the light default, as expected
+PASS K2 after setting off: localStorage "ps-colors" is exactly {"v":1,"accent":"#2255cc","g":"#00ff00","r":"#ff00ff","off":"#102030"}
+PASS K2 after setting off: exactly the properties of the customised roles are set inline (no others)
+PASS K2 after setting y: every color property is the custom value or the light default, as expected
+PASS K2 after setting y: localStorage "ps-colors" is exactly {"v":1,"accent":"#2255cc","g":"#00ff00","y":"#ffff00","r":"#ff00ff","off":"#102030"}
+PASS K2 after setting y: exactly the properties of the customised roles are set inline (no others)
+PASS K2 all five set: the last status names the last role and its color
+PASS K2 all five set: the inline style attribute contains only known properties; every color value is a #rrggbb or the rgba(r, g, b, a) form the contract allows
+PASS K2: setting the same color again leaves the stored record byte-identical
+PASS K2 accent overwritten: every color property is the custom value or the light default, as expected
+PASS K2 accent overwritten: localStorage "ps-colors" is exactly {"v":1,"accent":"#aa0000","g":"#00ff00","y":"#ffff00","r":"#ff00ff","off":"#102030"}
+PASS K2 accent overwritten: exactly the properties of the customised roles are set inline (no others)
+PASS K2 after resetting g: every color property is the custom value or the light default, as expected
+PASS K2 after resetting g: localStorage "ps-colors" is exactly {"v":1,"accent":"#aa0000","y":"#ffff00","r":"#ff00ff","off":"#102030"}
+PASS K2 after resetting g: exactly the properties of the customised roles are set inline (no others)
+PASS K2 reset g: focus moves to its picker (the Reset button just became disabled)
+PASS K2 reset g: the status line says so and that it was saved
+PASS K2 reset g: its row reads "Default …" and its Reset is disabled
+PASS K2 after resetting accent: every color property is the custom value or the light default, as expected
+PASS K2 after resetting accent: localStorage "ps-colors" is exactly {"v":1,"y":"#ffff00","r":"#ff00ff","off":"#102030"}
+PASS K2 after resetting accent: exactly the properties of the customised roles are set inline (no others)
+PASS K2 reset accent: focus moves to its picker (the Reset button just became disabled)
+PASS K2 reset accent: the status line says so and that it was saved
+PASS K2 reset accent: its row reads "Default …" and its Reset is disabled
+PASS K2 after Reset all colors: every color property is the custom value or the light default, as expected
+PASS K2 after Reset all colors: localStorage "ps-colors" is exactly absent
+PASS K2 after Reset all colors: exactly the properties of the customised roles are set inline (no others)
+PASS K2 Reset all: status, focus and disabled state
+PASS K2 Reset all: the pickers hold the defaults again
+PASS K2: ps-theme and an unrelated key were never touched, and no other localStorage key was created
+PASS K2: not one IndexedDB write and not one network request during all the sets and resets
+PASS K2 re-set after reset all: every color property is the custom value or the light default, as expected
+PASS K2 re-set after reset all: localStorage "ps-colors" is exactly {"v":1,"off":"#0a0b0c"}
+PASS K2 re-set after reset all: exactly the properties of the customised roles are set inline (no others)
+PASS K2 single custom reset to nothing: every color property is the custom value or the light default, as expected
+PASS K2 single custom reset to nothing: localStorage "ps-colors" is exactly absent
+PASS K2 single custom reset to nothing: exactly the properties of the customised roles are set inline (no others)
+PASS K2: with nothing customised again every Reset is disabled and the key is gone
+PASS K2: no page errors or console errors
+PASS K3 light with accent+green customised: expected state
+PASS K3 theme button to dark: theme is dark and saved as ps-theme=dark
+PASS K3 dark: the accent is re-derived against the DARK backgrounds (text contrast ≥ 4.5 on dark --bg/--panel/--raise), the green stays custom, the uncustomised LEDs switched to the dark defaults
+PASS K3 dark: the derived accent-text really changed with the theme (it is not left over from the light derivation)
+PASS K3 dark: ps-colors did not change by switching theme
+PASS K3 back to light: derived values re-derived for light again and the dark defaults are gone
+PASS K3 Reset all while dark returns exactly the dark defaults (nothing is hard-coded to the light palette)
+PASS K3 then switching to light returns the light defaults
+PASS K3 dark: resetting only the accent restores the dark accent defaults and keeps the custom unlit LED
+PASS K3 theme button: no page errors or console errors
+PASS K3 OS scheme light→dark (no saved theme): accent re-derived for dark, uncustomised LEDs follow the OS, the custom red stays
+PASS K3 OS scheme change did not write ps-theme
+PASS K3 with the dialog open, an OS scheme change updates the "Default #…" text of the uncustomised roles and leaves the custom ones alone
+PASS K3 OS scheme back to light: state follows
+PASS K3 Reset all after OS changes: light defaults, nothing inline
+PASS K3 OS scheme: no page errors or console errors
+PASS K4 prerequisite: a non-default volume (35%) is set through the real slider and saved in the session
+PASS K4 setting all five colors and the theme changed neither the volume, the slider, the mute state nor the saved session volume
+PASS K4 after reload: all five custom colors are applied on the saved dark theme
+PASS K4 after reload: the stored record and ps-theme are byte-identical to before
+PASS K4 after reload the non-default volume is intact (state, slider, element gain, saved session) while the colors are applied
+PASS K4 after reload: the library, the queue and the current position are exactly as before (colors do not touch them)
+PASS K4 after reload: the dialog shows each color as "Custom …" with its picker value and Reset enabled
+PASS K4 after reload: no stale note or status in the freshly opened dialog
+PASS K4 a second tab opened later applies the same saved colors
+PASS K4 Reset all after a reload removes the key
+PASS K4 Reset all left the non-default volume and the saved session volume alone
+PASS K4 next reload: dark defaults, no key, ps-theme and library intact
+PASS K4: no page errors or console errors
+PASS K5 refused "not JSON": the default colors are in use and no color property is set inline
+PASS K5 refused "not JSON": the page did not rewrite or remove the bad record while loading
+PASS K5 refused "not JSON": the dialog says a saved setting could not be read, offers "Reset all colors", and shows Default values
+PASS K5 refused "not JSON": nothing leaked into the object prototype
+PASS K5 refused "stored upper-case hex": the default colors are in use and no color property is set inline
+PASS K5 refused "stored upper-case hex": the page did not rewrite or remove the bad record while loading
+PASS K5 refused "stored upper-case hex": the dialog says a saved setting could not be read, offers "Reset all colors", and shows Default values
+PASS K5 refused "stored upper-case hex": nothing leaked into the object prototype
+PASS K5 refused "wrong version": the default colors are in use and no color property is set inline
+PASS K5 refused "wrong version": the page did not rewrite or remove the bad record while loading
+PASS K5 refused "wrong version": the dialog says a saved setting could not be read, offers "Reset all colors", and shows Default values
+PASS K5 refused "wrong version": nothing leaked into the object prototype
+PASS K5 refused "array": the default colors are in use and no color property is set inline
+PASS K5 refused "array": the page did not rewrite or remove the bad record while loading
+PASS K5 refused "array": the dialog says a saved setting could not be read, offers "Reset all colors", and shows Default values
+PASS K5 refused "array": nothing leaked into the object prototype
+PASS K5 refused "color name": the default colors are in use and no color property is set inline
+PASS K5 refused "color name": the page did not rewrite or remove the bad record while loading
+PASS K5 refused "color name": the dialog says a saved setting could not be read, offers "Reset all colors", and shows Default values
+PASS K5 refused "color name": nothing leaked into the object prototype
+PASS K5 refused "valid role plus an unknown key": the default colors are in use and no color property is set inline
+PASS K5 refused "valid role plus an unknown key": the page did not rewrite or remove the bad record while loading
+PASS K5 refused "valid role plus an unknown key": the dialog says a saved setting could not be read, offers "Reset all colors", and shows Default values
+PASS K5 refused "valid role plus an unknown key": nothing leaked into the object prototype
+PASS K5 refused "CSS payload in a value": the default colors are in use and no color property is set inline
+PASS K5 refused "CSS payload in a value": the page did not rewrite or remove the bad record while loading
+PASS K5 refused "CSS payload in a value": the dialog says a saved setting could not be read, offers "Reset all colors", and shows Default values
+PASS K5 refused "CSS payload in a value": nothing leaked into the object prototype
+PASS K5 refused "over 400 characters": the default colors are in use and no color property is set inline
+PASS K5 refused "over 400 characters": the page did not rewrite or remove the bad record while loading
+PASS K5 refused "over 400 characters": the dialog says a saved setting could not be read, offers "Reset all colors", and shows Default values
+PASS K5 refused "over 400 characters": nothing leaked into the object prototype
+PASS K5 refused "__proto__ key": the default colors are in use and no color property is set inline
+PASS K5 refused "__proto__ key": the page did not rewrite or remove the bad record while loading
+PASS K5 refused "__proto__ key": the dialog says a saved setting could not be read, offers "Reset all colors", and shows Default values
+PASS K5 refused "__proto__ key": nothing leaked into the object prototype
+PASS K5 refused "empty string": the default colors are in use and no color property is set inline
+PASS K5 refused "empty string": the page did not rewrite or remove the bad record while loading
+PASS K5 refused "empty string": the dialog says a saved setting could not be read, offers "Reset all colors", and shows Default values
+PASS K5 refused "empty string": nothing leaked into the object prototype
+PASS K5 refused "null literal": the default colors are in use and no color property is set inline
+PASS K5 refused "null literal": the page did not rewrite or remove the bad record while loading
+PASS K5 refused "null literal": the dialog says a saved setting could not be read, offers "Reset all colors", and shows Default values
+PASS K5 refused "null literal": nothing leaked into the object prototype
+PASS K5 refused "trailing text": the default colors are in use and no color property is set inline
+PASS K5 refused "trailing text": the page did not rewrite or remove the bad record while loading
+PASS K5 refused "trailing text": the dialog says a saved setting could not be read, offers "Reset all colors", and shows Default values
+PASS K5 refused "trailing text": nothing leaked into the object prototype
+PASS K5 refused "short hex": the default colors are in use and no color property is set inline
+PASS K5 refused "short hex": the page did not rewrite or remove the bad record while loading
+PASS K5 refused "short hex": the dialog says a saved setting could not be read, offers "Reset all colors", and shows Default values
+PASS K5 refused "short hex": nothing leaked into the object prototype
+PASS K5 refused "version as string": the default colors are in use and no color property is set inline
+PASS K5 refused "version as string": the page did not rewrite or remove the bad record while loading
+PASS K5 refused "version as string": the dialog says a saved setting could not be read, offers "Reset all colors", and shows Default values
+PASS K5 refused "version as string": nothing leaked into the object prototype
+PASS K5 refused "valid JSON padded past 400": the default colors are in use and no color property is set inline
+PASS K5 refused "valid JSON padded past 400": the page did not rewrite or remove the bad record while loading
+PASS K5 refused "valid JSON padded past 400": the dialog says a saved setting could not be read, offers "Reset all colors", and shows Default values
+PASS K5 refused "valid JSON padded past 400": nothing leaked into the object prototype
+PASS K5 refused "valid record whose only fault is length (whitespace padded past 400)": the default colors are in use and no color property is set inline
+PASS K5 refused "valid record whose only fault is length (whitespace padded past 400)": the page did not rewrite or remove the bad record while loading
+PASS K5 refused "valid record whose only fault is length (whitespace padded past 400)": the dialog says a saved setting could not be read, offers "Reset all colors", and shows Default values
+PASS K5 refused "valid record whose only fault is length (whitespace padded past 400)": nothing leaked into the object prototype
+PASS K5 choosing a color over a refused record stores a clean record with only that color (the old bad one, including its valid-looking part, is not carried over)
+PASS K5 reopening after that shows no "could not be read" note
+PASS K5 "Reset all colors" on a refused record removes it, clears the note, says it was saved and disables itself
+PASS K5 the API accepts "#ABCDEF" but normalizes it, so the STORED value is the canonical lower-case #abcdef
+PASS K5 valid "empty valid record": applied exactly
+PASS K5 valid "empty valid record": not rewritten at load
+PASS K5 valid "empty valid record": no "could not be read" note
+PASS K5 valid "keys in another order": applied exactly
+PASS K5 valid "keys in another order": not rewritten at load
+PASS K5 valid "keys in another order": no "could not be read" note
+PASS K5 valid "only the unlit LED": applied exactly
+PASS K5 valid "only the unlit LED": not rewritten at load
+PASS K5 valid "only the unlit LED": no "could not be read" note
+PASS K5 valid "all five roles": applied exactly
+PASS K5 valid "all five roles": not rewritten at load
+PASS K5 valid "all five roles": no "could not be read" note
+PASS K5 corrupt records: no page errors or console errors
+PASS K5 reads blocked at load: the app starts and is usable despite the storage fault
+PASS K5 reads blocked at load: the page loads with the default colors (it cannot know a record exists) and no page error
+PASS K5 reads blocked: the new color is applied for this visit
+PASS K5 reads blocked: the write cannot be read back, so the status says "for this visit only" and does not claim it was saved
+PASS K5 reads blocked at load: no page errors or console errors
+PASS K5 writes silently dropped: the app starts and is usable despite the storage fault
+PASS K5 dropped write: applied for this visit, nothing stored, status says visit-only
+PASS K5 dropped write: a reset is shown honestly too (defaults back; with nothing to store the removal reads back as absent, so it may say saved only because the key really is absent)
+PASS K5 writes silently dropped: no page errors or console errors
+PASS K5 quota exceeded: the app starts and is usable despite the storage fault
+PASS K5 quota error: both colors applied for this visit, status says visit-only, nothing stored
+PASS K5 quota exceeded: no page errors or console errors
+PASS K5 first write fails then works: the app starts and is usable despite the storage fault
+PASS K5 first write fails: status says visit-only
+PASS K5 next write works: status says saved, and the stored record contains BOTH colors (the unsaved one is persisted with it)
+PASS K5 first write fails then works: no page errors or console errors
+PASS K5 removal blocked: the app starts and is usable despite the storage fault
+PASS K5 removal blocked: the seeded record loads normally
+PASS K5 removal blocked: Reset all shows the defaults now, and the status says "for this visit only" (the stored record could not be removed)
+PASS K5 removal blocked: no page errors or console errors
+PASS K5 localStorage denied entirely: the app starts and is usable despite the storage fault
+PASS K5 localStorage denied entirely: the page loads with the default colors
+PASS K5 localStorage denied entirely: the color applies for this visit and the status says so
+PASS K5 localStorage denied entirely: Reset all returns the defaults
+PASS K5 localStorage denied: no page errors or console errors
+PASS K6 the backup boundary is unchanged: BACKUP.lsAllow is exactly ["ps-theme"]
+PASS K6 no database or backup format change: IndexedDB "plainsong" version 1 with stores blobs, kv, playlists, tracks; backup format "plainsong-backup" version 1 with the same four stores
+PASS K6 prerequisite: a non-default volume (35%) is set through the real slider and saved in the session
+PASS K6 the independent reader finds the saved volume 0.35 inside that backup (the session is the one place a volume lives)
+PASS K6 the backup made while all five colors were customised lists the known entries and carries no color: no "ps-colors" and none of the five custom hex values appears anywhere in the ZIP
+PASS K6 that backup's browser-storage section is exactly {"ps-theme":"dark"} and its manifest still says only ps-theme is exported
+PASS K6 the export dialog text does not mention colors
+PASS K6 the colour changes and the theme switches before the restore did not move the volume
+PASS K6 before the restore the volume is 80% (differs from the backup)
+PASS K6 before the restore: light theme, accent+green custom, LED pixels as expected
+PASS K6 restore of a backup made by this version: completed
+PASS K6 after the restore the THEME is the backup's (dark) and the browser-local colors are exactly as the person had them (same stored record, accent re-derived for dark, green kept, other LEDs follow the dark defaults)
+PASS K6 after the restore the LED canvas uses the NEW theme's colors without any other action (theme restore refreshes the meter): only the custom green and dark defaults appear, no light default, and at least one dark default is visible
+PASS K6 after the restore the volume is the backup's session volume 35% (existing session semantics), not muted, and the colors were not part of that
+PASS K6 after the restore the library is the backup's (3 songs) and nothing about colors was in it
+PASS K6 restore of the old minimal backup (no saved theme): completed, theme and colors untouched
+PASS K6 restore of the old main backup (ps-theme dark): completed, theme becomes dark, colors untouched and re-derived for dark
+PASS K6 the independent generator wrote the hostile and control archives (exit 0; every one of the 11 expected hostile ids present as REFUSE with its file, exactly 1 accept control with the expected id)
+PASS K6 prerequisite for the hostile checks: a non-empty paused state exists (queue holding the whole library (at least 3 songs), second song current, paused after real playback, position > 0, no restore/backup busy flag, DB not locked)
+PASS K6 hostile bad-pscolors-with-theme: the backup with that ps-colors variant is refused by the browser-storage allow-list and NOTHING changed (IndexedDB stores, localStorage incl. ps-colors and ps-theme, computed colors, inline style, theme, volume, song count, zero IndexedDB writes, and the in-memory queue / current track / index / paused position / view / restoring, restoreBusy and DB.lock flags)
+PASS K6 hostile bad-pscolors-only: the backup with that ps-colors variant is refused by the browser-storage allow-list and NOTHING changed (IndexedDB stores, localStorage incl. ps-colors and ps-theme, computed colors, inline style, theme, volume, song count, zero IndexedDB writes, and the in-memory queue / current track / index / paused position / view / restoring, restoreBusy and DB.lock flags)
+PASS K6 hostile bad-pscolors-accent-only: the backup with that ps-colors variant is refused by the browser-storage allow-list and NOTHING changed (IndexedDB stores, localStorage incl. ps-colors and ps-theme, computed colors, inline style, theme, volume, song count, zero IndexedDB writes, and the in-memory queue / current track / index / paused position / view / restoring, restoreBusy and DB.lock flags)
+PASS K6 hostile bad-pscolors-empty-record: the backup with that ps-colors variant is refused by the browser-storage allow-list and NOTHING changed (IndexedDB stores, localStorage incl. ps-colors and ps-theme, computed colors, inline style, theme, volume, song count, zero IndexedDB writes, and the in-memory queue / current track / index / paused position / view / restoring, restoreBusy and DB.lock flags)
+PASS K6 hostile bad-pscolors-garbage: the backup with that ps-colors variant is refused by the browser-storage allow-list and NOTHING changed (IndexedDB stores, localStorage incl. ps-colors and ps-theme, computed colors, inline style, theme, volume, song count, zero IndexedDB writes, and the in-memory queue / current track / index / paused position / view / restoring, restoreBusy and DB.lock flags)
+PASS K6 hostile bad-pscolors-empty-text: the backup with that ps-colors variant is refused by the browser-storage allow-list and NOTHING changed (IndexedDB stores, localStorage incl. ps-colors and ps-theme, computed colors, inline style, theme, volume, song count, zero IndexedDB writes, and the in-memory queue / current track / index / paused position / view / restoring, restoreBusy and DB.lock flags)
+PASS K6 hostile bad-pscolors-css-payload: the backup with that ps-colors variant is refused by the browser-storage allow-list and NOTHING changed (IndexedDB stores, localStorage incl. ps-colors and ps-theme, computed colors, inline style, theme, volume, song count, zero IndexedDB writes, and the in-memory queue / current track / index / paused position / view / restoring, restoreBusy and DB.lock flags)
+PASS K6 hostile bad-pscolors-object-value: the backup with that ps-colors variant is refused and NOTHING changed (IndexedDB stores, localStorage incl. ps-colors and ps-theme, computed colors, inline style, theme, volume, song count, zero IndexedDB writes, and the in-memory queue / current track / index / paused position / view / restoring, restoreBusy and DB.lock flags)
+PASS K6 hostile bad-pscolors-null-value: the backup with that ps-colors variant is refused and NOTHING changed (IndexedDB stores, localStorage incl. ps-colors and ps-theme, computed colors, inline style, theme, volume, song count, zero IndexedDB writes, and the in-memory queue / current track / index / paused position / view / restoring, restoreBusy and DB.lock flags)
+PASS K6 hostile bad-pscolors-uppercase-key: the backup with that ps-colors variant is refused by the browser-storage allow-list and NOTHING changed (IndexedDB stores, localStorage incl. ps-colors and ps-theme, computed colors, inline style, theme, volume, song count, zero IndexedDB writes, and the in-memory queue / current track / index / paused position / view / restoring, restoreBusy and DB.lock flags)
+PASS K6 hostile bad-pscolors-suffix-key: the backup with that ps-colors variant is refused by the browser-storage allow-list and NOTHING changed (IndexedDB stores, localStorage incl. ps-colors and ps-theme, computed colors, inline style, theme, volume, song count, zero IndexedDB writes, and the in-memory queue / current track / index / paused position / view / restoring, restoreBusy and DB.lock flags)
+PASS K6 control ok-theme-only-regenerated: the same pipeline without the colour key restores ("Library restored"), the theme becomes the archive's and the browser-local colors stay exactly as they were
+PASS K6 a second backup, after all restores and with colors still customised, again carries no color
+PASS K6: no page errors or console errors
+PASS K7 the <dialog> ITSELF is a modal dialog named "Colors" through aria-labelledby (not merely its inner form)
+PASS K7 each color picker is a native color input with exactly one visible label naming its role
+PASS K7 each picker is described by its "Default/Custom #rrggbb" text
+PASS K7 each Reset is a real button (type=button) whose accessible name says which color it resets
+PASS K7 results are announced through a polite status region; the color rows are a labelled group; ids in the page are unique
+PASS K7 closing the dialog removes the "Colors" name from the shared <dialog> (the close event is asynchronous, so allow it up to 1.5 s)
+PASS K7 another dialog opened through the shared element straight after Colors (read before any close event runs) does NOT inherit the name "Colors" or a stale aria-label
+PASS K7 opening with the keyboard puts focus on the first picker
+PASS K7 Tab order with nothing customised: accent, green, yellow, red, unlit, Close (disabled Resets are skipped)
+PASS K7 every stop reached by keyboard shows a visible focus ring (matches :focus-visible, outline style not none and width not 0)
+PASS K7 Shift+Tab moves back to the unlit picker
+PASS K7 with the accent customised, Tab from its picker reaches its Reset button
+PASS K7 Enter on Reset resets that color, announces it, and moves focus to its picker
+PASS K7 Space on Reset works the same way
+PASS K7 Escape closes the dialog, returns focus to the Colors button and removes the dialog name
+PASS K7 the focus ring colour is the derived --accent-text and has at least 3:1 contrast against the page background
+PASS K7 the dialog's primary button shows the chosen accent as its background with ≥ 4.5:1 text, for 8 accents in both themes (real computed styles of the rendered button)
+PASS K7 desktop: no page errors or console errors
+PASS K7 390x780 light: no horizontal overflow, every control inside the dialog, every target at least 24x24 CSS px, no clipped text, the dialog fits or scrolls
+PASS K7 390: no page errors or console errors
+PASS K7 320x640 dark: no horizontal overflow, every control inside the dialog, every target at least 24x24 CSS px, no clipped text, the dialog fits or scrolls
+PASS K7 320: no page errors or console errors
+PASS K8 the meter canvas is rendered and, fully lit with no custom colors, shows the light-theme LED defaults (green x6, yellow x3, red x1)
+PASS K8 after setting g: the LED canvas pixels (read WITHOUT any repaint call by the test) are ["#00ff00","#00ff00","#00ff00","#00ff00","#00ff00","#00ff00","#e2a417","#e2a417","#e2a417","#e0524f"]
+PASS K8 after setting y: the LED canvas pixels (read WITHOUT any repaint call by the test) are ["#00ff00","#00ff00","#00ff00","#00ff00","#00ff00","#00ff00","#ffff00","#ffff00","#ffff00","#e0524f"]
+PASS K8 after setting r: the LED canvas pixels (read WITHOUT any repaint call by the test) are ["#00ff00","#00ff00","#00ff00","#00ff00","#00ff00","#00ff00","#ffff00","#ffff00","#ffff00","#ff00ff"]
+PASS K8 half lit before the unlit color changes: the LED canvas pixels (read WITHOUT any repaint call by the test) are ["#00ff00","#00ff00","#00ff00","#00ff00","#00ff00","#d2d9e3","#d2d9e3","#d2d9e3","#d2d9e3","#d2d9e3"]
+PASS K8 after setting off: the LED canvas pixels (read WITHOUT any repaint call by the test) are ["#00ff00","#00ff00","#00ff00","#00ff00","#00ff00","#102030","#102030","#102030","#102030","#102030"]
+PASS K8 an accent change leaves the LED pixels alone: the LED canvas pixels (read WITHOUT any repaint call by the test) are ["#00ff00","#00ff00","#00ff00","#00ff00","#00ff00","#102030","#102030","#102030","#102030","#102030"]
+PASS K8 after resetting only green: the LED canvas pixels (read WITHOUT any repaint call by the test) are ["#2fb67c","#2fb67c","#2fb67c","#2fb67c","#2fb67c","#102030","#102030","#102030","#102030","#102030"]
+PASS K8 full again: the LED canvas pixels (read WITHOUT any repaint call by the test) are ["#2fb67c","#2fb67c","#2fb67c","#2fb67c","#2fb67c","#2fb67c","#ffff00","#ffff00","#ffff00","#ff00ff"]
+PASS K8 after Reset all: the LED canvas pixels (read WITHOUT any repaint call by the test) are ["#2fb67c","#2fb67c","#2fb67c","#2fb67c","#2fb67c","#2fb67c","#e2a417","#e2a417","#e2a417","#e0524f"]
+PASS K8 theme button to dark (nothing customised): the LED canvas pixels (read WITHOUT any repaint call by the test) are ["#3ecf8e","#3ecf8e","#3ecf8e","#3ecf8e","#3ecf8e","#3ecf8e","#f0b429","#f0b429","#f0b429","#ef5b5b"]
+PASS K8 dark with yellow customised: the LED canvas pixels (read WITHOUT any repaint call by the test) are ["#3ecf8e","#3ecf8e","#3ecf8e","#3ecf8e","#3ecf8e","#3ecf8e","#ffff00","#ffff00","#ffff00","#ef5b5b"]
+PASS K8 back to light with yellow customised: green/red are the light defaults again: the LED canvas pixels (read WITHOUT any repaint call by the test) are ["#2fb67c","#2fb67c","#2fb67c","#2fb67c","#2fb67c","#2fb67c","#ffff00","#ffff00","#ffff00","#e0524f"]
+PASS K8 OS scheme light→dark (no saved theme): the LED canvas changes to the dark defaults on its own
+PASS K8 OS scheme back to light with a custom red: red stays custom, the others follow
+PASS K8 OS: no page errors or console errors
+PASS K8 prerequisite: a local song is really playing: not paused, and currentTime ADVANCED by at least 0.4 s over an 0.8 s wait (a positive delta, not just a non-zero time)
+PASS K8 while really playing, the live meter shows custom green lit segments and the custom unlit color
+PASS K8 while playing, not a single pixel has any of the default LED colors
+PASS K8 changing green WHILE PLAYING recolours the live meter: custom green pixels gone, new colour present
+PASS K8 after Reset on green while playing in the dark theme the live meter shows the DARK default green and the custom blue and custom green are gone
+PASS K8 playback: no page errors or console errors
+PASS K8 light: customising all five colors leaves all 13 other design variables, the cover tiles and the page background/text colors exactly as they were
+PASS K8 light: after Reset all every one of them is still identical
+PASS K8 dark: customising all five colors leaves all 13 other design variables, the cover tiles and the page background/text colors exactly as they were
+PASS K8 dark: after Reset all every one of them is still identical
+PASS K8 unrelated: no page errors or console errors
+PASS K8 LED: no page errors or console errors
+PASS network: NO request was attempted during any export or restore flow (run from the Library screen), except placeholder web-song addresses that were merely displayed
+PASS network: every non-local request any page made was blocked and went only to the app's own startup/search hosts or to a placeholder web-song address; none carried a color setting
+
+PHASE 6: 297 / 297 pass
+exit 0

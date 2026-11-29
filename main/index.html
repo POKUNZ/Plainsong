@@ -63,6 +63,7 @@
           data-ico="restore"></span></button>
       <button class="icon-btn" data-act="help" aria-label="Keyboard shortcuts" title="Keyboard shortcuts"><span
           style="font:600 15px var(--f-mono)">?</span></button>
+      <button class="icon-btn" data-act="colors" aria-label="Colors" title="Colors"><span data-ico="palette"></span></button>
       <button class="icon-btn" id="themeBtn" aria-label="Switch theme" title="Switch theme"></button>
     </header>
     <div class="view" id="view" tabindex="-1"></div>
@@ -85,7 +86,19 @@
       <div class="a" id="npArtist">Import music or browse online</div>
       <div class="src mono" id="npSrc"></div>
     </div>
-    <canvas class="meter" id="meter" aria-hidden="true"></canvas>
+    <canvas class="meter" id="meter" aria-hidden="true" data-viz="leds"></canvas>
+    <fieldset class="viz" id="viz">
+      <legend>Visualizer</legend>
+      <div class="viz-opts">
+        <label class="vopt"><input type="radio" name="viz" value="leds" checked><span>LED bars</span></label>
+        <label class="vopt"><input type="radio" name="viz" value="scope"><span>Waveform</span></label>
+        <label class="vopt"><input type="radio" name="viz" value="spec"><span>Spectrogram</span></label>
+        <label class="vopt"><input type="radio" name="viz" value="mirror"><span>Mirror</span></label>
+        <label class="vopt"><input type="radio" name="viz" value="off"><span>Off</span></label>
+      </div>
+      <p class="viz-state mono dim" id="vizState"></p>
+      <p class="viz-msg mono dim" id="vizMsg" role="status" aria-live="polite"></p>
+    </fieldset>
     <div class="np-body" id="npBody"></div>
   </aside>
 
@@ -171,6 +184,7 @@
       queue: '<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>',
       more: '<circle cx="12" cy="5" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="19" r="1.4" fill="currentColor"/>',
       plus: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+      palette: '<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.5-1.9-.3-1 .4-2.1 1.5-2.1H17a4 4 0 0 0 4-4c0-5-4-10-9-10z"/><path d="M7.5 11h.01M10 7h.01M15 7h.01"/>',
       spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>',
       search: '<circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
       home: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
@@ -545,7 +559,7 @@
       A = next;
       if (prev !== next) { prev.pause(); prev.removeAttribute('src'); try { prev.load(); } catch (e) { } }
       S.cur = t.id; S.counted = false; abReset();
-      updateNowPlaying(t);
+      updateNowPlaying(t); vzSyncState();
       if (t.kind === 'local') {
         const blob = await getBlob(t.id);
         if (my !== S.loadTok) return;
@@ -920,11 +934,58 @@
   </div>`;
     }
 
-    const M = { cv: $('#meter'), bins: new Uint8Array(512), lv: Array(28).fill(0), pk: Array(28).fill(0), hold: Array(28).fill(0), raf: 0, c: { g: '#3ecf8e', y: '#f0b429', r: '#ef5b5b', off: '#262e39' } };
-    function readLeds() { const cs = getComputedStyle(document.documentElement); const g = k => cs.getPropertyValue(k).trim(); M.c = { g: g('--led-g'), y: g('--led-y'), r: g('--led-r'), off: g('--led-off') }; }
+    /* ---- Phase 7: extra visualizers and a selector (browser-local; see PLAINSONG_LEDGER.md "Phase 7 contract") ----
+       ONE localStorage key `ps-viz` whose value is exactly one mode id (plain text). Absent = LED bars (the Phase 1-6 meter). Anything else (unknown id, other case, spaces, JSON) is ignored, never rewritten at load.
+       Not part of backups (BACKUP.lsAllow stays ['ps-theme']). All modes draw on the ONE meter canvas from the ONE existing analyser and the ONE animation loop; no node, source or loop is added. */
+    const VZ = { KEY: 'ps-viz', MODES: ['leds', 'scope', 'spec', 'mirror', 'off'], DEFAULT: 'leds', mode: 'leds', state: 'default', problem: '', saved: true, msg: '' };
+    const VZ_LABEL = { leds: 'LED bars', scope: 'Waveform', spec: 'Spectrogram', mirror: 'Mirror', off: 'Off' };
+    const vzParse = t => (typeof t === 'string' && VZ.MODES.includes(t)) ? t : null;
+    function vzLoad() {
+      let t = null; try { t = localStorage.getItem(VZ.KEY); } catch (e) { t = null; }
+      VZ.mode = VZ.DEFAULT; VZ.state = 'default'; VZ.problem = ''; VZ.saved = true; VZ.msg = '';
+      if (t === null) return;
+      const m = vzParse(t);
+      if (m === null) { VZ.state = 'ignored'; VZ.problem = 'the saved visualizer setting is not one of the known modes'; VZ.msg = `The saved visualizer setting could not be read, so ${VZ_LABEL[VZ.DEFAULT]} is used. Choosing a mode replaces it.`; return; }
+      VZ.mode = m; VZ.state = m === VZ.DEFAULT ? 'default' : 'custom';
+    }
+    function vzPersist() {
+      try {
+        if (VZ.mode === VZ.DEFAULT) { localStorage.removeItem(VZ.KEY); VZ.saved = localStorage.getItem(VZ.KEY) === null; }
+        else { localStorage.setItem(VZ.KEY, VZ.mode); VZ.saved = localStorage.getItem(VZ.KEY) === VZ.mode; }
+      } catch (e) { VZ.saved = false; }
+      return VZ.saved;
+    }
+    function vzSync() {
+      const cv = document.getElementById('meter'); if (cv) cv.dataset.viz = VZ.mode;
+      document.querySelectorAll('#viz input[name="viz"]').forEach(r => { r.checked = r.value === VZ.mode; });
+      const m = document.getElementById('vizMsg'); if (m && m.textContent !== VZ.msg) m.textContent = VZ.msg;
+    }
+    function vzStateText() {
+      if (VZ.mode === 'off') return 'Off: nothing is drawn or analysed.';
+      if (!S.cur) return 'Nothing playing.';
+      if (A === aW) return 'Streamed audio can’t be analysed here, so the visualizer stays still.';
+      const playing = !A.paused && !A.ended;
+      if (!playing) return 'Paused.';
+      if (!G) return 'This browser can’t analyse audio, so the visualizer stays still.';
+      return 'Reacting to the music.';
+    }
+    function vzSyncState() { const e = document.getElementById('vizState'); if (!e) return; const t = vzStateText(); if (e.textContent !== t) e.textContent = t; }
+    function vzSet(mode) {
+      if (!VZ.MODES.includes(mode)) return { ok: false, msg: 'Unknown visualizer.' };
+      VZ.mode = mode; VZ.state = mode === VZ.DEFAULT ? 'default' : 'custom'; VZ.problem = '';
+      const saved = vzPersist();
+      VZ.msg = saved ? `${VZ_LABEL[mode]} visualizer. Saved in this browser.` : 'For this visit only: this browser would not keep the setting.';
+      vzSync(); vzSyncState(); paintMeter(); startMeter();
+      return { ok: true, saved, mode };
+    }
+
+    const M = { cv: $('#meter'), bins: new Uint8Array(512), td: null, lv: Array(28).fill(0), pk: Array(28).fill(0), hold: Array(28).fill(0), wv: Array(96).fill(0), hist: [], HN: 120, raf: 0, c: { g: '#3ecf8e', y: '#f0b429', r: '#ef5b5b', off: '#262e39', a: '#f0b429' } };
+    function readLeds() { const cs = getComputedStyle(document.documentElement); const g = k => cs.getPropertyValue(k).trim(); M.c = { g: g('--led-g'), y: g('--led-y'), r: g('--led-r'), off: g('--led-off'), a: g('--accent') }; }
     function sizeMeter() { const r = M.cv.getBoundingClientRect(), d = window.devicePixelRatio || 1; M.cv.width = Math.max(1, Math.round(r.width * d)); M.cv.height = Math.max(1, Math.round(r.height * d)); paintMeter(); }
     function paintMeter() {
       const cv = M.cv, ctx = cv.getContext('2d'), w = cv.width, h = cv.height; ctx.clearRect(0, 0, w, h); if (w < 2 || h < 2) return;
+      if (VZ.mode === 'off') return;
+      if (VZ.mode !== 'leds') { paintViz(ctx, w, h); return; }
       const N = M.lv.length, SEG = 10, d = window.devicePixelRatio || 1, cw = w / N, gap = Math.max(2 * d, cw * .2), sh = h / SEG, sg = Math.max(1.5 * d, sh * .18);
       for (let i = 0; i < N; i++) {
         const on = Math.round(M.lv[i] * SEG), pk = Math.round(M.pk[i] * SEG) - 1, x = i * cw + gap / 2;
@@ -934,25 +995,68 @@
         }
       }
     }
+    function paintViz(ctx, w, h) {
+      const d = window.devicePixelRatio || 1, mid = h / 2, N = M.lv.length, c = M.c;
+      ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+      if (VZ.mode === 'scope') {
+        ctx.strokeStyle = c.off; ctx.lineWidth = Math.max(1, d); ctx.beginPath(); ctx.moveTo(0, Math.round(mid) + .5); ctx.lineTo(w, Math.round(mid) + .5); ctx.stroke();
+        const W = M.wv.length, amp = mid - 2 * d; ctx.strokeStyle = c.a; ctx.lineWidth = Math.max(2, 2 * d); ctx.beginPath();
+        for (let i = 0; i < W; i++) { const v = Math.max(-1, Math.min(1, M.wv[i] * 1.8)), x = i / (W - 1) * w, y = mid - v * amp; if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); }
+        ctx.stroke();
+      } else if (VZ.mode === 'mirror') {
+        const amp = mid - 2 * d, xs = i => (i + .5) / N * w;
+        ctx.beginPath(); ctx.moveTo(0, mid);
+        for (let i = 0; i < N; i++) ctx.lineTo(xs(i), mid - M.lv[i] * amp);
+        ctx.lineTo(w, mid);
+        for (let i = N - 1; i >= 0; i--) ctx.lineTo(xs(i), mid + M.lv[i] * amp);
+        ctx.closePath(); ctx.globalAlpha = .35; ctx.fillStyle = c.a; ctx.fill(); ctx.globalAlpha = 1;
+        ctx.strokeStyle = c.a; ctx.lineWidth = Math.max(1.5, 1.5 * d); ctx.stroke();
+        ctx.fillStyle = c.a; for (let i = 0; i < N; i++) if (M.pk[i] > .03) { const o = M.pk[i] * amp, s = Math.max(2, 2 * d); ctx.fillRect(xs(i) - s, mid - o - s / 2, 2 * s, s); ctx.fillRect(xs(i) - s, mid + o - s / 2, 2 * s, s); }
+      } else if (VZ.mode === 'spec') {
+        ctx.fillStyle = c.off; ctx.fillRect(0, h - Math.max(1, d), w, Math.max(1, d));
+        const HN = M.HN, cw = w / HN, rh = h / N, n = M.hist.length, x0 = (HN - n) * cw;
+        for (let k = 0; k < n; k++) {
+          const col = M.hist[k], x = x0 + k * cw;
+          for (let b = 0; b < N; b++) {
+            const v = col[b]; if (v < .06) continue;
+            ctx.globalAlpha = .35 + .65 * v; ctx.fillStyle = v < .35 ? c.g : v < .7 ? c.y : c.r;
+            ctx.fillRect(Math.floor(x), Math.floor(h - (b + 1) * rh), Math.ceil(cw) + (cw < 1 ? 1 : 0), Math.ceil(rh));
+          }
+        }
+        ctx.globalAlpha = 1;
+      }
+      ctx.restore();
+    }
     function meterFrame() {
       M.raf = 0;
+      if (VZ.mode === 'off') { paintMeter(); vzSyncState(); return; }
       const playing = !A.paused && !A.ended, live = !!G && A === aL && playing, N = M.lv.length;
-      if (live) G.an.getByteFrequencyData(M.bins);
-      let active = false;
+      const scope = VZ.mode === 'scope', freq = live && !scope;   // Waveform reads ONLY the time-domain data; every other mode reads ONLY the frequency data
+      if (freq) G.an.getByteFrequencyData(M.bins);
+      else if (live) { if (!M.td || M.td.length !== G.an.fftSize) M.td = new Uint8Array(G.an.fftSize); G.an.getByteTimeDomainData(M.td); }
+      let active = false, lvOn = false;
       for (let i = 0; i < N; i++) {
         let v = 0;
-        if (live) {
+        if (freq) {
           const len = M.bins.length, lo = Math.floor(Math.pow(len, i / N)), hi = Math.max(lo + 1, Math.floor(Math.pow(len, (i + 1) / N)));
           let s = 0; for (let k = lo; k < hi && k < len; k++) s += M.bins[k]; v = Math.pow(s / (hi - lo) / 255, 1.6);
         }
         M.lv[i] = Math.max(v, M.lv[i] - .05);
         if (M.lv[i] >= M.pk[i]) { M.pk[i] = M.lv[i]; M.hold[i] = 16; } else if (--M.hold[i] < 0) M.pk[i] = Math.max(0, M.pk[i] - .025);
         if (M.lv[i] > .01 || M.pk[i] > .01) active = true;
+        if (M.lv[i] > .01) lvOn = true;
       }
-      paintMeter();
-      if (document.body.classList.contains('np-open') && (playing || active)) M.raf = requestAnimationFrame(meterFrame);
+      if (scope) {
+        const W = M.wv.length;
+        for (let i = 0; i < W; i++) {
+          if (live && M.td) M.wv[i] = (M.td[Math.min(M.td.length - 1, Math.floor(i * M.td.length / W))] - 128) / 128; else M.wv[i] *= .85;
+          if (Math.abs(M.wv[i]) > .01) active = true; else if (!live) M.wv[i] = 0;
+        }
+      } else if (VZ.mode === 'spec' && (live || lvOn)) { M.hist.push(M.lv.slice()); if (M.hist.length > M.HN) M.hist.shift(); }
+      paintMeter(); vzSyncState();
+      if (document.body.classList.contains('np-open') && (live || active)) M.raf = requestAnimationFrame(meterFrame);
     }
-    function startMeter() { if (!M.raf && document.body.classList.contains('np-open')) M.raf = requestAnimationFrame(meterFrame); }
+    function startMeter() { vzSyncState(); if (!M.raf && VZ.mode !== 'off' && document.body.classList.contains('np-open')) M.raf = requestAnimationFrame(meterFrame); }
     if (window.ResizeObserver) new ResizeObserver(() => sizeMeter()).observe(M.cv);
 
     function cov(t, cls = '') {
@@ -1338,7 +1442,7 @@
       items.push({ sep: true }, { label: 'New playlist…', icon: 'plus', fn: async () => { const pl = await newPlaylist([tid]); if (pl) toast(`Added to ${pl.name}`); } }, { label: 'Back', icon: 'back', fn: () => { openTrackMenu(tid, x, y, ctx); return 'keep'; } });
       openMenu(items, x, y);
     }
-    function dialog(html) { const d = $('#dlg'); d.innerHTML = html; d.showModal(); return d; }
+    function dialog(html) { const d = $('#dlg'); d.removeAttribute('aria-labelledby'); d.removeAttribute('aria-label'); d.innerHTML = html; d.showModal(); return d; }
     function askText(title, val = '', ok = 'Save') {
       return new Promise(res => {
         const d = dialog(`<h3>${esc(title)}</h3><input id="dlgIn" type="text" maxlength="80" autocomplete="off" aria-label="${esc(title)}"><div class="btn-row end"><button class="btn" id="dlgNo">Cancel</button><button class="btn primary" id="dlgOk">${esc(ok)}</button></div>`);
@@ -2679,6 +2783,7 @@
         case 'searchSrc': S.view.src = d.v; render(); break;
         case 'retry': render(true); break;
         case 'help': showHelp(); break;
+        case 'colors': showColors(); break;
         case 'saveAll': { S.archTracks.forEach(saveWeb); toast(`Saved ${S.archTracks.length} songs to your library`); break; }
         case 'plRename': { const pl = S.playlists.find(p => p.id === d.id); if (!pl) break; if (isSmart(pl)) { await smartRename(pl); break; } const n = await askText('Rename playlist', pl.name, 'Rename'); if (n) { pl.name = n; dbPut('playlists', pl); renderSide(); render(true); } break; }
         case 'plDelete': { const pl = S.playlists.find(p => p.id === d.id); if (!pl) break; if (isSmart(pl)) { await smartRemove(pl); break; } if (await confirmBox(`Delete the playlist “${pl.name}”? The songs stay in your library.`, 'Delete')) { S.playlists = S.playlists.filter(p => p.id !== pl.id); dbDel('playlists', pl.id); renderSide(); S.stack = []; S.view = { name: 'library', tab: 'playlists' }; render(); } break; }
@@ -2763,6 +2868,7 @@
     $('#likeBtn').onclick = () => { if (S.cur) toggleLike(S.cur); };
     $('#muteBtn').onclick = () => { S.muted = !S.muted; applyVol(); saveSession(); };
     $('#vol').addEventListener('input', e => { S.vol = +e.target.value / 100; S.muted = false; applyVol(); saveSession(); });
+    $('#viz').addEventListener('change', e => { const r = e.target; if (r && r.name === 'viz' && r.checked) vzSet(r.value); });
     $('#npToggle').onclick = () => toggleNP();
     $('#npClose').onclick = () => toggleNP(false);
     $('#lyricsBtn').onclick = () => { if (document.body.classList.contains('np-open') && S.npTab === 'lyrics') toggleNP(false); else setTab('lyrics', true); };
@@ -2810,8 +2916,114 @@
     addEventListener('dragleave', e => { if (e.relatedTarget === null) $('#drop').hidden = true; });
     addEventListener('drop', async e => { if (!hasFiles(e)) return; e.preventDefault(); $('#drop').hidden = true; const files = await collectDrop(e.dataTransfer); importFiles(files); });
 
+    /* ---- Phase 6: custom accent and LED colors (browser-local; see PLAINSONG_LEDGER.md "Phase 6 contract") ----
+       One localStorage key, {"v":1, accent?, g?, y?, r?, off?} with each value exactly "#rrggbb" (lower case). Not part of backups (BACKUP.lsAllow stays ['ps-theme']).
+       Applied as inline custom properties on <html> computed from validated numbers only; reset REMOVES them so the stylesheet default of the CURRENT theme returns. */
+    const CC = { KEY: 'ps-colors', ROLES: ['accent', 'g', 'y', 'r', 'off'], MAX: 400, rec: {}, state: 'default', saved: true, problem: '' };
+    const CC_LABEL = { accent: 'Accent', g: 'LED low (green)', y: 'LED middle (yellow)', r: 'LED high (red)', off: 'LED unlit' };
+    const CC_PROPS = { accent: ['--accent', '--accent-text', '--on-accent', '--sel'], g: ['--led-g'], y: ['--led-y'], r: ['--led-r'], off: ['--led-off'] };
+    const ccHex = v => typeof v === 'string' && /^#[0-9a-fA-F]{6}$/.test(v) ? v.toLowerCase() : null;
+    function ccParse(t) {
+      const bad = m => ({ rec: {}, problems: [m] });
+      if (typeof t !== 'string' || t.length > CC.MAX) return bad('the saved color setting is not short text');
+      let o; try { o = JSON.parse(t); } catch (e) { return bad('the saved color setting is not valid JSON'); }
+      if (!o || typeof o !== 'object' || Array.isArray(o) || Object.getPrototypeOf(o) !== Object.prototype) return bad('the saved color setting is not an object');
+      const problems = [], rec = {};
+      if (o.v !== 1) problems.push('v must be 1');
+      for (const k of Object.keys(o)) {
+        if (k === 'v') continue;
+        if (!CC.ROLES.includes(k)) problems.push(`unknown key ${k}`);
+        else if (ccHex(o[k]) === null || ccHex(o[k]) !== o[k]) problems.push(`${k} must be a lower-case #rrggbb color`);
+        else rec[k] = o[k];
+      }
+      return { rec: problems.length ? {} : rec, problems };
+    }
+    const ccRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+    const ccToHex = c => '#' + c.map(x => Math.max(0, Math.min(255, Math.round(x))).toString(16).padStart(2, '0')).join('');
+    const ccLum = h => { const [r, g, b] = ccRgb(h).map(x => { x /= 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }); return .2126 * r + .7152 * g + .0722 * b; };
+    const ccContrast = (a, b) => { const x = ccLum(a), y = ccLum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+    function ccShade(h, t) { /* t < 0 mixes toward black, t > 0 toward white (amount |t| in 0..1) */ const c = ccRgb(h), to = t < 0 ? 0 : 255, a = Math.abs(t); return ccToHex(c.map(x => x + (to - x) * a)); }
+    function ccAccentValues(hex, dark, bgs) {
+      const on = ccContrast(hex, '#ffffff') >= ccContrast(hex, '#000000') ? '#ffffff' : '#000000';
+      let txt = hex, k = 0; const worst = c => Math.min(...bgs.map(b => ccContrast(c, b)));
+      while (worst(txt) < 4.5 && k < 50) { k++; txt = ccShade(hex, (dark ? 1 : -1) * k * .02); }
+      if (worst(txt) < 4.5) txt = dark ? '#ffffff' : '#000000';
+      const [r, g, b] = ccRgb(hex);
+      return { accent: hex, text: txt, on, sel: `rgba(${r}, ${g}, ${b}, ${dark ? .16 : .2})` };
+    }
+    function ccTheme() { const cs = getComputedStyle(document.documentElement), g = k => ccHex(cs.getPropertyValue(k).trim()); return ['--bg', '--panel', '--raise'].map(k => g(k)).filter(Boolean); }
+    function ccLoad() {
+      let t = null; try { t = localStorage.getItem(CC.KEY); } catch (e) { t = null; }
+      CC.rec = {}; CC.state = 'default'; CC.problem = ''; CC.saved = true;
+      if (t === null) return;
+      const r = ccParse(t);
+      if (r.problems.length) { CC.state = 'ignored'; CC.problem = r.problems[0]; return; }
+      CC.rec = r.rec; CC.state = Object.keys(r.rec).length ? 'custom' : 'default';
+    }
+    function ccApply() {
+      const st = document.documentElement.style, dark = isDark();
+      for (const role of CC.ROLES) for (const p of CC_PROPS[role]) st.removeProperty(p);
+      if (CC.rec.accent) {
+        const bgs = ccTheme(), v = ccAccentValues(CC.rec.accent, dark, bgs.length ? bgs : [dark ? '#0e1116' : '#edf0f4']);
+        st.setProperty('--accent', v.accent); st.setProperty('--accent-text', v.text); st.setProperty('--on-accent', v.on); st.setProperty('--sel', v.sel);
+      }
+      for (const k of ['g', 'y', 'r', 'off']) if (CC.rec[k]) st.setProperty('--led-' + k, CC.rec[k]);
+      ccSync();
+    }
+    function ccPersist() {
+      const keys = CC.ROLES.filter(k => CC.rec[k]);
+      try {
+        if (!keys.length) { localStorage.removeItem(CC.KEY); CC.saved = localStorage.getItem(CC.KEY) === null; }
+        else { const o = { v: 1 }; keys.forEach(k => o[k] = CC.rec[k]); const t = JSON.stringify(o); localStorage.setItem(CC.KEY, t); CC.saved = localStorage.getItem(CC.KEY) === t; }
+      } catch (e) { CC.saved = false; }
+      return CC.saved;
+    }
+    function ccSet(role, text) {
+      if (!CC.ROLES.includes(role)) return { ok: false, msg: 'Unknown color.' };
+      const h = ccHex(text); if (!h) return { ok: false, msg: 'Colors must look like #rrggbb.' };
+      CC.rec[role] = h; CC.state = 'custom'; CC.problem = '';
+      ccApply(); readLeds(); paintMeter();
+      return { ok: true, saved: ccPersist(), color: h };
+    }
+    function ccReset(role) {
+      if (role != null && !CC.ROLES.includes(role)) return { ok: false, msg: 'Unknown color.' };
+      if (role == null) CC.rec = {}; else delete CC.rec[role];
+      CC.state = Object.keys(CC.rec).length ? 'custom' : 'default'; CC.problem = '';
+      ccApply(); readLeds(); paintMeter();
+      return { ok: true, saved: ccPersist() };
+    }
+    function ccDefaultHex(role) { const cs = getComputedStyle(document.documentElement); return ccHex(cs.getPropertyValue(CC_PROPS[role][0]).trim()) || '#000000'; }
+    function ccSync() {
+      const d = document.getElementById('dlg'); if (!d || !d.open || !d.querySelector('#ccForm')) return;
+      for (const role of CC.ROLES) {
+        const inp = d.querySelector('#cc_' + role), val = d.querySelector('#cc_' + role + '_v'), rb = d.querySelector('#cc_' + role + '_r'), custom = !!CC.rec[role];
+        if (inp) inp.value = custom ? CC.rec[role] : ccDefaultHex(role);
+        if (val) val.textContent = custom ? `Custom ${CC.rec[role]}` : `Default ${ccDefaultHex(role)}`;
+        if (rb) rb.disabled = !custom;
+      }
+      const all = d.querySelector('#ccAll'); if (all) all.disabled = !Object.keys(CC.rec).length && CC.state !== 'ignored';
+    }
+    function showColors() {
+      const opener = document.activeElement;
+      const rows = CC.ROLES.map(r => `<div class="cc-row"><label for="cc_${r}">${CC_LABEL[r]}</label><input type="color" id="cc_${r}" aria-describedby="cc_${r}_v"><span class="cc-val" id="cc_${r}_v"></span><button type="button" class="btn" id="cc_${r}_r" aria-label="Reset ${CC_LABEL[r]} to its default color">Reset</button></div>`).join('');
+      const d = dialog(`<h3 id="ccTitle">Colors</h3><form id="ccForm" class="cc-form" novalidate><p class="dim">Choose the accent color and the colors of the level meter. They are kept in this browser only and are not part of a backup.</p><div class="cc-rows" role="group" aria-label="Color choices">${rows}</div><p id="ccNote" class="dim"></p><p id="ccStatus" class="cc-status" role="status" aria-live="polite"></p><div class="btn-row meta-btns"><button type="button" class="btn" id="ccAll">Reset all colors</button><span class="meta-gap"></span><button type="button" class="btn primary" id="ccClose">Close</button></div></form>`);
+      const note = $('#ccNote', d), status = $('#ccStatus', d);
+      if (CC.state === 'ignored') note.textContent = 'A saved color setting could not be read, so the default colors are in use. “Reset all colors” clears it.';
+      const say = (r, what) => { status.textContent = r.saved ? what + ' Saved in this browser.' : what + ' For this visit only: this browser would not keep the setting.'; };
+      d.setAttribute('aria-labelledby', 'ccTitle');   // the dialog element itself is named "Colors"; dialog() clears this for every other dialog
+      d.onclose = null;
+      d.addEventListener('close', () => { d.removeAttribute('aria-labelledby'); if (opener && opener.isConnected && opener.focus) opener.focus(); }, { once: true });
+      for (const role of CC.ROLES) {
+        $('#cc_' + role, d).addEventListener('input', e => { const r = ccSet(role, e.target.value); if (r.ok) say(r, `${CC_LABEL[role]} set to ${r.color}.`); else status.textContent = r.msg; });
+        $('#cc_' + role + '_r', d).addEventListener('click', () => { const r = ccReset(role); say(r, `${CC_LABEL[role]} is back to the default.`); const inp = $('#cc_' + role, d); if (inp) inp.focus(); });
+      }
+      $('#ccAll', d).addEventListener('click', () => { const r = ccReset(null); note.textContent = ''; say(r, 'All colors are back to the defaults.'); $('#cc_accent', d).focus(); });
+      $('#ccClose', d).addEventListener('click', () => d.close());
+      d.querySelector('#ccForm').addEventListener('submit', e => e.preventDefault());
+      ccSync();
+    }
     const isDark = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
-    function themeIcon() { $('#themeBtn').innerHTML = ico(isDark() ? 'sun' : 'moon'); readLeds(); paintMeter(); }
+    function themeIcon() { $('#themeBtn').innerHTML = ico(isDark() ? 'sun' : 'moon'); ccApply(); readLeds(); paintMeter(); }
     $('#themeBtn').onclick = () => { const n = isDark() ? 'light' : 'dark'; document.documentElement.dataset.theme = n; store.set('ps-theme', n); themeIcon(); };
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', themeIcon);
     new ResizeObserver(() => document.documentElement.style.setProperty('--bar-h', $('#bar').offsetHeight + 'px')).observe($('#bar'));
@@ -2846,7 +3058,7 @@
       $('#shuffleBtn').innerHTML = ico('shuffle'); $('#prevBtn').innerHTML = ico('prev'); $('#playBtn').innerHTML = ico('play', 22); $('#nextBtn').innerHTML = ico('next');
       $('#repeatBtn').innerHTML = ico('repeat'); $('#lyricsBtn').innerHTML = ico('mic'); $('#npToggle').innerHTML = ico('queue'); $('#likeBtn').innerHTML = ico('heart');
       const th = store.get('ps-theme'); if (th === 'dark' || th === 'light') document.documentElement.dataset.theme = th;
-      themeIcon(); applyVol(); syncModes(); syncLikeBtn();
+      ccLoad(); vzLoad(); vzSync(); vzSyncState(); themeIcon(); applyVol(); syncModes(); syncLikeBtn();
       try { await DB.open(); } catch (e) { toast('This browser mode can’t save a library, so imports last only for this visit.', 7000); }
       if (DB.ok) await hydrate();
       renderSide(); libStat(); render();

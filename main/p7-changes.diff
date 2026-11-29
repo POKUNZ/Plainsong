@@ -1,0 +1,279 @@
+--- a/index.html
++++ b/index.html
+@@ -86,7 +86,19 @@
+       <div class="a" id="npArtist">Import music or browse online</div>
+       <div class="src mono" id="npSrc"></div>
+     </div>
+-    <canvas class="meter" id="meter" aria-hidden="true"></canvas>
++    <canvas class="meter" id="meter" aria-hidden="true" data-viz="leds"></canvas>
++    <fieldset class="viz" id="viz">
++      <legend>Visualizer</legend>
++      <div class="viz-opts">
++        <label class="vopt"><input type="radio" name="viz" value="leds" checked><span>LED bars</span></label>
++        <label class="vopt"><input type="radio" name="viz" value="scope"><span>Waveform</span></label>
++        <label class="vopt"><input type="radio" name="viz" value="spec"><span>Spectrogram</span></label>
++        <label class="vopt"><input type="radio" name="viz" value="mirror"><span>Mirror</span></label>
++        <label class="vopt"><input type="radio" name="viz" value="off"><span>Off</span></label>
++      </div>
++      <p class="viz-state mono dim" id="vizState"></p>
++      <p class="viz-msg mono dim" id="vizMsg" role="status" aria-live="polite"></p>
++    </fieldset>
+     <div class="np-body" id="npBody"></div>
+   </aside>
+ 
+@@ -547,7 +559,7 @@
+       A = next;
+       if (prev !== next) { prev.pause(); prev.removeAttribute('src'); try { prev.load(); } catch (e) { } }
+       S.cur = t.id; S.counted = false; abReset();
+-      updateNowPlaying(t);
++      updateNowPlaying(t); vzSyncState();
+       if (t.kind === 'local') {
+         const blob = await getBlob(t.id);
+         if (my !== S.loadTok) return;
+@@ -922,11 +934,58 @@
+   </div>`;
+     }
+ 
+-    const M = { cv: $('#meter'), bins: new Uint8Array(512), lv: Array(28).fill(0), pk: Array(28).fill(0), hold: Array(28).fill(0), raf: 0, c: { g: '#3ecf8e', y: '#f0b429', r: '#ef5b5b', off: '#262e39' } };
+-    function readLeds() { const cs = getComputedStyle(document.documentElement); const g = k => cs.getPropertyValue(k).trim(); M.c = { g: g('--led-g'), y: g('--led-y'), r: g('--led-r'), off: g('--led-off') }; }
++    /* ---- Phase 7: extra visualizers and a selector (browser-local; see PLAINSONG_LEDGER.md "Phase 7 contract") ----
++       ONE localStorage key `ps-viz` whose value is exactly one mode id (plain text). Absent = LED bars (the Phase 1-6 meter). Anything else (unknown id, other case, spaces, JSON) is ignored, never rewritten at load.
++       Not part of backups (BACKUP.lsAllow stays ['ps-theme']). All modes draw on the ONE meter canvas from the ONE existing analyser and the ONE animation loop; no node, source or loop is added. */
++    const VZ = { KEY: 'ps-viz', MODES: ['leds', 'scope', 'spec', 'mirror', 'off'], DEFAULT: 'leds', mode: 'leds', state: 'default', problem: '', saved: true, msg: '' };
++    const VZ_LABEL = { leds: 'LED bars', scope: 'Waveform', spec: 'Spectrogram', mirror: 'Mirror', off: 'Off' };
++    const vzParse = t => (typeof t === 'string' && VZ.MODES.includes(t)) ? t : null;
++    function vzLoad() {
++      let t = null; try { t = localStorage.getItem(VZ.KEY); } catch (e) { t = null; }
++      VZ.mode = VZ.DEFAULT; VZ.state = 'default'; VZ.problem = ''; VZ.saved = true; VZ.msg = '';
++      if (t === null) return;
++      const m = vzParse(t);
++      if (m === null) { VZ.state = 'ignored'; VZ.problem = 'the saved visualizer setting is not one of the known modes'; VZ.msg = `The saved visualizer setting could not be read, so ${VZ_LABEL[VZ.DEFAULT]} is used. Choosing a mode replaces it.`; return; }
++      VZ.mode = m; VZ.state = m === VZ.DEFAULT ? 'default' : 'custom';
++    }
++    function vzPersist() {
++      try {
++        if (VZ.mode === VZ.DEFAULT) { localStorage.removeItem(VZ.KEY); VZ.saved = localStorage.getItem(VZ.KEY) === null; }
++        else { localStorage.setItem(VZ.KEY, VZ.mode); VZ.saved = localStorage.getItem(VZ.KEY) === VZ.mode; }
++      } catch (e) { VZ.saved = false; }
++      return VZ.saved;
++    }
++    function vzSync() {
++      const cv = document.getElementById('meter'); if (cv) cv.dataset.viz = VZ.mode;
++      document.querySelectorAll('#viz input[name="viz"]').forEach(r => { r.checked = r.value === VZ.mode; });
++      const m = document.getElementById('vizMsg'); if (m && m.textContent !== VZ.msg) m.textContent = VZ.msg;
++    }
++    function vzStateText() {
++      if (VZ.mode === 'off') return 'Off: nothing is drawn or analysed.';
++      if (!S.cur) return 'Nothing playing.';
++      if (A === aW) return 'Streamed audio can’t be analysed here, so the visualizer stays still.';
++      const playing = !A.paused && !A.ended;
++      if (!playing) return 'Paused.';
++      if (!G) return 'This browser can’t analyse audio, so the visualizer stays still.';
++      return 'Reacting to the music.';
++    }
++    function vzSyncState() { const e = document.getElementById('vizState'); if (!e) return; const t = vzStateText(); if (e.textContent !== t) e.textContent = t; }
++    function vzSet(mode) {
++      if (!VZ.MODES.includes(mode)) return { ok: false, msg: 'Unknown visualizer.' };
++      VZ.mode = mode; VZ.state = mode === VZ.DEFAULT ? 'default' : 'custom'; VZ.problem = '';
++      const saved = vzPersist();
++      VZ.msg = saved ? `${VZ_LABEL[mode]} visualizer. Saved in this browser.` : 'For this visit only: this browser would not keep the setting.';
++      vzSync(); vzSyncState(); paintMeter(); startMeter();
++      return { ok: true, saved, mode };
++    }
++
++    const M = { cv: $('#meter'), bins: new Uint8Array(512), td: null, lv: Array(28).fill(0), pk: Array(28).fill(0), hold: Array(28).fill(0), wv: Array(96).fill(0), hist: [], HN: 120, raf: 0, c: { g: '#3ecf8e', y: '#f0b429', r: '#ef5b5b', off: '#262e39', a: '#f0b429' } };
++    function readLeds() { const cs = getComputedStyle(document.documentElement); const g = k => cs.getPropertyValue(k).trim(); M.c = { g: g('--led-g'), y: g('--led-y'), r: g('--led-r'), off: g('--led-off'), a: g('--accent') }; }
+     function sizeMeter() { const r = M.cv.getBoundingClientRect(), d = window.devicePixelRatio || 1; M.cv.width = Math.max(1, Math.round(r.width * d)); M.cv.height = Math.max(1, Math.round(r.height * d)); paintMeter(); }
+     function paintMeter() {
+       const cv = M.cv, ctx = cv.getContext('2d'), w = cv.width, h = cv.height; ctx.clearRect(0, 0, w, h); if (w < 2 || h < 2) return;
++      if (VZ.mode === 'off') return;
++      if (VZ.mode !== 'leds') { paintViz(ctx, w, h); return; }
+       const N = M.lv.length, SEG = 10, d = window.devicePixelRatio || 1, cw = w / N, gap = Math.max(2 * d, cw * .2), sh = h / SEG, sg = Math.max(1.5 * d, sh * .18);
+       for (let i = 0; i < N; i++) {
+         const on = Math.round(M.lv[i] * SEG), pk = Math.round(M.pk[i] * SEG) - 1, x = i * cw + gap / 2;
+@@ -936,25 +995,68 @@
+         }
+       }
+     }
++    function paintViz(ctx, w, h) {
++      const d = window.devicePixelRatio || 1, mid = h / 2, N = M.lv.length, c = M.c;
++      ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
++      if (VZ.mode === 'scope') {
++        ctx.strokeStyle = c.off; ctx.lineWidth = Math.max(1, d); ctx.beginPath(); ctx.moveTo(0, Math.round(mid) + .5); ctx.lineTo(w, Math.round(mid) + .5); ctx.stroke();
++        const W = M.wv.length, amp = mid - 2 * d; ctx.strokeStyle = c.a; ctx.lineWidth = Math.max(2, 2 * d); ctx.beginPath();
++        for (let i = 0; i < W; i++) { const v = Math.max(-1, Math.min(1, M.wv[i] * 1.8)), x = i / (W - 1) * w, y = mid - v * amp; if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); }
++        ctx.stroke();
++      } else if (VZ.mode === 'mirror') {
++        const amp = mid - 2 * d, xs = i => (i + .5) / N * w;
++        ctx.beginPath(); ctx.moveTo(0, mid);
++        for (let i = 0; i < N; i++) ctx.lineTo(xs(i), mid - M.lv[i] * amp);
++        ctx.lineTo(w, mid);
++        for (let i = N - 1; i >= 0; i--) ctx.lineTo(xs(i), mid + M.lv[i] * amp);
++        ctx.closePath(); ctx.globalAlpha = .35; ctx.fillStyle = c.a; ctx.fill(); ctx.globalAlpha = 1;
++        ctx.strokeStyle = c.a; ctx.lineWidth = Math.max(1.5, 1.5 * d); ctx.stroke();
++        ctx.fillStyle = c.a; for (let i = 0; i < N; i++) if (M.pk[i] > .03) { const o = M.pk[i] * amp, s = Math.max(2, 2 * d); ctx.fillRect(xs(i) - s, mid - o - s / 2, 2 * s, s); ctx.fillRect(xs(i) - s, mid + o - s / 2, 2 * s, s); }
++      } else if (VZ.mode === 'spec') {
++        ctx.fillStyle = c.off; ctx.fillRect(0, h - Math.max(1, d), w, Math.max(1, d));
++        const HN = M.HN, cw = w / HN, rh = h / N, n = M.hist.length, x0 = (HN - n) * cw;
++        for (let k = 0; k < n; k++) {
++          const col = M.hist[k], x = x0 + k * cw;
++          for (let b = 0; b < N; b++) {
++            const v = col[b]; if (v < .06) continue;
++            ctx.globalAlpha = .35 + .65 * v; ctx.fillStyle = v < .35 ? c.g : v < .7 ? c.y : c.r;
++            ctx.fillRect(Math.floor(x), Math.floor(h - (b + 1) * rh), Math.ceil(cw) + (cw < 1 ? 1 : 0), Math.ceil(rh));
++          }
++        }
++        ctx.globalAlpha = 1;
++      }
++      ctx.restore();
++    }
+     function meterFrame() {
+       M.raf = 0;
++      if (VZ.mode === 'off') { paintMeter(); vzSyncState(); return; }
+       const playing = !A.paused && !A.ended, live = !!G && A === aL && playing, N = M.lv.length;
+-      if (live) G.an.getByteFrequencyData(M.bins);
+-      let active = false;
++      const scope = VZ.mode === 'scope', freq = live && !scope;   // Waveform reads ONLY the time-domain data; every other mode reads ONLY the frequency data
++      if (freq) G.an.getByteFrequencyData(M.bins);
++      else if (live) { if (!M.td || M.td.length !== G.an.fftSize) M.td = new Uint8Array(G.an.fftSize); G.an.getByteTimeDomainData(M.td); }
++      let active = false, lvOn = false;
+       for (let i = 0; i < N; i++) {
+         let v = 0;
+-        if (live) {
++        if (freq) {
+           const len = M.bins.length, lo = Math.floor(Math.pow(len, i / N)), hi = Math.max(lo + 1, Math.floor(Math.pow(len, (i + 1) / N)));
+           let s = 0; for (let k = lo; k < hi && k < len; k++) s += M.bins[k]; v = Math.pow(s / (hi - lo) / 255, 1.6);
+         }
+         M.lv[i] = Math.max(v, M.lv[i] - .05);
+         if (M.lv[i] >= M.pk[i]) { M.pk[i] = M.lv[i]; M.hold[i] = 16; } else if (--M.hold[i] < 0) M.pk[i] = Math.max(0, M.pk[i] - .025);
+         if (M.lv[i] > .01 || M.pk[i] > .01) active = true;
++        if (M.lv[i] > .01) lvOn = true;
+       }
+-      paintMeter();
+-      if (document.body.classList.contains('np-open') && (playing || active)) M.raf = requestAnimationFrame(meterFrame);
++      if (scope) {
++        const W = M.wv.length;
++        for (let i = 0; i < W; i++) {
++          if (live && M.td) M.wv[i] = (M.td[Math.min(M.td.length - 1, Math.floor(i * M.td.length / W))] - 128) / 128; else M.wv[i] *= .85;
++          if (Math.abs(M.wv[i]) > .01) active = true; else if (!live) M.wv[i] = 0;
++        }
++      } else if (VZ.mode === 'spec' && (live || lvOn)) { M.hist.push(M.lv.slice()); if (M.hist.length > M.HN) M.hist.shift(); }
++      paintMeter(); vzSyncState();
++      if (document.body.classList.contains('np-open') && (live || active)) M.raf = requestAnimationFrame(meterFrame);
+     }
+-    function startMeter() { if (!M.raf && document.body.classList.contains('np-open')) M.raf = requestAnimationFrame(meterFrame); }
++    function startMeter() { vzSyncState(); if (!M.raf && VZ.mode !== 'off' && document.body.classList.contains('np-open')) M.raf = requestAnimationFrame(meterFrame); }
+     if (window.ResizeObserver) new ResizeObserver(() => sizeMeter()).observe(M.cv);
+ 
+     function cov(t, cls = '') {
+@@ -2766,6 +2868,7 @@
+     $('#likeBtn').onclick = () => { if (S.cur) toggleLike(S.cur); };
+     $('#muteBtn').onclick = () => { S.muted = !S.muted; applyVol(); saveSession(); };
+     $('#vol').addEventListener('input', e => { S.vol = +e.target.value / 100; S.muted = false; applyVol(); saveSession(); });
++    $('#viz').addEventListener('change', e => { const r = e.target; if (r && r.name === 'viz' && r.checked) vzSet(r.value); });
+     $('#npToggle').onclick = () => toggleNP();
+     $('#npClose').onclick = () => toggleNP(false);
+     $('#lyricsBtn').onclick = () => { if (document.body.classList.contains('np-open') && S.npTab === 'lyrics') toggleNP(false); else setTab('lyrics', true); };
+@@ -2955,7 +3058,7 @@
+       $('#shuffleBtn').innerHTML = ico('shuffle'); $('#prevBtn').innerHTML = ico('prev'); $('#playBtn').innerHTML = ico('play', 22); $('#nextBtn').innerHTML = ico('next');
+       $('#repeatBtn').innerHTML = ico('repeat'); $('#lyricsBtn').innerHTML = ico('mic'); $('#npToggle').innerHTML = ico('queue'); $('#likeBtn').innerHTML = ico('heart');
+       const th = store.get('ps-theme'); if (th === 'dark' || th === 'light') document.documentElement.dataset.theme = th;
+-      ccLoad(); themeIcon(); applyVol(); syncModes(); syncLikeBtn();
++      ccLoad(); vzLoad(); vzSync(); vzSyncState(); themeIcon(); applyVol(); syncModes(); syncLikeBtn();
+       try { await DB.open(); } catch (e) { toast('This browser mode can’t save a library, so imports last only for this visit.', 7000); }
+       if (DB.ok) await hydrate();
+       renderSide(); libStat(); render();
+--- a/style.css
++++ b/style.css
+@@ -1123,6 +1123,81 @@
+   margin: 12px 20px 4px
+ }
+ 
++/* Phase 7: visualizer selector (native radio group; the input is visually hidden but keeps focus and arrow-key behavior) */
++.viz {
++  width: calc(var(--np-w) - 40px);
++  min-width: 0;
++  margin: 0 20px 6px;
++  padding: 0;
++  border: 0
++}
++
++.viz legend {
++  padding: 0;
++  margin-bottom: 4px;
++  color: var(--dim);
++  text-transform: uppercase;
++  letter-spacing: .08em;
++  font-size: 11px
++}
++
++.viz-opts {
++  display: flex;
++  flex-wrap: wrap;
++  gap: 6px
++}
++
++.vopt {
++  position: relative;
++  display: inline-block
++}
++
++.vopt input {
++  position: absolute;
++  inset: 0;
++  width: 100%;
++  height: 100%;
++  margin: 0;
++  opacity: 0;
++  cursor: pointer
++}
++
++.vopt span {
++  display: block;
++  padding: 5px 11px;
++  border-radius: 999px;
++  border: 1px solid var(--line);
++  background: var(--raise);
++  font-size: 12px;
++  font-weight: 500
++}
++
++.vopt:hover span {
++  border-color: var(--dim)
++}
++
++.vopt input:checked+span {
++  background: var(--fg);
++  color: var(--bg);
++  border-color: transparent
++}
++
++.vopt input:focus-visible+span {
++  outline: 2px solid var(--accent-text);
++  outline-offset: 2px
++}
++
++.viz-state,
++.viz-msg {
++  margin: 6px 0 0;
++  font-size: 11px;
++  min-height: 1.3em
++}
++
++.viz-msg:empty {
++  display: none
++}
++
+ .np-body {
+   flex: 1 1 0;
+   min-height: 0;
+@@ -1400,7 +1475,8 @@
+     width: 100%
+   }
+ 
+-  .meter {
++  .meter,
++  .viz {
+     width: calc(100% - 40px)
+   }
+ }

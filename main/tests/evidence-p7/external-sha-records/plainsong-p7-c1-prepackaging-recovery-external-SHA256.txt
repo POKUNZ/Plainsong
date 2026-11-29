@@ -1,0 +1,7 @@
+Plainsong P7 C1 PRE-PACKAGING RECOVERY (NOT the candidate; no C1 ZIP exists; no fresh14 run; P7 NOT RELEASE; P6 promoted)
+6a94afaba4c8c5cda1edf0b1bce7611f6165bfba233e2127227b68603a6fc14e  plainsong-p7-c1-prepackaging-recovery.zip
+bytes: 377917
+verify: unzip -tq OK; self-excluding MANIFEST.sha256 (20 payload lines, sha256 e51ae4c5752f422a0bb01673ec6de83be09ebd5c7cda6a8e450f060222bc5cbc) sha256sum -c OK on a fresh extract; 21 files extracted = 20 payloads + the manifest
+project at recovery: /home/claude/p7, 1970 files = the audited WIP5 tree with exactly 2 documentation files changed (PLAINSONG_LEDGER.md d17ec5b3fa89f866050cd2a314f97bece887b2143f7aaa8ba4fef123f1fc862e, tests/README.md 33a5928520a2c54c1fe4d962f85dc1956fcbff8f085b0b5d5602a8616b8bbf74); the project was not modified by the recovery (re-hashed equal to the recorded map)
+existing p7-changes.diff (scratchpad only, not in the tree): 3d89edfe3fa25999684f22213ee7a849d0bf15fb0275691964ef235eea915eab, 14,530 B; forward/reverse apply re-verified against the promoted P6 bytes
+frozen nine == WIP5 frozen (9/9); 19 baseline files (original 13 + fixtures 3 + fixtures-wav 3) == promoted P6 zip bytes; those 19 rows have 12 unique sha256 values (not 16)

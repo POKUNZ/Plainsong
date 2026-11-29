@@ -1,0 +1,196 @@
+== runner controls (classifier negative/positive controls)
+RUNNER CONTROLS: 100 / 100 pass
+== controls on the UNMUTATED app (one per scenario used by a mutant)
+control R0: OK - unmutated app passed all 17 checks; every needle of the scenario resolves to exactly one passing check
+control R1: OK - unmutated app passed all 10 checks; every needle of the scenario resolves to exactly one passing check
+control R2: OK - unmutated app passed all 56 checks; every needle of the scenario resolves to exactly one passing check
+control R3: OK - unmutated app passed all 18 checks; every needle of the scenario resolves to exactly one passing check
+control R4: OK - unmutated app passed all 15 checks; every needle of the scenario resolves to exactly one passing check
+control R5: OK - unmutated app passed all 108 checks; every needle of the scenario resolves to exactly one passing check
+control R6: OK - unmutated app passed all 35 checks; every needle of the scenario resolves to exactly one passing check
+control R7: OK - unmutated app passed all 24 checks; every needle of the scenario resolves to exactly one passing check
+control R8: OK - unmutated app passed all 30 checks; every needle of the scenario resolves to exactly one passing check
+== mutants
+H1-short-hex-accepted: scenario R1 exit=1 total=10 failed=4 VERDICT=DETECTED (4 check(s) failed, including EVERY intended assertion (2) and with 1 isolation check(s) still passing) | a color may be 3 to 8 hex digits (#fff, #ffffffff)
+      failed: K1: ccHex accepts exactly #rrggbb (any case, normalized to lower case) and refuses all 45 other inputs (names, functions, short/long hex, whitespace, newlines, CSS payloa…
+      failed: K1: the strict record reader accepts and refuses exactly what the contract says for 43 records (valid, empty, upper-case, short hex, unknown key, wrong v, arrays, nulls, …
+      failed: K1: ccSet refuses every invalid color and every unknown role (including __proto__ and constructor)
+      failed: K1: after all those refusals nothing changed: same computed colors, same inline style, same localStorage, CC.rec still empty
+H2-hex-unanchored: scenario R1 exit=1 total=10 failed=4 VERDICT=DETECTED (4 check(s) failed, including EVERY intended assertion (2) and with 1 isolation check(s) still passing) | the color pattern is not anchored (a payload around a hex value passes)
+      failed: K1: ccHex accepts exactly #rrggbb (any case, normalized to lower case) and refuses all 45 other inputs (names, functions, short/long hex, whitespace, newlines, CSS payloa…
+      failed: K1: the strict record reader accepts and refuses exactly what the contract says for 43 records (valid, empty, upper-case, short hex, unknown key, wrong v, arrays, nulls, …
+      failed: K1: ccSet refuses every invalid color and every unknown role (including __proto__ and constructor)
+      failed: K1: after all those refusals nothing changed: same computed colors, same inline style, same localStorage, CC.rec still empty
+H3-no-lowercase-normalization: scenario R5 exit=1 total=108 failed=4 VERDICT=DETECTED (4 check(s) failed, including EVERY intended assertion (1) and with 0 isolation check(s) still passing) | the color helper returns the text as given instead of the lower-case form
+      failed: K5 refused "stored upper-case hex": the default colors are in use and no color property is set inline
+      failed: K5 refused "stored upper-case hex": the dialog says a saved setting could not be read, offers "Reset all colors", and shows Default values
+      failed: K5 choosing a color over a refused record stores a clean record with only that color (the old bad one, including its valid-looking part, is not carried over)
+      failed: K5 the API accepts "#ABCDEF" but normalizes it, so the STORED value is the canonical lower-case #abcdef
+H4-store-raw-text: scenario R5 exit=1 total=108 failed=1 VERDICT=DETECTED (1 check(s) failed, including EVERY intended assertion (1) and with 0 isolation check(s) still passing) | ccSet stores the text as typed (upper-case) instead of the normalized value
+      failed: K5 the API accepts "#ABCDEF" but normalizes it, so the STORED value is the canonical lower-case #abcdef
+R1-reader-accepts-uppercase-stored: scenario R5 exit=1 total=108 failed=3 VERDICT=DETECTED (3 check(s) failed, including EVERY intended assertion (1) and with 1 isolation check(s) still passing) | the strict reader accepts upper-case hex in a STORED record
+      failed: K5 refused "stored upper-case hex": the default colors are in use and no color property is set inline
+      failed: K5 refused "stored upper-case hex": the dialog says a saved setting could not be read, offers "Reset all colors", and shows Default values
+      failed: K5 choosing a color over a refused record stores a clean record with only that color (the old bad one, including its valid-looking part, is not carried over)
+R2-reader-ignores-unknown-keys: scenario R5 exit=1 total=108 failed=3 VERDICT=DETECTED (3 check(s) failed, including EVERY intended assertion (2) and with 1 isolation check(s) still passing) | unknown keys in a stored record are ignored
+      failed: K5 refused "valid role plus an unknown key": the default colors are in use and no color property is set inline
+      failed: K5 refused "valid role plus an unknown key": the dialog says a saved setting could not be read, offers "Reset all colors", and shows Default values
+      failed: K5 refused "__proto__ key": the dialog says a saved setting could not be read, offers "Reset all colors", and shows Default values
+R3-reader-ignores-version: scenario R5 exit=1 total=108 failed=3 VERDICT=DETECTED (3 check(s) failed, including EVERY intended assertion (1) and with 1 isolation check(s) still passing) | the record version is not checked
+      failed: K5 refused "wrong version": the default colors are in use and no color property is set inline
+      failed: K5 refused "wrong version": the dialog says a saved setting could not be read, offers "Reset all colors", and shows Default values
+      failed: K5 refused "version as string": the dialog says a saved setting could not be read, offers "Reset all colors", and shows Default values
+R4-reader-no-length-cap: scenario R5 exit=1 total=108 failed=2 VERDICT=DETECTED (2 check(s) failed, including EVERY intended assertion (1) and with 1 isolation check(s) still passing) | the 400-character cap on a stored record is removed
+      failed: K5 refused "valid record whose only fault is length (whitespace padded past 400)": the default colors are in use and no color property is set inline
+      failed: K5 refused "valid record whose only fault is length (whitespace padded past 400)": the dialog says a saved setting could not be read, offers "Reset all colors", and shows…
+R5-eager-rewrite-of-bad-record: scenario R5 exit=1 total=108 failed=16 VERDICT=DETECTED (16 check(s) failed, including EVERY intended assertion (1) and with 1 isolation check(s) still passing) | a refused record is removed from storage while loading
+      failed: K5 refused "not JSON": the page did not rewrite or remove the bad record while loading
+      failed: K5 refused "stored upper-case hex": the page did not rewrite or remove the bad record while loading
+      failed: K5 refused "wrong version": the page did not rewrite or remove the bad record while loading
+      failed: K5 refused "array": the page did not rewrite or remove the bad record while loading
+      failed: K5 refused "color name": the page did not rewrite or remove the bad record while loading
+R6-read-at-load-unguarded: scenario R5 exit=1 total=108 failed=10 VERDICT=DETECTED (10 check(s) failed, including EVERY intended assertion (1) and with 0 isolation check(s) still passing) | a blocked read of the color record at load is not caught
+      failed: K5 reads blocked at load: the app starts and is usable despite the storage fault
+      failed: K5 reads blocked at load: the page loads with the default colors (it cannot know a record exists) and no page error
+      failed: K5 reads blocked: the new color is applied for this visit
+      failed: K5 reads blocked: the write cannot be read back, so the status says "for this visit only" and does not claim it was saved
+      failed: K5 reads blocked at load: no page errors or console errors
+R7-unknown-role-accepted: scenario R1 exit=1 total=10 failed=2 VERDICT=DETECTED (2 check(s) failed, including EVERY intended assertion (1) and with 1 isolation check(s) still passing) | ccSet accepts an unknown role
+      failed: K1: ccSet refuses every invalid color and every unknown role (including __proto__ and constructor)
+      failed: K1: after all those refusals nothing changed: same computed colors, same inline style, same localStorage, CC.rec still empty
+D1-no-accent-text: scenario R2 exit=1 total=56 failed=14 VERDICT=DETECTED (14 check(s) failed, including EVERY intended assertion (1) and with 1 isolation check(s) still passing) | a custom accent does not set --accent-text
+      failed: K2 accent set: every color property is the custom value or the light default, as expected
+      failed: K2 accent set: exactly the properties of the customised roles are set inline (no others)
+      failed: K2 after setting r: every color property is the custom value or the light default, as expected
+      failed: K2 after setting r: exactly the properties of the customised roles are set inline (no others)
+      failed: K2 after setting g: every color property is the custom value or the light default, as expected
+D2-no-on-accent: scenario R2 exit=1 total=56 failed=14 VERDICT=DETECTED (14 check(s) failed, including EVERY intended assertion (1) and with 1 isolation check(s) still passing) | a custom accent does not set --on-accent
+      failed: K2 accent set: every color property is the custom value or the light default, as expected
+      failed: K2 accent set: exactly the properties of the customised roles are set inline (no others)
+      failed: K2 after setting r: every color property is the custom value or the light default, as expected
+      failed: K2 after setting r: exactly the properties of the customised roles are set inline (no others)
+      failed: K2 after setting g: every color property is the custom value or the light default, as expected
+D3-no-sel: scenario R2 exit=1 total=56 failed=14 VERDICT=DETECTED (14 check(s) failed, including EVERY intended assertion (1) and with 1 isolation check(s) still passing) | a custom accent does not set --sel
+      failed: K2 accent set: every color property is the custom value or the light default, as expected
+      failed: K2 accent set: exactly the properties of the customised roles are set inline (no others)
+      failed: K2 after setting r: every color property is the custom value or the light default, as expected
+      failed: K2 after setting r: exactly the properties of the customised roles are set inline (no others)
+      failed: K2 after setting g: every color property is the custom value or the light default, as expected
+D4-on-accent-always-white: scenario R1 exit=1 total=10 failed=2 VERDICT=DETECTED (2 check(s) failed, including EVERY intended assertion (1) and with 1 isolation check(s) still passing) | --on-accent is always white
+      failed: K1 light: for 300 accents (extremes, borderline greys, the theme's own backgrounds, 280 seeded random) --accent is exact, --accent-text is exactly the documented minimal …
+      failed: K1 dark: for 300 accents (extremes, borderline greys, the theme's own backgrounds, 280 seeded random) --accent is exact, --accent-text is exactly the documented minimal s…
+D5-accent-text-not-shaded: scenario R1 exit=1 total=10 failed=2 VERDICT=DETECTED (2 check(s) failed, including EVERY intended assertion (2) and with 1 isolation check(s) still passing) | --accent-text is the accent itself, never shaded for contrast
+      failed: K1 light: for 300 accents (extremes, borderline greys, the theme's own backgrounds, 280 seeded random) --accent is exact, --accent-text is exactly the documented minimal …
+      failed: K1 dark: for 300 accents (extremes, borderline greys, the theme's own backgrounds, 280 seeded random) --accent is exact, --accent-text is exactly the documented minimal s…
+D6-contrast-threshold-3: scenario R1 exit=1 total=10 failed=2 VERDICT=DETECTED (2 check(s) failed, including EVERY intended assertion (1) and with 1 isolation check(s) still passing) | the accent-text contrast target is lowered from 4.5 to 3
+      failed: K1 light: for 300 accents (extremes, borderline greys, the theme's own backgrounds, 280 seeded random) --accent is exact, --accent-text is exactly the documented minimal …
+      failed: K1 dark: for 300 accents (extremes, borderline greys, the theme's own backgrounds, 280 seeded random) --accent is exact, --accent-text is exactly the documented minimal s…
+D7-contrast-vs-bg-only: scenario R1 exit=1 total=10 failed=1 VERDICT=DETECTED (1 check(s) failed, including EVERY intended assertion (1) and with 2 isolation check(s) still passing) | accent-text contrast is checked against --bg only, not --panel and --raise
+      failed: K1 dark: for 300 accents (extremes, borderline greys, the theme's own backgrounds, 280 seeded random) --accent is exact, --accent-text is exactly the documented minimal s…
+D8-shade-wrong-direction: scenario R1 exit=1 total=10 failed=1 VERDICT=DETECTED (1 check(s) failed, including EVERY intended assertion (1) and with 1 isolation check(s) still passing) | in the dark theme the accent text is shaded toward black instead of white
+      failed: K1 dark: for 300 accents (extremes, borderline greys, the theme's own backgrounds, 280 seeded random) --accent is exact, --accent-text is exactly the documented minimal s…
+T1-theme-change-no-reapply: scenario R3 exit=1 total=18 failed=4 VERDICT=DETECTED (4 check(s) failed, including EVERY intended assertion (2) and with 1 isolation check(s) still passing) | a theme change does not re-derive the custom accent
+      failed: K3 dark: the accent is re-derived against the DARK backgrounds (text contrast ≥ 4.5 on dark --bg/--panel/--raise), the green stays custom, the uncustomised LEDs switched …
+      failed: K3 dark: the derived accent-text really changed with the theme (it is not left over from the light derivation)
+      failed: K3 OS scheme light→dark (no saved theme): accent re-derived for dark, uncustomised LEDs follow the OS, the custom red stays
+      failed: K3 with the dialog open, an OS scheme change updates the "Default #…" text of the uncustomised roles and leaves the custom ones alone
+T2-os-listener-removed: scenario R3 exit=1 total=18 failed=2 VERDICT=DETECTED (2 check(s) failed, including EVERY intended assertion (1) and with 1 isolation check(s) still passing) | the OS color-scheme listener is removed
+      failed: K3 OS scheme light→dark (no saved theme): accent re-derived for dark, uncustomised LEDs follow the OS, the custom red stays
+      failed: K3 with the dialog open, an OS scheme change updates the "Default #…" text of the uncustomised roles and leaves the custom ones alone
+T3-reset-hardcodes-light-palette: scenario R3 exit=1 total=18 failed=6 VERDICT=DETECTED (6 check(s) failed, including EVERY intended assertion (1) and with 1 isolation check(s) still passing) | reset writes the light-theme palette inline instead of removing the overrides
+      failed: K3 dark: the accent is re-derived against the DARK backgrounds (text contrast ≥ 4.5 on dark --bg/--panel/--raise), the green stays custom, the uncustomised LEDs switched …
+      failed: K3 Reset all while dark returns exactly the dark defaults (nothing is hard-coded to the light palette)
+      failed: K3 dark: resetting only the accent restores the dark accent defaults and keeps the custom unlit LED
+      failed: K3 OS scheme light→dark (no saved theme): accent re-derived for dark, uncustomised LEDs follow the OS, the custom red stays
+      failed: K3 with the dialog open, an OS scheme change updates the "Default #…" text of the uncustomised roles and leaves the custom ones alone
+T4-reset-leaves-sel: scenario R2 exit=1 total=56 failed=8 VERDICT=DETECTED (8 check(s) failed, including EVERY intended assertion (1) and with 1 isolation check(s) still passing) | resetting the accent leaves its --sel override behind
+      failed: K2 after resetting accent: every color property is the custom value or the light default, as expected
+      failed: K2 after resetting accent: exactly the properties of the customised roles are set inline (no others)
+      failed: K2 after Reset all colors: every color property is the custom value or the light default, as expected
+      failed: K2 after Reset all colors: exactly the properties of the customised roles are set inline (no others)
+      failed: K2 re-set after reset all: every color property is the custom value or the light default, as expected
+T5-set-does-not-persist: scenario R2 exit=1 total=56 failed=8 VERDICT=DETECTED (8 check(s) failed, including EVERY intended assertion (1) and with 1 isolation check(s) still passing) | ccSet claims success but never writes the record
+      failed: K2 accent set: localStorage "ps-colors" is exactly {"v":1,"accent":"#2255cc"}
+      failed: K2 after setting r: localStorage "ps-colors" is exactly {"v":1,"accent":"#2255cc","r":"#ff00ff"}
+      failed: K2 after setting g: localStorage "ps-colors" is exactly {"v":1,"accent":"#2255cc","g":"#00ff00","r":"#ff00ff"}
+      failed: K2 after setting off: localStorage "ps-colors" is exactly {"v":1,"accent":"#2255cc","g":"#00ff00","r":"#ff00ff","off":"#102030"}
+      failed: K2 after setting y: localStorage "ps-colors" is exactly {"v":1,"accent":"#2255cc","g":"#00ff00","y":"#ffff00","r":"#ff00ff","off":"#102030"}
+T6-no-focus-after-reset: scenario R2 exit=1 total=56 failed=2 VERDICT=DETECTED (2 check(s) failed, including EVERY intended assertion (1) and with 1 isolation check(s) still passing) | after a single Reset the focus is lost
+      failed: K2 reset g: focus moves to its picker (the Reset button just became disabled)
+      failed: K2 reset accent: focus moves to its picker (the Reset button just became disabled)
+T7-no-focus-after-reset-all: scenario R2 exit=1 total=56 failed=1 VERDICT=DETECTED (1 check(s) failed, including EVERY intended assertion (1) and with 0 isolation check(s) still passing) | after Reset all the focus is lost
+      failed: K2 Reset all: status, focus and disabled state
+T8-reset-never-disabled: scenario R0 exit=1 total=17 failed=1 VERDICT=DETECTED (1 check(s) failed, including EVERY intended assertion (1) and with 1 isolation check(s) still passing) | Reset buttons are never disabled
+      failed: K0: opening the dialog shows five pickers holding the CURRENT defaults, labelled "Default #…", with every Reset disabled
+T9-close-focus-to-wrong-control: scenario R0 exit=1 total=17 failed=1 VERDICT=DETECTED (1 check(s) failed, including EVERY intended assertion (1) and with 1 isolation check(s) still passing) | closing the dialog sends focus to another header button instead of the Colors button
+      failed: K0: closing the dialog returns focus to the Colors button
+T10-reset-all-keeps-bad-record: scenario R5 exit=1 total=108 failed=2 VERDICT=DETECTED (2 check(s) failed, including EVERY intended assertion (1) and with 1 isolation check(s) still passing) | Reset all does not remove a refused record from storage
+      failed: K5 "Reset all colors" on a refused record removes it, clears the note, says it was saved and disables itself
+      failed: K5 removal blocked: Reset all shows the defaults now, and the status says "for this visit only" (the stored record could not be removed)
+L1-theme-change-no-led-reread: scenario R8 exit=1 total=30 failed=6 VERDICT=DETECTED (6 check(s) failed, including EVERY intended assertion (2) and with 1 isolation check(s) still passing) | a theme change repaints the meter but does not re-read the LED colors
+      failed: K8 the meter canvas is rendered and, fully lit with no custom colors, shows the light-theme LED defaults (green x6, yellow x3, red x1)
+      failed: K8 theme button to dark (nothing customised): the LED canvas pixels (read WITHOUT any repaint call by the test) are ["#3ecf8e","#3ecf8e","#3ecf8e","#3ecf8e","#3ecf8e","#3…
+      failed: K8 back to light with yellow customised: green/red are the light defaults again: the LED canvas pixels (read WITHOUT any repaint call by the test) are ["#2fb67c","#2fb67c…
+      failed: K8 OS scheme light→dark (no saved theme): the LED canvas changes to the dark defaults on its own
+      failed: K8 OS scheme back to light with a custom red: red stays custom, the others follow
+L2-set-no-led-repaint: scenario R8 exit=1 total=30 failed=8 VERDICT=DETECTED (8 check(s) failed, including EVERY intended assertion (1) and with 1 isolation check(s) still passing) | choosing an LED color does not refresh the LED colors
+      failed: K8 after setting g: the LED canvas pixels (read WITHOUT any repaint call by the test) are ["#00ff00","#00ff00","#00ff00","#00ff00","#00ff00","#00ff00","#e2a417","#e2a417"…
+      failed: K8 after setting y: the LED canvas pixels (read WITHOUT any repaint call by the test) are ["#00ff00","#00ff00","#00ff00","#00ff00","#00ff00","#00ff00","#ffff00","#ffff00"…
+      failed: K8 after setting r: the LED canvas pixels (read WITHOUT any repaint call by the test) are ["#00ff00","#00ff00","#00ff00","#00ff00","#00ff00","#00ff00","#ffff00","#ffff00"…
+      failed: K8 half lit before the unlit color changes: the LED canvas pixels (read WITHOUT any repaint call by the test) are ["#00ff00","#00ff00","#00ff00","#00ff00","#00ff00","#d2d…
+      failed: K8 after setting off: the LED canvas pixels (read WITHOUT any repaint call by the test) are ["#00ff00","#00ff00","#00ff00","#00ff00","#00ff00","#102030","#102030","#10203…
+L3-reset-no-led-repaint: scenario R8 exit=1 total=30 failed=4 VERDICT=DETECTED (4 check(s) failed, including EVERY intended assertion (2) and with 1 isolation check(s) still passing) | a reset does not refresh the LED colors
+      failed: K8 after resetting only green: the LED canvas pixels (read WITHOUT any repaint call by the test) are ["#2fb67c","#2fb67c","#2fb67c","#2fb67c","#2fb67c","#102030","#102030…
+      failed: K8 full again: the LED canvas pixels (read WITHOUT any repaint call by the test) are ["#2fb67c","#2fb67c","#2fb67c","#2fb67c","#2fb67c","#2fb67c","#ffff00","#ffff00","#ff…
+      failed: K8 after Reset all: the LED canvas pixels (read WITHOUT any repaint call by the test) are ["#2fb67c","#2fb67c","#2fb67c","#2fb67c","#2fb67c","#2fb67c","#e2a417","#e2a417"…
+      failed: K8 after Reset on green while playing in the dark theme the live meter shows the DARK default green and the custom blue and custom green are gone
+B1-colors-in-backup-allowlist: scenario R6 exit=1 total=35 failed=13 VERDICT=DETECTED (13 check(s) failed, including EVERY intended assertion (2) and with 0 isolation check(s) still passing) | the backup allow-list also exports ps-colors
+      failed: K6 the backup boundary is unchanged: BACKUP.lsAllow is exactly ["ps-theme"]
+      failed: K6 the backup made while all five colors were customised lists the known entries and carries no color: no "ps-colors" and none of the five custom hex values appears anywh…
+      failed: K6 that backup's browser-storage section is exactly {"ps-theme":"dark"} and its manifest still says only ps-theme is exported
+      failed: K6 hostile bad-pscolors-with-theme: the backup with that ps-colors variant is refused by the browser-storage allow-list and NOTHING changed (IndexedDB stores, localStorag…
+      failed: K6 hostile bad-pscolors-only: the backup with that ps-colors variant is refused by the browser-storage allow-list and NOTHING changed (IndexedDB stores, localStorage incl…
+B2-restore-no-theme-refresh: scenario R6 exit=1 total=35 failed=4 VERDICT=DETECTED (4 check(s) failed, including EVERY intended assertion (1) and with 1 isolation check(s) still passing) | a restore changes the theme but does not re-derive the colors
+      failed: K6 after the restore the THEME is the backup's (dark) and the browser-local colors are exactly as the person had them (same stored record, accent re-derived for dark, gre…
+      failed: K6 after the restore the LED canvas uses the NEW theme's colors without any other action (theme restore refreshes the meter): only the custom green and dark defaults appe…
+      failed: K6 restore of the old main backup (ps-theme dark): completed, theme becomes dark, colors untouched and re-derived for dark
+      failed: K6 control ok-theme-only-regenerated: the same pipeline without the colour key restores ("Library restored"), the theme becomes the archive's and the browser-local colors…
+P1-saved-without-readback: scenario R5 exit=1 total=108 failed=3 VERDICT=DETECTED (3 check(s) failed, including EVERY intended assertion (2) and with 1 isolation check(s) still passing) | the write is reported as saved without reading it back
+      failed: K5 reads blocked: the write cannot be read back, so the status says "for this visit only" and does not claim it was saved
+      failed: K5 dropped write: applied for this visit, nothing stored, status says visit-only
+      failed: K5 first write fails: status says visit-only
+P2-status-always-saved: scenario R5 exit=1 total=108 failed=6 VERDICT=DETECTED (6 check(s) failed, including EVERY intended assertion (3) and with 0 isolation check(s) still passing) | the status line always says "Saved in this browser."
+      failed: K5 reads blocked: the write cannot be read back, so the status says "for this visit only" and does not claim it was saved
+      failed: K5 dropped write: applied for this visit, nothing stored, status says visit-only
+      failed: K5 quota error: both colors applied for this visit, status says visit-only, nothing stored
+      failed: K5 first write fails: status says visit-only
+      failed: K5 removal blocked: Reset all shows the defaults now, and the status says "for this visit only" (the stored record could not be removed)
+P3-failure-counts-as-saved: scenario R5 exit=1 total=108 failed=4 VERDICT=DETECTED (4 check(s) failed, including EVERY intended assertion (3) and with 0 isolation check(s) still passing) | a storage exception is treated as a successful save
+      failed: K5 reads blocked: the write cannot be read back, so the status says "for this visit only" and does not claim it was saved
+      failed: K5 quota error: both colors applied for this visit, status says visit-only, nothing stored
+      failed: K5 removal blocked: Reset all shows the defaults now, and the status says "for this visit only" (the stored record could not be removed)
+      failed: K5 localStorage denied entirely: the color applies for this visit and the status says so
+A1-dialog-unnamed: scenario R7 exit=1 total=24 failed=1 VERDICT=DETECTED (1 check(s) failed, including EVERY intended assertion (1) and with 1 isolation check(s) still passing) | the dialog element itself is not named
+      failed: K7 the <dialog> ITSELF is a modal dialog named "Colors" through aria-labelledby (not merely its inner form)
+A2-stale-name-kept: scenario R7 exit=1 total=24 failed=1 VERDICT=DETECTED (1 check(s) failed, including EVERY intended assertion (1) and with 1 isolation check(s) still passing) | the shared dialog element keeps a previous name when reused
+      failed: K7 another dialog opened through the shared element straight after Colors (read before any close event runs) does NOT inherit the name "Colors" or a stale aria-label
+A3-name-not-removed-on-close: scenario R7 exit=1 total=24 failed=2 VERDICT=DETECTED (2 check(s) failed, including EVERY intended assertion (1) and with 1 isolation check(s) still passing) | closing the Colors dialog leaves its name on the shared element
+      failed: K7 closing the dialog removes the "Colors" name from the shared <dialog> (the close event is asynchronous, so allow it up to 1.5 s)
+      failed: K7 Escape closes the dialog, returns focus to the Colors button and removes the dialog name
+A4-status-not-live: scenario R7 exit=1 total=24 failed=1 VERDICT=DETECTED (1 check(s) failed, including EVERY intended assertion (1) and with 1 isolation check(s) still passing) | the status line is not a polite live region
+      failed: K7 results are announced through a polite status region; the color rows are a labelled group; ids in the page are unique
+A5-reset-unnamed: scenario R7 exit=1 total=24 failed=1 VERDICT=DETECTED (1 check(s) failed, including EVERY intended assertion (1) and with 1 isolation check(s) still passing) | the Reset buttons lose their accessible names
+      failed: K7 each Reset is a real button (type=button) whose accessible name says which color it resets
+A6-label-detached: scenario R7 exit=1 total=24 failed=1 VERDICT=DETECTED (1 check(s) failed, including EVERY intended assertion (1) and with 1 isolation check(s) still passing) | the color pickers lose their label association
+      failed: K7 each color picker is a native color input with exactly one visible label naming its role
+B3-restore-accepts-unknown-ls-key: scenario R6 exit=1 total=35 failed=11 VERDICT=DETECTED (11 check(s) failed, including EVERY intended assertion (2) and with 3 isolation check(s) still passing) | a restore no longer refuses a backup whose browser-storage section carries a key outside the allow-list (so a hostile ps-colors entry is read)
+      failed: K6 hostile bad-pscolors-with-theme: the backup with that ps-colors variant is refused by the browser-storage allow-list and NOTHING changed (IndexedDB stores, localStorag…
+      failed: K6 hostile bad-pscolors-only: the backup with that ps-colors variant is refused by the browser-storage allow-list and NOTHING changed (IndexedDB stores, localStorage incl…
+      failed: K6 hostile bad-pscolors-accent-only: the backup with that ps-colors variant is refused by the browser-storage allow-list and NOTHING changed (IndexedDB stores, localStora…
+      failed: K6 hostile bad-pscolors-empty-record: the backup with that ps-colors variant is refused by the browser-storage allow-list and NOTHING changed (IndexedDB stores, localStor…
+      failed: K6 hostile bad-pscolors-garbage: the backup with that ps-colors variant is refused by the browser-storage allow-list and NOTHING changed (IndexedDB stores, localStorage i…
+V1-reset-touches-volume: scenario R4 exit=1 total=15 failed=1 VERDICT=DETECTED (1 check(s) failed, including EVERY intended assertion (1) and with 1 isolation check(s) still passing) | a color reset also resets the volume to its default
+      failed: K4 Reset all left the non-default volume and the saved session volume alone
+V2-set-touches-volume: scenario R4 exit=1 total=15 failed=1 VERDICT=DETECTED (1 check(s) failed, including EVERY intended assertion (1) and with 1 isolation check(s) still passing) | choosing a color also changes the volume
+      failed: K4 setting all five colors and the theme changed neither the volume, the slider, the mute state nor the saved session volume
+TOTAL: 46 mutants | DETECTED (valid, complete, intended check failed): 46 | SURVIVED or intended check not failed: 0 | ERROR/INCOMPLETE: 0 | control runs invalid: 0

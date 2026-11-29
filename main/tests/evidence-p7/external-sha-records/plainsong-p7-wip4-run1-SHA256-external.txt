@@ -1,0 +1,14 @@
+# Plainsong Phase 7 WIP4 compact A4 runtime proof (NOT unified81 release proof; P7 NOT RELEASE; P6 promoted). Created 2026-11-15T13:57:51Z
+13792783 bytes  cf8babb568bbc5687045f04e7cf9b9e1ef4f88892274de18747b8fb92dd75874  plainsong-p7-wip4-run1-a4-proof.zip
+Inner self-excluding manifest MANIFEST.sha256 (377 files); fresh-extract verification: manifest verify exit=0; diff -r a4 exit=0.
+Identity gate: harness 66843b9f95b28a02ca2224f32efeec3e3eaf6e277cc2f74d1ab5c75928ffc699 | generator 9367e67b0e203ce10dd7239445efa18b0ebac13db40efcda5c411420feba334d | catalog ccc19c0acbc2db698561cba1d710ee21fcaccc9c343fa5bf9b8b50485de6cc3a IDENTITY GATE PASSED 
+ISO UTC run start 2026-11-15T13:57:10.418699559Z end 2026-11-15T13:57:48.274079462Z; wrapper (run_mutants_7.sh) RC 0; runner.xtrace.log CARRIES epoch timestamps on trace lines
+RUNNER CONTROLS: 109 / 109 pass
+control W3: OK - unmutated app passed all 24 checks; every needle of the scenario resolves to exactly one passing check
+A4-shortcuts-leak: scenario W3 exit=1 total=24 failed=3 VERDICT=DETECTED (3 check(s) failed, including EVERY intended assertion (2) and with 2 isolation check(s) still passing) | global shortcuts also fire while a radio has focus
+TOTAL: 1 mutants | DETECTED (valid, complete, intended check failed): 1 | SURVIVED or intended check not failed: 0 | ERROR/INCOMPLETE: 0 | control runs invalid: 0
+      failed: W3 the arrow keys move and select inside the group (Right/Down next, Left/Up previous): six presses give scope, spec, mirror, spec, scope, leds, and each choice is applie…
+      failed: W3 those arrow presses did not trigger the global shortcuts: measured at EACH of the six presses separately (WIP4: so opposing keys cannot cancel each other) playback adv…
+      failed: W3 letter shortcuts typed while a radio has focus (q, m, s) do nothing: the panel stays open, not muted, shuffle unchanged
+TOTAL: 1 mutants | DETECTED (valid, complete, intended check failed): 1 | SURVIVED or intended check not failed: 0 | ERROR/INCOMPLETE: 0 | control runs invalid: 0
+tree: WHOLE-TREE-IDENTICAL; fixtures: FIXTURES-IDENTICAL; runner catalog vs frozen WIP4 catalog: diff -r exit=0

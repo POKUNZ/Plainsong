@@ -1,0 +1,208 @@
+--- /home/claude/p7-wip3-before/phase7.test.js	2026-11-15 01:51:32.000000000 +0700
++++ phase7.test.js	2026-11-15 11:37:01.763743834 +0700
+@@ -60,8 +60,8 @@
+   for (const n of ['put', 'add', 'delete', 'clear']) { const o = IDBObjectStore.prototype[n]; IDBObjectStore.prototype[n] = function (...a) { try { window.__tw.push({ store: this.name, op: n, key: (n === 'put' || n === 'add') ? (a[0] && a[0].id) : a[0] }); } catch (e) { } return o.apply(this, a); }; }   // every write to any store (the harness filters by store)
+ };
+ const ALLBLOCKED = [], ALLSCN = []; let CUR = '';
+-async function newPage(browser, { viewport, colorScheme, init } = {}) {
+-  const ctx = await browser.newContext({ viewport: viewport || { width: 1280, height: 800 }, acceptDownloads: true, colorScheme: colorScheme || 'light' });
++async function newPage(browser, { viewport, colorScheme, reducedMotion, init } = {}) {
++  const ctx = await browser.newContext({ viewport: viewport || { width: 1280, height: 800 }, acceptDownloads: true, colorScheme: colorScheme || 'light', ...(reducedMotion ? { reducedMotion } : {}) });   // WIP3: reducedMotion is a CONTEXT option so it is in force BEFORE the first navigation (the app reads its preference while loading)
+   await ctx.addInitScript(SPY);
+   for (const s of init || []) await ctx.addInitScript(s);
+   const page = await ctx.newPage(); const errs = [];
+@@ -76,9 +76,9 @@
+ // behaviour and is blocked here. Every flow below runs from the Library screen, which makes no network request, so a request DURING export/restore
+ // can only come from the backup/restore code itself (or from a song cover the backup asks the page to display).
+ const toLibrary = async page => { await page.click('[data-nav="library"]'); await sleep(400); };
+-async function boot(page) {
++async function boot(page, ms = 30000) {
+   await page.goto(URL);
+-  await page.waitForFunction(() => document.querySelector('#libStat') && typeof DB !== 'undefined' && DB.ok);
++  await page.waitForFunction(() => document.querySelector('#libStat') && typeof DB !== 'undefined' && DB.ok, undefined, { timeout: ms });
+   await sleep(1300); await toLibrary(page);
+ }
+ async function reload(page) { await page.reload(); await page.waitForFunction(() => document.querySelector('#libStat') && typeof DB !== 'undefined' && DB.ok); await sleep(1500); await toLibrary(page); }
+@@ -192,8 +192,8 @@
+ const modeNow = page => page.evaluate(() => ({ checked: (document.querySelector('#viz input:checked') || {}).value || null, dv: M.cv.dataset.viz }));
+ const vizText = page => page.evaluate(() => ({ state: document.getElementById('vizState').textContent, msg: document.getElementById('vizMsg').textContent }));
+ const hookFrames = page => page.evaluate(() => { window.__mf = []; if (!window.__mfHooked) { const o = window.meterFrame; window.meterFrame = function (ts) { window.__mf.push(ts); return o.apply(this, arguments); };
+-    const raf = window.requestAnimationFrame.bind(window); window.__pend = 0; window.__maxPend = 0; window.__scheduled = 0;
+-    window.requestAnimationFrame = cb => { if (cb === window.meterFrame) { window.__pend++; window.__scheduled++; window.__maxPend = Math.max(window.__maxPend, window.__pend); return raf(ts => { window.__pend--; cb(ts); }); } return raf(cb); }; window.__mfHooked = true; } });   // binds the REAL loop callback: at most one pending meterFrame at any moment
++    const raf = window.requestAnimationFrame.bind(window); window.__pend = 0; window.__maxPend = 0; window.__scheduled = 0; window.__capped = 0;
++    window.requestAnimationFrame = cb => { if (cb === window.meterFrame) { if (window.__pend >= 4) { window.__capped++; return 0; } window.__pend++; window.__scheduled++; window.__maxPend = Math.max(window.__maxPend, window.__pend); return raf(ts => { window.__pend--; cb(ts); }); } return raf(cb); }; window.__mfHooked = true; } });   // binds the REAL loop callback: at most one pending meterFrame at any moment. WIP3 SAFETY CAP: when 4 meterFrames are ALREADY pending a further request is refused and counted in __capped (the real app keeps one pending, so only a loop that doubles itself can reach this); a runaway loop thus becomes a bounded, recorded failure of the one-loop checks instead of freezing the page and aborting the scenario
+ const frames = async (page, ms) => { await page.evaluate(() => { window.__mf.length = 0; }); await sleep(ms); return page.evaluate(() => window.__mf.slice()); };
+ const dupFrames = a => a.length - new Set(a).size;
+ async function playTrack(page, idx = 0) {   // real playback prerequisite: not paused AND currentTime advanced by a positive delta
+@@ -225,6 +225,8 @@
+   const scn = async (n, fn) => { if (!want(n)) return; CUR = 'W' + n; try { await fn(); finished.push(n); } catch (e) { aborted.push(n); rec(`W${n}: the scenario ABORTED with an exception before its last check (a test or app fault, not a pass)`, false, (e && e.stack) || e); } };
+   const endPage = (tag, errs) => { rec(`${tag}: no page errors or console errors`, errs.length === 0, errs.slice(0, 3).join(' || ')); };
+   const freshPage = async (opts = {}) => { const { ls, extra, ...rest } = opts; const o = await newPage(browser, { ...rest, init: [lsInit(ls || []), AUDSPY].concat(extra || []) }); await boot(o.page); return o; };
++  // WIP3: like freshPage, but a boot failure is RETURNED (with the real error text) instead of thrown, so a caller can record its named check as FAILED and carry on with the rest of its scenario
++  const tryPage = async (opts = {}, ms = 20000) => { const { ls, extra, ...rest } = opts; const o = await newPage(browser, { ...rest, init: [lsInit(ls || []), AUDSPY].concat(extra || []) }); try { await boot(o.page, ms); return { o }; } catch (e) { return { o, err: String((e && e.message) || e).split('\n')[0].slice(0, 300) }; } };
+   const LONG = makeTone(path.join(WORK, 'wav', 'Test Tone - Long Mix.wav'), 90);
+   const pageSrc = page => page.evaluate(() => fetch(location.href.split('#')[0]).then(r => r.text()));
+   const openColors = async page => { await page.click('[data-act="colors"]'); await page.waitForSelector('#dlg[open] #ccForm'); };
+@@ -238,8 +240,8 @@
+     await openNP(page); await hookFrames(page);
+     const ls0 = await lsOf(page), w0 = await page.evaluate(() => window.__lsw.slice());
+     rec('W0 loading the page and opening Now Playing writes nothing: no ps-viz and no ps-colors key, and no localStorage write or removal at all', !('ps-viz' in ls0) && !('ps-colors' in ls0) && w0.length === 0, J({ ls0, w0 }));
+-    const st = await page.evaluate(() => { const g = document.getElementById('viz'), leg = g && g.querySelector('legend'), rs = [...document.querySelectorAll('#viz input')]; return { tag: g && g.tagName, nGroups: document.querySelectorAll('#viz').length, legend: leg && leg.textContent.trim(), radios: rs.map(r => ({ type: r.type, name: r.name, value: r.value, checked: r.checked, label: r.closest('label') ? r.closest('label').innerText.trim() : null })), canvases: document.querySelectorAll('#meter').length, anyCanvas: document.querySelectorAll('canvas').length, audios: [...document.querySelectorAll('audio')].map(a => a.id), aria: M.cv.getAttribute('aria-hidden'), dv: M.cv.dataset.viz, allow: BACKUP.lsAllow.slice() }; });
+-    rec('W0 the selector is a native fieldset with the visible legend "Visualizer"', st.tag === 'FIELDSET' && st.nGroups === 1 && st.legend === 'Visualizer', J(st));
++    const st = await page.evaluate(() => { const g = document.getElementById('viz'), leg = g && g.querySelector('legend'), legBox = leg && leg.getBoundingClientRect(), legCs = leg && getComputedStyle(leg), rs = [...document.querySelectorAll('#viz input')]; return { tag: g && g.tagName, nGroups: document.querySelectorAll('#viz').length, legend: leg && leg.textContent.trim(), legVisible: !!(leg && !leg.hidden && legCs.display !== 'none' && legCs.visibility === 'visible' && legBox.width > 0 && legBox.height > 0), radios: rs.map(r => ({ type: r.type, name: r.name, value: r.value, checked: r.checked, label: r.closest('label') ? r.closest('label').innerText.trim() : null })), canvases: document.querySelectorAll('#meter').length, anyCanvas: document.querySelectorAll('canvas').length, audios: [...document.querySelectorAll('audio')].map(a => a.id), aria: M.cv.getAttribute('aria-hidden'), dv: M.cv.dataset.viz, allow: BACKUP.lsAllow.slice() }; });
++    rec('W0 the selector is a native fieldset with the visible legend "Visualizer"', st.tag === 'FIELDSET' && st.nGroups === 1 && st.legend === 'Visualizer' && st.legVisible === true, J(st));
+     rec('W0 the selector holds exactly five native radio inputs in one group named viz, in the order LED bars, Waveform, Spectrogram, Mirror, Off, each with its visible label text', J(st.radios.map(r => [r.type, r.name, r.value, r.label])) === J(MODES.map(m => ['radio', 'viz', m, LABEL[m]])), J(st.radios));
+     rec('W0 by default exactly one radio is checked: LED bars, and the canvas is marked LED bars (the Phase 1-6 meter stays the default)', J(st.radios.filter(r => r.checked).map(r => r.value)) === '["leds"]' && st.dv === 'leds', J({ dv: st.dv }));
+     rec('W0 nothing was added to the page: one meter canvas, one canvas element, still exactly the two audio elements aL and aW; the canvas stays aria-hidden', st.canvases === 1 && st.anyCanvas === 1 && J(st.audios) === '["aL","aW"]' && st.aria === 'true', J(st));
+@@ -286,7 +288,7 @@
+     await inject(page, { wv: new Array(96).fill(0) });
+     { const a = await analyze(page); rec('W1 Waveform with silence: a flat accent line in the middle rows only (no accent pixel outside rows middle-2 .. middle+1)', a.cnt.acc >= w && a.box.acc.y0 >= mid - 2 && a.box.acc.y1 <= mid + 1, J(a)); }
+     // --- Mirror
+-    await pick(page, 'mirror'); await inject(page, { lv, pk: lv }); images.mirror = await imgB64(page);   // peaks at the bar edge here, so the edge probes below see only the shape
++    await pick(page, 'mirror'); await inject(page, { lv, pk: new Array(N).fill(0) }); images.mirror = await imgB64(page);   // WIP3: ALL peaks are zero here (no tick is drawn), so the only thing that can paint an opaque accent line along a band edge is the outline stroke itself (before, pk=lv put ticks exactly on the edges and satisfied the outline oracle without it)
+     { const pts = [], want = []; const ok = []; let n = 0, bad = [];
+       for (let i = 0; i < N; i++) { if (lv[i] * amp < 9) continue; n++; const x = Math.floor((i + .5) / N * w), edge = mid - lv[i] * amp, edgeB = mid + lv[i] * amp;
+         const p = await pix(page, [[x, Math.floor(edge) + 4], [x, Math.floor(edge) - 3], [x, Math.floor(edgeB) - 5], [x, Math.ceil(edgeB) + 3]]);
+@@ -294,7 +296,7 @@
+         if (!(inTop && outTop && inBot && outBot)) bad.push({ i, x, edge, p }); }
+       rec('W1 Mirror: for every band tall enough to sample, just inside the top and bottom edge is the 35% accent fill and just outside is transparent, mirrored about the middle', n >= 5 && bad.length === 0, J({ n, bad: bad.slice(0, 2) })); }
+     { const bad = []; let n = 0; for (let i = 0; i < N; i++) { if (lv[i] * amp < 9) continue; n++; const x = Math.floor((i + .5) / N * w), edge = mid - lv[i] * amp, edgeB = mid + lv[i] * amp, top = await colSpan(page, x); const hit = (y0, y1) => top.slice(Math.max(0, y0), y1 + 1).some(c => near(c, PAL.acc, 3) && c[3] >= 150); if (!(hit(Math.floor(edge) - 1, Math.floor(edge) + 1) && hit(Math.floor(edgeB) - 1, Math.floor(edgeB) + 1))) bad.push({ i, x, edge, edgeB }); }
+-      rec('W1 Mirror outline: along the top and bottom edge of every sampled band there is an almost opaque accent line (alpha at least 150, within one pixel row of the expected edge)', n >= 5 && bad.length === 0, J(bad.slice(0, 2))); }
++      rec('W1 Mirror outline: with ALL peaks zero (no tick drawn) along the top and bottom edge of every sampled band there is an almost opaque accent line (alpha at least 150, within one pixel row of the expected edge)', n >= 5 && bad.length === 0, J(bad.slice(0, 2))); }
+     await inject(page, { lv, pk: pkM });
+     { const ticks = [], bad = []; for (let i = 0; i < N; i += 4) { const x = Math.floor((i + .5) / N * w), y = Math.round(mid - pkM[i] * amp), p = (await pix(page, [[x, Math.min(h - 1, Math.max(0, y))]]))[0]; if (!(near(p, PAL.acc, 3) && p[3] >= 150)) bad.push({ i, x, y, p }); }
+       rec('W1 Mirror: the peak ticks are accent at the expected heights above the shape (7 sampled bands, at least 150 of 255 opaque: a 2 px tick can straddle two pixel rows)', bad.length === 0, J(bad.slice(0, 2))); }
+@@ -389,12 +391,17 @@
+       rec('W2 Mirror is symmetric about the middle: in a live frame at most 3% of the pixel pairs (row y and its mirror row) differ in opacity by more than 20', best !== null && best <= 0.03, J(best));
+     });
+     await gated(async () => {
+-      await pick(page, 'off'); await sleep(400); const a = await analyze(page), fr = await frames(page, 800), t0 = await page.evaluate(() => A.currentTime); await sleep(700); const t1 = await page.evaluate(() => A.currentTime);
++      // WIP3: the analyser counters are snapshotted in the SAME synchronous task as the click that chooses Off, so the meterFrame that is already pending at that instant is covered by the Off checks below (before, the baseline was taken after it had run)
++      const atOff = await page.evaluate(() => { const s = { f: window.__aud.fdata, t: window.__aud.tdata }; document.querySelector('#viz input[value="off"]').click(); return s; }); await sleep(150); await sleep(250); const a = await analyze(page), fr = await frames(page, 800), t0 = await page.evaluate(() => A.currentTime); await sleep(700); const t1 = await page.evaluate(() => A.currentTime);
+       rec('W2 Off while really playing: the canvas is completely transparent, no meter frame runs in 0.8 s, and the song keeps playing (currentTime advanced)', a.cnt.none === w * h && fr.length === 0 && t1 - t0 > 0.4, J({ none: a.cnt.none, frames: fr.length, dt: t1 - t0 }));
+-      const fd0 = await page.evaluate(() => window.__aud.fdata); await sleep(500); const fd1 = await page.evaluate(() => window.__aud.fdata);
+-      rec('W2 Off analyses nothing: no frequency or time-domain read in 0.5 s', fd0 === fd1, J({ fd0, fd1 }));
+-      await pick(page, 'scope'); const wb = await waitFor(async () => { const x = await analyze(page); return { ok: x.cnt.acc > 150, x }; }, 4000);
+-      rec('W2 leaving Off while playing brings the picture back within 4 s', wb && wb.ok, J(wb && wb.x.cnt));
++      await sleep(500); const atEnd = await page.evaluate(() => ({ f: window.__aud.fdata, t: window.__aud.tdata }));
++      rec('W2 Off analyses nothing: no frequency-data or time-domain read at all from the very instant Off was chosen (snapshot taken in the same task as the click, so the frame already pending then is included) through the following 2+ s (about 2.4 s)', atEnd.f === atOff.f && atEnd.t === atOff.t, J({ atOff, atEnd }));
++      const bk0 = await page.evaluate(() => ({ td: window.__aud.tdata, fr: window.__mf.length }));
++      await pick(page, 'scope'); const wb = await waitFor(async () => { const x = await analyze(page), n = await page.evaluate(() => ({ td: window.__aud.tdata, fr: window.__mf.length })); return { ok: x.cnt.acc > 150 && n.fr - bk0.fr >= 5 && n.td - bk0.td >= 5, x, n }; }, 4000);
++      rec('W2 leaving Off while playing brings the picture back within 4 s: the accent trace is drawn AND the loop really restarted (at least 5 new meterFrames and at least 5 new time-domain reads, so a single static repaint at the click is not enough)', wb && wb.ok, J(wb && { cnt: wb.x.cnt, bk0, n: wb.n }));
++      // WIP3: one graph AFTER every mode (and Off, and back) has been chosen while playing, not only before any mode was chosen
++      const au9 = await audSnap(page);
++      rec('W2 after every mode has been chosen while playing (LED bars, Waveform, Spectrogram, Mirror, Off, Waveform again) there is still exactly one graph: one AudioContext, one media source for aL, one analyser (the app\'s), ten EQ filters, one gain, the same thirteen connections', au9.ctx === 1 && au9.src === 1 && J(au9.srcEls) === '["aL"]' && au9.an === 1 && au9.anIsG === true && au9.bq === 10 && au9.gain === 1 && au9.conn === 13 && J(au9.edges.slice().sort()) === J(GRAPH_EDGES.slice().sort()), J(au9));
+     });
+     endPage('W2', P.errs); await P.ctx.close();
+   });
+@@ -408,9 +415,11 @@
+     const allRadios = await page.getByRole('group', { name: 'Visualizer', exact: true }).getByRole('radio').count();
+     rec('W3 the browser\'s own accessibility tree exposes one group named "Visualizer" holding exactly five radios, each with the accessible name of its visible label (LED bars, Waveform, Spectrogram, Mirror, Off)', grp === 1 && allRadios === 5 && MODES.every(m => roles[m] === 1), J({ grp, allRadios, roles }));
+     const chk = await page.getByRole('radio', { name: 'LED bars', exact: true }).isChecked(); rec('W3 the checked state is exposed to assistive technology: LED bars is the checked radio', chk === true, '');
++    const leg = await page.evaluate(() => { const l = document.querySelector('#viz legend'); if (!l) return { none: true }; const cs = getComputedStyle(l), r = l.getBoundingClientRect(); return { text: l.textContent.trim(), hiddenAttr: l.hidden, disp: cs.display, vis: cs.visibility, w: +r.width.toFixed(1), h: +r.height.toFixed(1), fs: cs.fontSize }; });
++    rec('W3 the group legend "Visualizer" is really VISIBLE on screen (WIP3: the accessibility-tree check alone does not notice a hidden legend): the text is Visualizer, the hidden attribute is off, display is not none, visibility is visible and the box is not empty', leg.text === 'Visualizer' && leg.hiddenAttr === false && leg.disp !== 'none' && leg.vis === 'visible' && leg.w > 0 && leg.h > 0, J(leg));
+     await page.evaluate(() => { S.vol = .55; S.muted = false; applyVol(); });
+     const pb = await playTrack(page); rec('W3 prerequisite: a local song is really playing so a stray global shortcut would be visible (currentTime advanced, volume 55%)', pb.ok, J(pb));
+-    const gated = fn => pb.ok ? fn() : withMissing('local playback did not start', fn);
++    const gated = fn => pb.ok ? fn() : withMissing('local playback did not start', fn); let w3reopened = false;
+     await gated(async () => {
+       const t0 = await page.evaluate(() => A.currentTime), w0 = Date.now();
+       await page.click('#viz label:has-text("LED bars")'); await sleep(100);
+@@ -422,12 +431,14 @@
+       await page.keyboard.press('q'); await page.keyboard.press('m'); await page.keyboard.press('s'); await sleep(150);
+       const g2 = await page.evaluate(() => ({ np: document.body.classList.contains('np-open'), muted: S.muted, shuffle: S.shuffle }));
+       rec('W3 letter shortcuts typed while a radio has focus (q, m, s) do nothing: the panel stays open, not muted, shuffle unchanged', g2.np && !g2.muted && g2.shuffle === false, J(g2));
++      // WIP3 bounded recovery: if a leaked shortcut closed the panel (the failure was already recorded above), reopen it through the app's own toggle so the remaining W3 checks still RUN and report what they really see
++      await page.evaluate(() => { if (!document.body.classList.contains('np-open')) toggleNP(true); }); await sleep(500); w3reopened = !g2.np;
+     });
+     // focus order and the visible focus ring
+     await page.click('#viz label:has-text("Waveform")'); await sleep(100); await page.keyboard.press('ArrowRight'); await sleep(100);
+     const ring = await page.evaluate(() => { const i = document.activeElement, sp = i && i.nextElementSibling, cs = sp && getComputedStyle(sp), acc = getComputedStyle(document.documentElement).getPropertyValue('--accent-text').trim(); return { name: i && i.name, value: i && i.value, fv: i && i.matches(':focus-visible'), style: cs && cs.outlineStyle, width: cs && cs.outlineWidth, color: cs && cs.outlineColor, acc }; });
+     const ac = ring.acc && ring.acc[0] === '#' ? [1, 3, 5].map(i => parseInt(ring.acc.slice(i, i + 2), 16)) : null;
+-    rec('W3 keyboard focus shows a visible ring: the focused radio matches :focus-visible and its label pill has a 2px solid outline in the accent-text color', ring.name === 'viz' && ring.fv === true && ring.style === 'solid' && ring.width === '2px' && ac && J(rgbParse(ring.color)) === J(ac), J(ring));
++    rec('W3 keyboard focus shows a visible ring: the focused radio matches :focus-visible and its label pill has a 2px solid outline in the accent-text color', ring.name === 'viz' && ring.fv === true && ring.style === 'solid' && ring.width === '2px' && ac && J(rgbParse(ring.color)) === J(ac), J({ ...ring, panelReopenedAfterShortcutCheck: w3reopened }));
+     await page.keyboard.press('Tab'); await sleep(100); const out = await page.evaluate(() => ({ inViz: !!(document.activeElement && document.activeElement.closest('#viz')), tag: document.activeElement && document.activeElement.tagName }));
+     await page.keyboard.press('Shift+Tab'); await sleep(100); const back = await page.evaluate(() => ({ ok: document.activeElement.matches('#viz input:checked'), v: document.activeElement.value }));
+     rec('W3 the group is ONE tab stop: Tab leaves it (focus is no longer inside the selector) and Shift+Tab returns to the checked radio', out.inViz === false && back.ok === true, J({ out, back }));
+@@ -438,12 +449,12 @@
+     const crs = arr => arr.map(x => ({ v: x.v, c: x.checked, r: +contrast(rgbParse(x.color), rgbParse(x.bg)).toFixed(2) }));
+     rec('W3 label text contrast is at least 4.5:1 for every choice (checked and unchecked) in the light theme and in the dark theme', crs(light).every(x => x.r >= 4.5) && crs(dark).every(x => x.r >= 4.5), J({ light: crs(light), dark: crs(dark) }));
+     rec('W3 the checked choice is not shown by color alone: its pill is inverted (different background than the unchecked ones), and the real input stays focusable (opacity 0, not display:none)', light.find(x => x.checked).bg !== light.find(x => !x.checked).bg && light.every(x => x.op === '0'), J(light.map(x => [x.v, x.bg, x.op])));
+-    const sem = await page.evaluate(() => { const i = document.querySelector('#viz input'); const cs = getComputedStyle(i); return { disp: cs.display, vis: cs.visibility, tab: i.tabIndex }; });
+-    rec('W3 the radios are really focusable controls (not display:none, not hidden, tabindex not negative)', sem.disp !== 'none' && sem.vis === 'visible' && sem.tab >= 0, J(sem));
++    const sem = await page.evaluate(() => [...document.querySelectorAll('#viz input')].map(i => { const cs = getComputedStyle(i); i.focus(); return { v: i.value, disp: cs.display, vis: cs.visibility, tab: i.tabIndex, dis: i.disabled, focused: document.activeElement === i }; }));
++    rec('W3 the radios are really focusable controls: ALL FIVE are not display:none, not hidden, not disabled, have a tabindex that is not negative, and really take keyboard focus when focus() is called (WIP3: this used to look at the first radio only)', sem.length === 5 && sem.every(x => x.disp !== 'none' && x.vis === 'visible' && x.tab >= 0 && x.dis === false && x.focused === true), J(sem));
+     endPage('W3 desktop', P.errs); await P.ctx.close();
+     // reduced motion
+-    const Rm = await freshPage({ colorScheme: 'light' }), rm = Rm.page; await rm.emulateMedia({ reducedMotion: 'reduce' }); await openNP(rm); await rig(rm);
+-    const rmInfo = await rm.evaluate(() => ({ rm: matchMedia('(prefers-reduced-motion: reduce)').matches, td: parseFloat(getComputedStyle(document.querySelector('#viz .vopt span')).transitionDuration), mode: document.querySelector('#viz input:checked').value }));
++    const Rm = await freshPage({ colorScheme: 'light', reducedMotion: 'reduce' }), rm = Rm.page; await openNP(rm); await rig(rm);   // WIP3: reduced motion is requested by the browser context BEFORE the page loads (it used to be emulated after boot, when the default mode had already been chosen)
++    const rmInfo = await rm.evaluate(() => ({ rm: matchMedia('(prefers-reduced-motion: reduce)').matches, vzMode: VZ.mode, vzState: VZ.state, td: parseFloat(getComputedStyle(document.querySelector('#viz .vopt span')).transitionDuration), mode: document.querySelector('#viz input:checked').value }));
+     rec('W3 reduced motion requested: the selector has no meaningful transition (at most 1 ms) and the default mode is still LED bars (no default change is made for this setting)', rmInfo.rm && rmInfo.td <= 0.001 && rmInfo.mode === 'leds', J(rmInfo));
+     await pick(rm, 'scope'); await inject(rm, { wv: Array.from({ length: 96 }, (_, i) => 0.5 * Math.sin(2 * Math.PI * i / 95)) }); const ra = await analyze(rm, { acc: DEFAULT_ACCENT }); rec('W3 reduced motion requested: choosing Waveform still works and draws (the canvas is not a CSS animation; "Off" is the person\'s switch)', ra.cnt.acc > 150, J(ra.cnt));
+     await pick(rm, 'off'); const ro = await analyze(rm, { acc: DEFAULT_ACCENT }); rec('W3 reduced motion requested: Off clears the canvas', ro.cnt.none === ro.w * ro.h, J(ro.cnt));
+@@ -503,9 +514,14 @@
+       'reads are blocked but writes work': `(() => { Storage.prototype.getItem = function (k) { window.__lsr.push(['get', k, 'THROW']); throw new DOMException('denied', 'SecurityError'); }; })();`
+     };
+     for (const [why, script] of Object.entries(FAIL)) {
+-      const Q = await freshPage({ colorScheme: 'light', extra: [script] }), q = Q.page; await openNP(q); const tr0 = await q.evaluate(() => window.__lsr.filter(x => x[1] === 'ps-viz').length);
++      const nm = `W4 ${why}: the page starts with LED bars, tries to read the key, and after choosing Waveform it IS applied for this visit (radio, canvas mode and the real Waveform picture) while the message says "For this visit only: this browser would not keep the setting." and never "Saved in this browser"; the write was attempted; no page errors`;
++      const T4 = await tryPage({ colorScheme: 'light', extra: [script] }), Q = T4.o, q = Q.page;
++      if (T4.err) { rec(nm, false, J({ pageDidNotStart: true, error: T4.err, pageErrors: Q.errs.slice(0, 3) })); await Q.ctx.close(); continue; }   // WIP3: a page that cannot start under this storage failure is a real FAILED observation of THIS check; the other cases and checks still run
++      try {
++      await openNP(q); const tr0 = await q.evaluate(() => window.__lsr.filter(x => x[1] === 'ps-viz').length);
+       const st0 = await modeNow(q); await pick(q, 'scope'); const st = await modeNow(q), tx = await vizText(q), id = await idleCheck(q, 'scope'), att = await q.evaluate(() => window.__lsw.filter(x => x[1] === 'ps-viz'));
+-      rec(`W4 ${why}: the page starts with LED bars, tries to read the key, and after choosing Waveform it IS applied for this visit (radio, canvas mode and the real Waveform picture) while the message says "For this visit only: this browser would not keep the setting." and never "Saved in this browser"; the write was attempted; no page errors`, st0.checked === 'leds' && tr0 >= 1 && st.checked === 'scope' && st.dv === 'scope' && id === 'ok' && tx.msg === 'For this visit only: this browser would not keep the setting.' && !/Saved in this browser/.test(tx.msg) && att.length >= 1 && Q.errs.length === 0, J({ st0, tr0, st, id, msg: tx.msg, att, errs: Q.errs.slice(0, 2) }));
++      rec(nm, st0.checked === 'leds' && tr0 >= 1 && st.checked === 'scope' && st.dv === 'scope' && id === 'ok' && tx.msg === 'For this visit only: this browser would not keep the setting.' && !/Saved in this browser/.test(tx.msg) && att.length >= 1 && Q.errs.length === 0, J({ st0, tr0, st, id, msg: tx.msg, att, errs: Q.errs.slice(0, 2) }));
++      } catch (e) { rec(nm, false, J({ checkThrew: String((e && e.message) || e).split('\n')[0].slice(0, 300), pageErrors: Q.errs.slice(0, 3) })); }
+       await Q.ctx.close(); }
+     // independence from ps-theme and ps-colors
+     { const Q = await freshPage({ colorScheme: 'light' }), q = Q.page; await openNP(q);
+@@ -560,6 +576,11 @@
+       await importWavs(c, [LONG]); await pick(c, 'scope'); await c.evaluate(() => { const id = [...S.tracks.keys()].find(k => S.tracks.get(k).kind === 'local'); playList([id], 0, {}); });
+       const pl = await waitFor(async () => { const o = await c.evaluate(() => ({ isL: A === aL, paused: A.paused, t: A.currentTime })); const a = await analyze(c), tx = await vizText(c); return { ok: o.isL && !o.paused && o.t > 0.5 && a.box.acc.y0 <= 26 && tx.state === 'Reacting to the music.', o, tx }; });
+       rec('W5 after the streamed song, a local song makes the visualizer react again (state "Reacting to the music.", Waveform swings) and the one graph is created exactly once', pl && pl.ok && (await audSnap(c)).ctx === 1 && (await audSnap(c)).an === 1, J(pl));
++      // WIP3 (Q7): the graph now EXISTS (the local song built it) and a STREAMED song plays on the second deck again. In the fresh page above there was no graph at all, so a streamed song could never be analysed by accident.
++      await c.evaluate(() => { playList(['web:stream-test'], 0, {}); });
++      const sw = await waitFor(async () => { const o = await c.evaluate(() => ({ isW: A === aW, paused: A.paused, t: A.currentTime, lPaused: aL.paused })); return { ok: o.isW && !o.paused && o.t > 0.3 && o.lPaused, o }; }, 15000);
++      await sleep(2800); const sa0 = await audSnap(c), sfr = await frames(c, 700), sa1 = await audSnap(c), stx = await vizText(c), sq = await analyze(c);
++      rec('W5 a STREAMED song played AFTER a local song has built the audio graph is still not analysed: the streamed song really plays on aW with the local deck idle, the one graph exists, then (after the picture settles) no frequency or time-domain read, no animation frame in 0.7 s, the state line says streamed audio cannot be analysed here, and the picture is the flat idle line', !!(sw && sw.ok) && sa0.ctx === 1 && sa0.an === 1 && sa1.fdata === sa0.fdata && sa1.tdata === sa0.tdata && sfr.length === 0 && stateRe.stream.test(stx.state) && sq.box.acc.y0 >= 30 && sq.box.acc.y1 <= 33, J({ sw, sa0: { ctx: sa0.ctx, an: sa0.an, f: sa0.fdata, t: sa0.tdata }, sa1: { f: sa1.fdata, t: sa1.tdata }, frames: sfr.length, state: stx.state, acc: sq.box.acc }));
+     });
+     endPage('W5 streamed', C.errs); await C.ctx.close();
+     // no Web Audio at all
+@@ -592,9 +613,9 @@
+       await page.emulateMedia({ colorScheme: 'dark' }); await sleep(400); await page.emulateMedia({ colorScheme: 'light' }); await sleep(400); await page.emulateMedia({ reducedMotion: 'reduce' }); await sleep(300); await page.emulateMedia({ reducedMotion: 'no-preference' }); await samp();
+       await page.evaluate(() => toggleNP(false)); await sleep(500); await page.evaluate(() => toggleNP(true)); await sleep(700); await samp();
+       for (let k = 0; k < 25; k++) await page.click(`#viz input[value="${MODES[k % 5]}"]`); await pick(page, 'scope'); await sleep(500); await samp();
+-      const fr = await page.evaluate(() => ({ mf: window.__mf.slice(), max: window.__maxPend, pend: window.__pend, sched: window.__scheduled })), elapsed = (Date.now() - w0) / 1000, i1 = await inv(), a1 = await audSnap(page);
++      const fr = await page.evaluate(() => ({ mf: window.__mf.slice(), max: window.__maxPend, pend: window.__pend, sched: window.__scheduled, capped: window.__capped })), elapsed = (Date.now() - w0) / 1000, i1 = await inv(), a1 = await audSnap(page);
+       const dups = dupFrames(fr.mf), mono = ts.every((t, k) => k === 0 || t >= ts[k - 1] - 0.02), dT = ts[ts.length - 1] - ts[0];
+-      rec('W6 through 2 full cycles of all five modes, two resizes (900 and 390 px wide, then back), two theme switches, a custom accent and its reset, an OS dark/light change, reduced-motion on/off, closing and reopening the panel and 25 rapid mode clicks: at most ONE meterFrame was ever pending, no two frames ran in the same animation frame, and the frame rate stayed at most 70 per second', fr.max <= 1 && dups === 0 && fr.mf.length / elapsed <= 70, J({ maxPending: fr.max, dups, frames: fr.mf.length, secs: +elapsed.toFixed(1) }));
++      rec('W6 through 2 full cycles of all five modes, two resizes (900 and 390 px wide, then back), two theme switches, a custom accent and its reset, an OS dark/light change, reduced-motion on/off, closing and reopening the panel and 25 rapid mode clicks: at most ONE meterFrame was ever pending, no two frames ran in the same animation frame, and the frame rate stayed at most 70 per second', fr.max <= 1 && fr.capped === 0 && dups === 0 && fr.mf.length / elapsed <= 70, J({ maxPending: fr.max, capped: fr.capped, dups, frames: fr.mf.length, secs: +elapsed.toFixed(1) }));
+       rec('W6 the song was never interrupted: currentTime never went backwards at 20+ samples, advanced by about elapsed x 1.5, and the loop A-B (1 s - 85 s) did not fire', ts.length >= 20 && mono && dT > elapsed * 1.5 * 0.7 && dT < elapsed * 1.5 * 1.3 + 0.5, J({ n: ts.length, mono, dT: +dT.toFixed(2), expect: +(elapsed * 1.5).toFixed(2) }));
+       const same = k => J(i0[k]) === J(i1[k]), keys = ['paused', 'ended', 'isL', 'src', 'rate', 'sRate', 'pres', 'pitch', 'eq', 'sEq', 'ab', 'vol', 'gvol', 'muted', 'queue', 'qi', 'cur', 'plays', 'ls', 'sameG', 'sameAn', 'aW', 'ctxState'], diff = keys.filter(k => !same(k));
+       rec('W6 playback state is unchanged by all of that: still playing on aL with the same source, speed 1.5, pitch setting, EQ gains (audio nodes and stored), A-B loop, volume (and gain node), queue and index, same song, no extra play() call, no new load; the same graph objects', diff.length === 0 && i1.paused === false && i1.rate === 1.5 && i1.pres === false, J({ diff, i0, i1 }));
+@@ -605,8 +626,8 @@
+       { const live = dwell.filter(d => d.m !== 'off'), offs = dwell.filter(d => d.m === 'off'), fdOk = live.filter(d => d.m !== 'scope').every(d => d.fd > 0 && d.td === 0), tdOk = live.filter(d => d.m === 'scope').every(d => d.td > 0 && d.fd === 0), frOk = live.every(d => d.frames >= 3), offOk = offs.every(d => d.frames <= 1 && d.fd === 0 && d.td === 0), totFd = a1.fdata - a0.fdata, totTd = a1.tdata - a0.tdata;
+         rec('W6 while the song really plays, every non-Off mode dwell (350 ms, both cycles) runs frames and makes REAL analyser reads of the right kind only (Waveform: time-domain reads only; LED bars, Spectrogram, Mirror: frequency reads only), Off makes none, and the whole window shows positive increases of both counters', dwell.length === 10 && live.length === 8 && offs.length === 2 && fdOk && tdOk && frOk && offOk && totFd > 0 && totTd > 0, J({ dwell, totFd, totTd })); }
+       // Off and back: no loop, no analysis, playback continues
+-      await pick(page, 'off'); await sleep(300); const fo = await frames(page, 700), sn = await audSnap(page); await sleep(500); const sn2 = await audSnap(page), t0 = await page.evaluate(() => A.currentTime); await sleep(600); const t1 = await page.evaluate(() => A.currentTime);
+-      rec('W6 Off while playing: no frame, no analyser read, the song keeps playing', fo.length === 0 && sn2.fdata === sn.fdata && sn2.tdata === sn.tdata && t1 - t0 > 0.6 * 1.5 * 0.7, J({ frames: fo.length, f: [sn.fdata, sn2.fdata], t: [sn.tdata, sn2.tdata], dt: t1 - t0 }));
++      const atOff6 = await page.evaluate(() => { const s = { f: window.__aud.fdata, t: window.__aud.tdata }; document.querySelector('#viz input[value="off"]').click(); return s; }); await sleep(450); const fo = await frames(page, 700), sn = await audSnap(page); await sleep(500); const sn2 = await audSnap(page), t0 = await page.evaluate(() => A.currentTime); await sleep(600); const t1 = await page.evaluate(() => A.currentTime);
++      rec('W6 Off while playing: no frame, no analyser read (counters snapshotted in the same task as the click that chose Off, so the frame already pending then is included), the song keeps playing', fo.length === 0 && sn2.fdata === atOff6.f && sn2.tdata === atOff6.t && t1 - t0 > 0.6 * 1.5 * 0.7, J({ frames: fo.length, atClick: atOff6, f: [sn.fdata, sn2.fdata], t: [sn.tdata, sn2.tdata], dt: t1 - t0 }));
+       await pick(page, 'leds'); const back = await waitFor(async () => { const a = await analyze(page); return { ok: a.cnt.g > 0, a }; }, 4000); rec('W6 back to LED bars while still playing: the lit LEDs return', back && back.ok, J(back && back.a.cnt));
+       // song change while in each mode: still one loop
+       await page.evaluate(() => { window.__mf.length = 0; window.__maxPend = 0; }); await pick(page, 'spec'); await page.evaluate(() => { advance(1, false); }); await sleep(900); await pick(page, 'mirror'); await page.click('#playBtn'); await sleep(300); await page.click('#playBtn'); await sleep(900);
+@@ -674,10 +695,10 @@
+   rec('network: every non-local request any page made was blocked and went only to the app\'s own startup/search hosts or to a placeholder web-song address; none carried a visualizer or color setting (the synthetic stream address is served locally by the harness and never leaves it)', stray.length === 0, `${ALLBLOCKED.length} blocked requests; hosts: ${hosts.join(', ')}; stray: ${J(stray).slice(0, 400)}`);
+   fs.mkdirSync(EVD, { recursive: true });
+   for (const d of ['exports']) { if (!fs.existsSync(path.join(WORK, d))) continue; fs.mkdirSync(path.join(EVD, d), { recursive: true }); for (const f of fs.readdirSync(path.join(WORK, d))) fs.copyFileSync(path.join(WORK, d, f), path.join(EVD, d, f)); }
+-  { const EXPECTED = { 0: 13, 1: 29, 2: 18, 3: 20, 4: 20, 5: 21, 6: 12, 7: 23 }, NET = 2, sel = [0, 1, 2, 3, 4, 5, 6, 7].filter(want), got = {}; let other = 0;
++  { const EXPECTED = { 0: 13, 1: 29, 2: 19, 3: 21, 4: 20, 5: 22, 6: 12, 7: 23 }, NET = 2, sel = [0, 1, 2, 3, 4, 5, 6, 7].filter(want), got = {}; let other = 0;
+     for (const r of results) { const m = /^W(\d)[ :]/.exec(r.name); if (m) got[m[1]] = (got[m[1]] || 0) + 1; else if (/^network:/.test(r.name)) other++; else other += 1000; }
+     const wrong = sel.filter(n => (got[n] || 0) !== EXPECTED[n]), extra = Object.keys(got).filter(n => !sel.includes(Number(n)));
+-    rec('inventory: every selected scenario recorded exactly its expected number of checks (W0 13, W1 29, W2 18, W3 20, W4 20, W5 21, W6 12, W7 23) plus the 2 network checks, with no unexpected or unnamed rows', wrong.length === 0 && extra.length === 0 && other === NET, J({ got, wrong, extra, other })); }
++    rec('inventory: every selected scenario recorded exactly its expected number of checks (W0 13, W1 29, W2 19, W3 21, W4 20, W5 22, W6 12, W7 23) plus the 2 network checks, with no unexpected or unnamed rows', wrong.length === 0 && extra.length === 0 && other === NET, J({ got, wrong, extra, other })); }
+   const fail = results.filter(r => !r.ok);
+   const selected = [0, 1, 2, 3, 4, 5, 6, 7].filter(want), uniq = a => [...new Set(a)].sort((x, y) => x - y);
+   const abortedU = uniq(aborted), finishedU = uniq(finished).filter(n => !abortedU.includes(n)), complete = abortedU.length === 0 && J(finishedU) === J(selected);

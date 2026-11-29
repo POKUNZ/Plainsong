@@ -1,0 +1,24 @@
+# Plainsong Phase 7 WIP4 changed-harness validation proof (NOT release proof; P7 NOT RELEASE; P6 promoted). Created 2026-11-15T19:02:50.035015664Z
+driver outcome: state=ok full_rc=0 full_valid=PASS unified_rc=1 intended_driver_exit=1
+identity gate: harness 66843b9f95b28a02ca2224f32efeec3e3eaf6e277cc2f74d1ab5c75928ffc699 | generator 9367e67b0e203ce10dd7239445efa18b0ebac13db40efcda5c411420feba334d | catalog ccc19c0acbc2db698561cba1d710ee21fcaccc9c343fa5bf9b8b50485de6cc3a | catalog files 163 IDENTITY GATE PASSED 
+full suite: start 2026-11-15T18:12:52.505344004Z end 2026-11-15T18:16:40.765382424Z rc 0; VALID-PASS-162 {'complete': True, 'only': '', 'scenariosSelected': [0, 1, 2, 3, 4, 5, 6, 7], 'scenariosFinished': [0, 1, 2, 3, 4, 5, 6, 7], 'scenariosAborted': [], 'total': 162, 'failed': 0, 'duplicateNames': 0} rc 0 names 162 162 failed rows 0
+unified81: start 2026-11-15T18:16:40.965401873Z end 2026-11-15T19:02:48.393154715Z wrapper rc 1; runner.xtrace.log: 2163 of 2164 lines carry an epoch timestamp
+RUNNER CONTROLS: 109 / 109 pass
+control W0: OK - unmutated app passed all 16 checks; every needle of the scenario resolves to exactly one passing check
+control W1: OK - unmutated app passed all 32 checks; every needle of the scenario resolves to exactly one passing check
+control W2: OK - unmutated app passed all 22 checks; every needle of the scenario resolves to exactly one passing check
+control W3: OK - unmutated app passed all 24 checks; every needle of the scenario resolves to exactly one passing check
+control W4: OK - unmutated app passed all 23 checks; every needle of the scenario resolves to exactly one passing check
+control W5: OK - unmutated app passed all 25 checks; every needle of the scenario resolves to exactly one passing check
+control W6: OK - unmutated app passed all 15 checks; every needle of the scenario resolves to exactly one passing check
+control W7: OK - unmutated app passed all 26 checks; every needle of the scenario resolves to exactly one passing check
+TOTAL: 81 mutants | DETECTED (valid, complete, intended check failed): 80 | SURVIVED or intended check not failed: 1 | ERROR/INCOMPLETE: 0 | control runs invalid: 0
+tree/fixtures: full: WHOLE-TREE-IDENTICAL / FIXTURES-IDENTICAL; unified: WHOLE-TREE-IDENTICAL / FIXTURES-IDENTICAL
+zip test: None 83 entries
+941974 bytes  9931764c1f9b8f5e9b5c366feef4fed57043a37874011faab2c8eb67e6d47222  plainsong-p7-wip4-unified1-partF-frozen-and-full-suite.zip
+  manifest: 69 files; fresh-extract check: exit=0
+zip test: None 730 entries
+7628006 bytes  48f8cfdeb33b6d2dfb027d28307ea25a946c15cdc79461bb874858a2763e2f0a  plainsong-p7-wip4-unified1-partU-unified81-raw.zip
+  manifest: 466 files; fresh-extract check: exit=0
+  partU unified/ vs live: identical
+  partF frozen/ vs live: identical; full/ vs live: identical

@@ -1,0 +1,6 @@
+# Plainsong Phase 7 WIP2 recovery parts (INCOMPLETE, not a candidate, not proof). Created 2026-11-14T23:32:31Z
+29009572 bytes  04354c0ef7ef487fd0e4c962d0dacbff06f69a1e2c9f5526426089d0a133a91b  plainsong-p7-WIP2-recovery-partA-project-tree.zip
+767116 bytes  04a9b9e0e54da5aeaa2b3339e171a19666304eb0f60235228b399ff43cdcb243  plainsong-p7-WIP2-recovery-partB-scratch-dev2-provenance.zip
+inner self-excluding manifests: partA MANIFEST-parta.sha256 (1,958 files), partB MANIFEST-partb.sha256 (49 files); both verified exit 0 after fresh extract; extracted project == live /home/claude/p7 (diff -r), scratch == live p7-scratch, dev2 raw/catalogs == live p7-dev2 (cmp). ZIP CRC test and unique safe paths verified.
+Retained untouched: WIP0 04c6f5b9ef54414c31a3cfcc34c475500adc207164160a722c1e814012a160df (28,939,420), c99ce7292cccf857bd3f753ca6205cf992f684270c6d90d9f90cf3b05dedfeeb (605,397); WIP1 950ff3f9514fd4d38511e3ada8f1fd9b62213ac5163a1a8a451f20674ca4d124 (28,997,236), 834b1d3e07f915c0448872d10d0d9af897772fced9c30f304bc2749fef11c733 (720,723); P6 0fa8ff3da8c54ae8d6cb52c614788ae9568974cb11e21c559f148872f22895c0 unchanged.
+Current phase7.test.js c5ce3eff07325bde11c4b71a3e06a95ff4c64d0406f14a503554ba5b3dd8034b (edited after assembly); WIP1 fragment-concat version 119c3c03b8eb2b5e590a3324eb3a4aaddbd07c7b7f4fa03b582e64ceda389bae (kept in Part B provenance).

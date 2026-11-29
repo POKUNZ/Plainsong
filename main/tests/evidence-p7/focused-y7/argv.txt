@@ -1,0 +1,1 @@
+cd /home/claude/p7 && MUT_ONLY=Y7-off-not-restartable BASH_ENV=/home/claude/p7-wip5-y7/scripts/xtrace-ps4.env bash -x tests/run_mutants_7.sh /home/claude/p7 /home/claude/p7-wip5-y7/y7/ev /home/claude/p7-wip5-y7/y7/work   (stdout -> wrapper-stdout.log, stderr -> runner.xtrace.log)

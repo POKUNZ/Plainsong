@@ -1,0 +1,97 @@
++ PS4='+[$EPOCHREALTIME] '
++[1794784076.321989] set -u
+++[1794784076.322357] cd /home/claude/p7
+++[1794784076.322401] pwd
++[1794784076.322547] P=/home/claude/p7
++[1794784076.322564] mkdir -p /home/claude/p7-wip5-y7/y7/ev /home/claude/p7-wip5-y7/y7/work
+++[1794784076.324134] cd /home/claude/p7-wip5-y7/y7/ev
+++[1794784076.324172] pwd
++[1794784076.324299] EV=/home/claude/p7-wip5-y7/y7/ev
+++[1794784076.324517] cd /home/claude/p7-wip5-y7/y7/work
+++[1794784076.324546] pwd
++[1794784076.324694] WR=/home/claude/p7-wip5-y7/y7/work
++[1794784076.324716] PORT=8794
++[1794784076.324719] SRV=
++[1794784076.324732] trap '[ -n "$SRV" ] && kill $SRV 2>/dev/null' EXIT
++[1794784076.324749] SUM=/home/claude/p7-wip5-y7/y7/ev/mutants-summary.txt
++[1794784076.324752] :
++[1794784076.324991] echo '== runner controls (classifier negative/positive controls)'
++[1794784076.325082] tee -a /home/claude/p7-wip5-y7/y7/ev/mutants-summary.txt
++[1794784076.329803] python3 -I /home/claude/p7/tests/test_mutant_verdict_7.py
++[1794784083.528372] rc=0
++[1794784083.528646] tail -1 /home/claude/p7-wip5-y7/y7/ev/runner-controls.log
++[1794784083.528709] tee -a /home/claude/p7-wip5-y7/y7/ev/mutants-summary.txt
++[1794784083.529809] '[' 0 -eq 0 ']'
++[1794784083.529838] rm -rf /home/claude/p7-wip5-y7/y7/work/mut
++[1794784083.530904] python3 -I /home/claude/p7/tests/mutants_7.py /home/claude/p7 /home/claude/p7-wip5-y7/y7/work/mut
++[1794784083.597798] MJ=/home/claude/p7-wip5-y7/y7/work/mut/mutants.json
++[1794784083.598252] echo '== controls on the UNMUTATED app (one per scenario used by a mutant)'
++[1794784083.598513] tee -a /home/claude/p7-wip5-y7/y7/ev/mutants-summary.txt
++[1794784083.599951] CTL_BAD=0
++[1794784083.600002] LIST=/home/claude/p7-wip5-y7/y7/work/mutant-list.tsv
++[1794784083.600021] python3 -I /home/claude/p7/tests/mutant_verdict_7.py list /home/claude/p7-wip5-y7/y7/work/mut/mutants.json Y7-off-not-restartable
++[1794784083.635793] '[' -s /home/claude/p7-wip5-y7/y7/work/mutant-list.tsv ']'
++[1794784083.636317] read -r scn
+++[1794784083.636757] cut -f2 /home/claude/p7-wip5-y7/y7/work/mutant-list.tsv
+++[1794784083.637017] sort -nu
++[1794784083.639051] runscn 6 /home/claude/p7 /home/claude/p7-wip5-y7/y7/ev/control-W6.log /home/claude/p7-wip5-y7/y7/ev/control-W6.json
++[1794784083.639076] rm -f /home/claude/p7-wip5-y7/y7/ev/control-W6.json
++[1794784083.640520] rm -rf /home/claude/p7-wip5-y7/y7/work/mw
++[1794784083.641838] serve /home/claude/p7
++[1794784083.642067] SRV=560
++[1794784083.642100] sleep 1
++[1794784083.642129] python3 -I -m http.server 8794 --directory /home/claude/p7
++[1794784084.644375] cd /home/claude/p7
++[1794784084.644459] ONLY=6
++[1794784084.644467] PS_URL=http://localhost:8794/index.html
++[1794784084.644468] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-y7/y7/work/mw /home/claude/p7-wip5-y7/y7/ev/control-W6.json
++[1794784107.881181] RC=0
++[1794784107.881216] stop
++[1794784107.881235] kill 560
++[1794784107.881273] wait 560
++[1794784107.882002] SRV=
++[1794784107.882015] rm -rf /home/claude/p7-wip5-y7/y7/work/mw
++[1794784107.884967] python3 -I /home/claude/p7/tests/mutant_verdict_7.py control /home/claude/p7-wip5-y7/y7/work/mut/mutants.json 6 /home/claude/p7-wip5-y7/y7/ev/control-W6.log /home/claude/p7-wip5-y7/y7/ev/control-W6.json 0
++[1794784107.885021] tee -a /home/claude/p7-wip5-y7/y7/ev/mutants-summary.txt
++[1794784107.909087] '[' 0 -eq 0 ']'
++[1794784107.909114] read -r scn
++[1794784107.909172] '[' 0 -ne 0 ']'
++[1794784107.909420] echo '== mutants'
++[1794784107.909463] tee -a /home/claude/p7-wip5-y7/y7/ev/mutants-summary.txt
++[1794784107.910669] DET=0
++[1794784107.910684] SURV=0
++[1794784107.910687] ERR=0
++[1794784107.910733] IFS='	'
++[1794784107.910735] read -r id scn
++[1794784107.910760] runscn 6 /home/claude/p7-wip5-y7/y7/work/mut/Y7-off-not-restartable /home/claude/p7-wip5-y7/y7/ev/Y7-off-not-restartable.log /home/claude/p7-wip5-y7/y7/ev/Y7-off-not-restartable.json
++[1794784107.910771] rm -f /home/claude/p7-wip5-y7/y7/ev/Y7-off-not-restartable.json
++[1794784107.912034] rm -rf /home/claude/p7-wip5-y7/y7/work/mw
++[1794784107.913123] serve /home/claude/p7-wip5-y7/y7/work/mut/Y7-off-not-restartable
++[1794784107.913264] SRV=659
++[1794784107.913283] sleep 1
++[1794784107.913320] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-y7/y7/work/mut/Y7-off-not-restartable
++[1794784108.915098] cd /home/claude/p7
++[1794784108.915200] ONLY=6
++[1794784108.915205] PS_URL=http://localhost:8794/index.html
++[1794784108.915207] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-y7/y7/work/mw /home/claude/p7-wip5-y7/y7/ev/Y7-off-not-restartable.json
++[1794784135.237526] RC=1
++[1794784135.237554] stop
++[1794784135.237569] kill 659
++[1794784135.237602] wait 659
++[1794784135.238573] SRV=
++[1794784135.238586] rm -rf /home/claude/p7-wip5-y7/y7/work/mw
++[1794784135.240880] python3 -I /home/claude/p7/tests/mutant_verdict_7.py verdict /home/claude/p7-wip5-y7/y7/work/mut/mutants.json Y7-off-not-restartable /home/claude/p7-wip5-y7/y7/ev/Y7-off-not-restartable.log /home/claude/p7-wip5-y7/y7/ev/Y7-off-not-restartable.json 1 /home/claude/p7-wip5-y7/y7/ev/control-W6.json
++[1794784135.240993] tee -a /home/claude/p7-wip5-y7/y7/ev/mutants-summary.txt
++[1794784135.264691] v=0
++[1794784135.264708] case $v in
++[1794784135.264718] DET=1
++[1794784135.264729] IFS='	'
++[1794784135.264730] read -r id scn
++[1794784135.264780] TOTAL=1
++[1794784135.265207] echo 'TOTAL: 1 mutants | DETECTED (valid, complete, intended check failed): 1 | SURVIVED or intended check not failed: 0 | ERROR/INCOMPLETE: 0 | control runs invalid: 0'
++[1794784135.265288] tee -a /home/claude/p7-wip5-y7/y7/ev/mutants-summary.txt
++[1794784135.266449] '[' 0 -eq 0 ']'
++[1794784135.266470] '[' 0 -eq 0 ']'
++[1794784135.266478] '[' 0 -eq 0 ']'
++[1794784135.266483] exit 0
++[1794784135.266497] '[' -n '' ']'

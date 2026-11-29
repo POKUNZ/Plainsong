@@ -1,0 +1,511 @@
+[
+ {
+  "id": "H1-short-hex-accepted",
+  "desc": "a color may be 3 to 8 hex digits (#fff, #ffffffff)",
+  "scenario": 1,
+  "must_fail": [
+   "K1: ccHex accepts exactly",
+   "K1: ccSet refuses every invalid color"
+  ],
+  "must_pass": [
+   "K1: after the generated runs a reset leaves no color property inline"
+  ]
+ },
+ {
+  "id": "H2-hex-unanchored",
+  "desc": "the color pattern is not anchored (a payload around a hex value passes)",
+  "scenario": 1,
+  "must_fail": [
+   "K1: ccHex accepts exactly",
+   "K1: ccSet refuses every invalid color"
+  ],
+  "must_pass": [
+   "K1: after the generated runs a reset leaves no color property inline"
+  ]
+ },
+ {
+  "id": "H3-no-lowercase-normalization",
+  "desc": "the color helper returns the text as given instead of the lower-case form",
+  "scenario": 5,
+  "must_fail": [
+   "K5 the API accepts \"#ABCDEF\" but normalizes"
+  ],
+  "must_pass": []
+ },
+ {
+  "id": "H4-store-raw-text",
+  "desc": "ccSet stores the text as typed (upper-case) instead of the normalized value",
+  "scenario": 5,
+  "must_fail": [
+   "K5 the API accepts \"#ABCDEF\" but normalizes"
+  ],
+  "must_pass": []
+ },
+ {
+  "id": "R1-reader-accepts-uppercase-stored",
+  "desc": "the strict reader accepts upper-case hex in a STORED record",
+  "scenario": 5,
+  "must_fail": [
+   "K5 refused \"stored upper-case hex\": the default colors"
+  ],
+  "must_pass": [
+   "K5 refused \"not JSON\": the default colors"
+  ]
+ },
+ {
+  "id": "R2-reader-ignores-unknown-keys",
+  "desc": "unknown keys in a stored record are ignored",
+  "scenario": 5,
+  "must_fail": [
+   "K5 refused \"valid role plus an unknown key\": the default colors",
+   "K5 refused \"__proto__ key\": the dialog says"
+  ],
+  "must_pass": [
+   "K5 refused \"not JSON\": the default colors"
+  ]
+ },
+ {
+  "id": "R3-reader-ignores-version",
+  "desc": "the record version is not checked",
+  "scenario": 5,
+  "must_fail": [
+   "K5 refused \"wrong version\": the default colors"
+  ],
+  "must_pass": [
+   "K5 refused \"not JSON\": the default colors"
+  ]
+ },
+ {
+  "id": "R4-reader-no-length-cap",
+  "desc": "the 400-character cap on a stored record is removed",
+  "scenario": 5,
+  "must_fail": [
+   "K5 refused \"valid record whose only fault is length (whitespace padded past 400)\": the default colors"
+  ],
+  "must_pass": [
+   "K5 refused \"not JSON\": the default colors"
+  ]
+ },
+ {
+  "id": "R5-eager-rewrite-of-bad-record",
+  "desc": "a refused record is removed from storage while loading",
+  "scenario": 5,
+  "must_fail": [
+   "K5 refused \"not JSON\": the page did not rewrite"
+  ],
+  "must_pass": [
+   "K5 refused \"not JSON\": the default colors"
+  ]
+ },
+ {
+  "id": "R6-read-at-load-unguarded",
+  "desc": "a blocked read of the color record at load is not caught",
+  "scenario": 5,
+  "must_fail": [
+   "K5 reads blocked at load: the app starts"
+  ],
+  "must_pass": []
+ },
+ {
+  "id": "R7-unknown-role-accepted",
+  "desc": "ccSet accepts an unknown role",
+  "scenario": 1,
+  "must_fail": [
+   "K1: ccSet refuses every invalid color and every unknown role"
+  ],
+  "must_pass": [
+   "K1: ccHex accepts exactly"
+  ]
+ },
+ {
+  "id": "D1-no-accent-text",
+  "desc": "a custom accent does not set --accent-text",
+  "scenario": 2,
+  "must_fail": [
+   "K2 accent set: every color property is the custom value"
+  ],
+  "must_pass": [
+   "K2 start: every color property"
+  ]
+ },
+ {
+  "id": "D2-no-on-accent",
+  "desc": "a custom accent does not set --on-accent",
+  "scenario": 2,
+  "must_fail": [
+   "K2 accent set: every color property is the custom value"
+  ],
+  "must_pass": [
+   "K2 start: every color property"
+  ]
+ },
+ {
+  "id": "D3-no-sel",
+  "desc": "a custom accent does not set --sel",
+  "scenario": 2,
+  "must_fail": [
+   "K2 accent set: every color property is the custom value"
+  ],
+  "must_pass": [
+   "K2 start: every color property"
+  ]
+ },
+ {
+  "id": "D4-on-accent-always-white",
+  "desc": "--on-accent is always white",
+  "scenario": 1,
+  "must_fail": [
+   "K1 light: for 300 accents"
+  ],
+  "must_pass": [
+   "K1: ccHex accepts exactly"
+  ]
+ },
+ {
+  "id": "D5-accent-text-not-shaded",
+  "desc": "--accent-text is the accent itself, never shaded for contrast",
+  "scenario": 1,
+  "must_fail": [
+   "K1 light: for 300 accents",
+   "K1 dark: for 300 accents"
+  ],
+  "must_pass": [
+   "K1: ccHex accepts exactly"
+  ]
+ },
+ {
+  "id": "D6-contrast-threshold-3",
+  "desc": "the accent-text contrast target is lowered from 4.5 to 3",
+  "scenario": 1,
+  "must_fail": [
+   "K1 light: for 300 accents"
+  ],
+  "must_pass": [
+   "K1: ccHex accepts exactly"
+  ]
+ },
+ {
+  "id": "D7-contrast-vs-bg-only",
+  "desc": "accent-text contrast is checked against --bg only, not --panel and --raise",
+  "scenario": 1,
+  "must_fail": [
+   "K1 dark: for 300 accents"
+  ],
+  "must_pass": [
+   "K1: ccHex accepts exactly",
+   "K1 light: for 300 accents"
+  ]
+ },
+ {
+  "id": "D8-shade-wrong-direction",
+  "desc": "in the dark theme the accent text is shaded toward black instead of white",
+  "scenario": 1,
+  "must_fail": [
+   "K1 dark: for 300 accents"
+  ],
+  "must_pass": [
+   "K1 light: for 300 accents"
+  ]
+ },
+ {
+  "id": "T1-theme-change-no-reapply",
+  "desc": "a theme change does not re-derive the custom accent",
+  "scenario": 3,
+  "must_fail": [
+   "K3 dark: the accent is re-derived against the DARK backgrounds",
+   "K3 OS scheme light\u2192dark"
+  ],
+  "must_pass": [
+   "K3 light with accent+green customised"
+  ]
+ },
+ {
+  "id": "T2-os-listener-removed",
+  "desc": "the OS color-scheme listener is removed",
+  "scenario": 3,
+  "must_fail": [
+   "K3 OS scheme light\u2192dark"
+  ],
+  "must_pass": [
+   "K3 light with accent+green customised"
+  ]
+ },
+ {
+  "id": "T3-reset-hardcodes-light-palette",
+  "desc": "reset writes the light-theme palette inline instead of removing the overrides",
+  "scenario": 3,
+  "must_fail": [
+   "K3 Reset all while dark returns exactly the dark defaults"
+  ],
+  "must_pass": [
+   "K3 light with accent+green customised"
+  ]
+ },
+ {
+  "id": "T4-reset-leaves-sel",
+  "desc": "resetting the accent leaves its --sel override behind",
+  "scenario": 2,
+  "must_fail": [
+   "K2 after resetting accent: exactly the properties"
+  ],
+  "must_pass": [
+   "K2 start: exactly the properties"
+  ]
+ },
+ {
+  "id": "T5-set-does-not-persist",
+  "desc": "ccSet claims success but never writes the record",
+  "scenario": 2,
+  "must_fail": [
+   "K2 accent set: localStorage \"ps-colors\" is exactly"
+  ],
+  "must_pass": [
+   "K2 start: localStorage"
+  ]
+ },
+ {
+  "id": "T6-no-focus-after-reset",
+  "desc": "after a single Reset the focus is lost",
+  "scenario": 2,
+  "must_fail": [
+   "K2 reset g: focus moves to its picker"
+  ],
+  "must_pass": [
+   "K2 reset g: the status line says so"
+  ]
+ },
+ {
+  "id": "T7-no-focus-after-reset-all",
+  "desc": "after Reset all the focus is lost",
+  "scenario": 2,
+  "must_fail": [
+   "K2 Reset all: status, focus and disabled state"
+  ],
+  "must_pass": []
+ },
+ {
+  "id": "T8-reset-never-disabled",
+  "desc": "Reset buttons are never disabled",
+  "scenario": 0,
+  "must_fail": [
+   "K0: opening the dialog shows five pickers holding the CURRENT defaults"
+  ],
+  "must_pass": [
+   "K0: closing the dialog returns focus"
+  ]
+ },
+ {
+  "id": "T9-close-focus-to-wrong-control",
+  "desc": "closing the dialog sends focus to another header button instead of the Colors button",
+  "scenario": 0,
+  "must_fail": [
+   "K0: closing the dialog returns focus to the Colors button"
+  ],
+  "must_pass": [
+   "K0: opening the dialog shows five pickers"
+  ]
+ },
+ {
+  "id": "T10-reset-all-keeps-bad-record",
+  "desc": "Reset all does not remove a refused record from storage",
+  "scenario": 5,
+  "must_fail": [
+   "K5 \"Reset all colors\" on a refused record removes it"
+  ],
+  "must_pass": [
+   "K5 refused \"not JSON\": the default colors"
+  ]
+ },
+ {
+  "id": "L1-theme-change-no-led-reread",
+  "desc": "a theme change repaints the meter but does not re-read the LED colors",
+  "scenario": 8,
+  "must_fail": [
+   "K8 theme button to dark (nothing customised)",
+   "K8 OS scheme light\u2192dark"
+  ],
+  "must_pass": [
+   "K8 after setting g:"
+  ]
+ },
+ {
+  "id": "L2-set-no-led-repaint",
+  "desc": "choosing an LED color does not refresh the LED colors",
+  "scenario": 8,
+  "must_fail": [
+   "K8 after setting g:"
+  ],
+  "must_pass": [
+   "K8 the meter canvas is rendered"
+  ]
+ },
+ {
+  "id": "L3-reset-no-led-repaint",
+  "desc": "a reset does not refresh the LED colors",
+  "scenario": 8,
+  "must_fail": [
+   "K8 after resetting only green",
+   "K8 after Reset all"
+  ],
+  "must_pass": [
+   "K8 after setting g:"
+  ]
+ },
+ {
+  "id": "B1-colors-in-backup-allowlist",
+  "desc": "the backup allow-list also exports ps-colors",
+  "scenario": 6,
+  "must_fail": [
+   "K6 the backup boundary is unchanged",
+   "K6 the backup made while all five colors were customised"
+  ],
+  "must_pass": []
+ },
+ {
+  "id": "B2-restore-no-theme-refresh",
+  "desc": "a restore changes the theme but does not re-derive the colors",
+  "scenario": 6,
+  "must_fail": [
+   "K6 after the restore the THEME is the backup"
+  ],
+  "must_pass": [
+   "K6 the backup boundary is unchanged"
+  ]
+ },
+ {
+  "id": "P1-saved-without-readback",
+  "desc": "the write is reported as saved without reading it back",
+  "scenario": 5,
+  "must_fail": [
+   "K5 dropped write: applied for this visit",
+   "K5 first write fails: status says visit-only"
+  ],
+  "must_pass": [
+   "K5 quota error: both colors"
+  ]
+ },
+ {
+  "id": "P2-status-always-saved",
+  "desc": "the status line always says \"Saved in this browser.\"",
+  "scenario": 5,
+  "must_fail": [
+   "K5 dropped write: applied for this visit",
+   "K5 quota error: both colors",
+   "K5 localStorage denied entirely: the color applies"
+  ],
+  "must_pass": []
+ },
+ {
+  "id": "P3-failure-counts-as-saved",
+  "desc": "a storage exception is treated as a successful save",
+  "scenario": 5,
+  "must_fail": [
+   "K5 quota error: both colors",
+   "K5 removal blocked: Reset all",
+   "K5 localStorage denied entirely: the color applies"
+  ],
+  "must_pass": []
+ },
+ {
+  "id": "A1-dialog-unnamed",
+  "desc": "the dialog element itself is not named",
+  "scenario": 7,
+  "must_fail": [
+   "K7 the <dialog> ITSELF is a modal dialog named \"Colors\""
+  ],
+  "must_pass": [
+   "K7 each color picker is a native color input"
+  ]
+ },
+ {
+  "id": "A2-stale-name-kept",
+  "desc": "the shared dialog element keeps a previous name when reused",
+  "scenario": 7,
+  "must_fail": [
+   "K7 another dialog opened through the shared element"
+  ],
+  "must_pass": [
+   "K7 the <dialog> ITSELF is a modal dialog named \"Colors\""
+  ]
+ },
+ {
+  "id": "A3-name-not-removed-on-close",
+  "desc": "closing the Colors dialog leaves its name on the shared element",
+  "scenario": 7,
+  "must_fail": [
+   "K7 closing the dialog removes the \"Colors\" name"
+  ],
+  "must_pass": [
+   "K7 the <dialog> ITSELF is a modal dialog named \"Colors\""
+  ]
+ },
+ {
+  "id": "A4-status-not-live",
+  "desc": "the status line is not a polite live region",
+  "scenario": 7,
+  "must_fail": [
+   "K7 results are announced through a polite status region"
+  ],
+  "must_pass": [
+   "K7 the <dialog> ITSELF is a modal dialog named \"Colors\""
+  ]
+ },
+ {
+  "id": "A5-reset-unnamed",
+  "desc": "the Reset buttons lose their accessible names",
+  "scenario": 7,
+  "must_fail": [
+   "K7 each Reset is a real button"
+  ],
+  "must_pass": [
+   "K7 each color picker is a native color input"
+  ]
+ },
+ {
+  "id": "A6-label-detached",
+  "desc": "the color pickers lose their label association",
+  "scenario": 7,
+  "must_fail": [
+   "K7 each color picker is a native color input with exactly one visible label"
+  ],
+  "must_pass": [
+   "K7 each Reset is a real button"
+  ]
+ },
+ {
+  "id": "B3-restore-accepts-unknown-ls-key",
+  "desc": "a restore no longer refuses a backup whose browser-storage section carries a key outside the allow-list (so a hostile ps-colors entry is read)",
+  "scenario": 6,
+  "must_fail": [
+   "K6 hostile bad-pscolors-with-theme",
+   "K6 hostile bad-pscolors-only"
+  ],
+  "must_pass": [
+   "K6 control ok-theme-only-regenerated",
+   "K6 the independent generator wrote",
+   "K6 prerequisite for the hostile checks"
+  ]
+ },
+ {
+  "id": "V1-reset-touches-volume",
+  "desc": "a color reset also resets the volume to its default",
+  "scenario": 4,
+  "must_fail": [
+   "K4 Reset all left the non-default volume"
+  ],
+  "must_pass": [
+   "K4 prerequisite: a non-default volume"
+  ]
+ },
+ {
+  "id": "V2-set-touches-volume",
+  "desc": "choosing a color also changes the volume",
+  "scenario": 4,
+  "must_fail": [
+   "K4 setting all five colors and the theme changed neither the volume"
+  ],
+  "must_pass": [
+   "K4 prerequisite: a non-default volume"
+  ]
+ }
+]

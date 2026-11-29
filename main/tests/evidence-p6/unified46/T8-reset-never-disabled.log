@@ -1,0 +1,19 @@
+PASS K0: the default-color table of this test matches style.css (every literal found)
+PASS K0 light (OS scheme light, no saved theme): the computed colors are exactly the stylesheet defaults
+PASS K0 light: loading wrote nothing to localStorage and set none of the color properties inline
+PASS K0 light: no page errors or console errors
+PASS K0 dark (OS scheme dark, no saved theme): the computed colors are exactly the stylesheet defaults
+PASS K0 dark: loading wrote nothing to localStorage and set none of the color properties inline
+PASS K0 dark: no page errors or console errors
+PASS K0 saved theme "light" over the opposite OS scheme: computed colors are the light defaults
+PASS K0 saved theme "dark" over the opposite OS scheme: computed colors are the dark defaults
+PASS K0: handleAct has no duplicate case labels and exactly one "colors"
+PASS K0: exactly one header button with the accessible name "Colors"
+FAIL K0: opening the dialog shows five pickers holding the CURRENT defaults, labelled "Default #…", with every Reset disabled  :: {"r":{"accent":{"v":"#f0b429","t":"Default #f0b429","dis":false},"g":{"v":"#2fb67c","t":"Default #2fb67c","dis":false},"y":{"v":"#e2a417","t":"Default #e2a417","dis":false},"r":{"v":"#e0524f","t":"Default #e0524f","dis":false},"off":{"v":"#d2d9e3","t":"Default #d2d9e3","dis":false}},"all":true,"note":"","status":"","title":"Colors"}
+PASS K0: opening the dialog changed nothing: same computed colors, same localStorage, same inline style, no IndexedDB write, no network request
+PASS K0: closing the dialog returns focus to the Colors button
+PASS K0: no page errors or console errors
+PASS network: NO request was attempted during any export or restore flow (run from the Library screen), except placeholder web-song addresses that were merely displayed
+PASS network: every non-local request any page made was blocked and went only to the app's own startup/search hosts or to a placeholder web-song address; none carried a color setting
+
+PHASE 6: 16 / 17 pass

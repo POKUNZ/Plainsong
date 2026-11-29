@@ -1,0 +1,7 @@
+ADDENDUM (read-only analysis after the run; the proof archives are unchanged). The packaged validator compared check names for exact equality with the Phase 6 raw run and flagged 4 suites.
+Here the same names are compared after masking the elapsed-time numbers that are part of the name text (" N ms", "(N ms)").
+p2b-adapted   rows 189 vs 189; masked-name multisets equal: True; failing-count equal: True; raw names that differ: 1
+p2b-original  rows 189 vs 189; masked-name multisets equal: True; failing-count equal: True; raw names that differ: 1
+p2a-original  rows 216 vs 216; masked-name multisets equal: True; failing-count equal: True; raw names that differ: 3
+p2a-adapted   rows 217 vs 217; masked-name multisets equal: True; failing-count equal: True; raw names that differ: 3
+RESULT: the only name differences are elapsed-time numbers inside names (8 rows across the 4 suites): True

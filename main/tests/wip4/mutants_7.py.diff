@@ -1,0 +1,11 @@
+--- /home/claude/p7-wip4-before/frozen/tests/mutants_7.py	2026-11-15 11:36:02.440456230 +0700
++++ mutants_7.py	2026-11-15 20:47:04.238268437 +0700
+@@ -126,7 +126,7 @@
+ mut('A3-radio-not-focusable', 'one radio is removed from the tab order and focus (tabindex -1)', 3, 'W3 the radios are really focusable controls',
+     ('<input type="radio" name="viz" value="off">', '<input type="radio" name="viz" value="off" tabindex="-1">'), must_pass=['W3 the checked state is exposed to assistive technology'])
+ mut('A4-shortcuts-leak', 'global shortcuts also fire while a radio has focus', 3, ['W3 those arrow presses did not trigger the global shortcuts', 'W3 letter shortcuts typed while a radio has focus'],
+-    ("typing = tg.matches && tg.matches('input,textarea,select');", "typing = tg.matches && tg.matches('textarea,select');"), must_pass=['W3 the arrow keys move and select inside the group'])
++    ("typing = tg.matches && tg.matches('input,textarea,select');", "typing = tg.matches && tg.matches('textarea,select');"), must_pass=['W3 the checked state is exposed to assistive technology', 'W3 each choice has visible text'])   # WIP4: the must_pass "arrow keys move and select inside the group" was REMOVED: this very mutation makes ArrowUp/ArrowDown call preventDefault and so legitimately breaks that check (run1 classified SURVIVED-OTHER). The two replacements are independent of keyboard handling and run before any key is pressed. The patch and both must_fail needles are unchanged.
+ mut('A5-no-focus-ring', 'the focus ring of the choices is removed', 3, 'W3 keyboard focus shows a visible ring',
+     css_pairs=[(".vopt input:focus-visible+span {\n  outline: 2px solid var(--accent-text);\n  outline-offset: 2px\n}", ".vopt input:focus-visible+span {\n  outline: none;\n  outline-offset: 0\n}")], must_pass=['W3 each choice has visible text'])
+ mut('A6-tiny-targets', 'the choices have no padding (touch target far below 24 px)', 3, 'W3 each choice has visible text and a touch/pointer target',

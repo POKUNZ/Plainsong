@@ -1,0 +1,268 @@
++[1794784763.289484] python3 -I -m http.server 8794 --directory /home/claude/p7
++[1794784764.291924] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/control-W0.json
++[1794784768.400731] RC=0
++[1794784768.429268] python3 -I -m http.server 8794 --directory /home/claude/p7
++[1794784769.431402] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/control-W1.json
++[1794784781.749536] RC=0
++[1794784781.776196] python3 -I -m http.server 8794 --directory /home/claude/p7
++[1794784782.778288] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/control-W2.json
++[1794784795.927143] RC=0
++[1794784795.957607] python3 -I -m http.server 8794 --directory /home/claude/p7
++[1794784796.959921] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/control-W3.json
++[1794784810.447621] RC=0
++[1794784810.475776] python3 -I -m http.server 8794 --directory /home/claude/p7
++[1794784811.477986] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/control-W4.json
++[1794784905.396394] RC=0
++[1794784905.430019] python3 -I -m http.server 8794 --directory /home/claude/p7
++[1794784906.432373] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/control-W5.json
++[1794784962.831626] RC=0
++[1794784962.872580] python3 -I -m http.server 8794 --directory /home/claude/p7
++[1794784963.874524] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/control-W6.json
++[1794784986.200863] RC=0
++[1794784986.226226] python3 -I -m http.server 8794 --directory /home/claude/p7
++[1794784987.228408] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/control-W7.json
++[1794785001.456576] RC=0
++[1794785001.493806] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/D1-load-writes-key
++[1794785002.495907] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/D1-load-writes-key.json
++[1794785006.505984] RC=1
++[1794785006.537342] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/D2-legend-renamed
++[1794785007.539519] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/D2-legend-renamed.json
++[1794785011.565306] RC=1
++[1794785011.597008] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/D3-default-not-leds
++[1794785012.599219] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/D3-default-not-leds.json
++[1794785016.608636] RC=1
++[1794785016.639367] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/D4-graph-built-at-boot
++[1794785017.641403] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/D4-graph-built-at-boot.json
++[1794785021.669841] RC=1
++[1794785021.699037] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/D5-status-not-live
++[1794785022.701581] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/D5-status-not-live.json
++[1794785026.752966] RC=1
++[1794785026.785507] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/D6-idle-text-wrong
++[1794785027.787582] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/D6-idle-text-wrong.json
++[1794785031.779002] RC=1
++[1794785031.810572] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/D7-extra-analyser-call-site
++[1794785032.812488] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/D7-extra-analyser-call-site.json
++[1794785036.830142] RC=1
++[1794785036.862372] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/R1-scope-draws-levels
++[1794785037.864780] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/R1-scope-draws-levels.json
++[1794785050.164473] RC=1
++[1794785050.196268] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/R2-scope-wrong-gain
++[1794785051.198373] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/R2-scope-wrong-gain.json
++[1794785063.358074] RC=1
++[1794785063.392962] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/R3-scope-no-centerline
++[1794785064.396089] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/R3-scope-no-centerline.json
++[1794785076.613223] RC=1
++[1794785076.645784] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/R4-scope-line-green
++[1794785077.648124] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/R4-scope-line-green.json
++[1794785089.793053] RC=1
++[1794785089.819289] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/R5-mirror-no-outline
++[1794785090.821424] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/R5-mirror-no-outline.json
++[1794785103.082559] RC=1
++[1794785103.114689] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/R6-mirror-not-mirrored
++[1794785104.117076] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/R6-mirror-not-mirrored.json
++[1794785116.367949] RC=1
++[1794785116.411873] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/R7-mirror-no-ticks
++[1794785117.414756] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/R7-mirror-no-ticks.json
++[1794785129.735372] RC=1
++[1794785129.761526] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/R8-mirror-fill-opaque
++[1794785130.763299] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/R8-mirror-fill-opaque.json
++[1794785142.973005] RC=1
++[1794785143.012876] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/R9-spec-threshold
++[1794785144.017108] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/R9-spec-threshold.json
++[1794785156.319778] RC=1
++[1794785156.345369] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/R10-spec-colors-reversed
++[1794785157.347531] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/R10-spec-colors-reversed.json
++[1794785169.707817] RC=1
++[1794785169.740507] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/R11-spec-no-baseline
++[1794785170.743267] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/R11-spec-no-baseline.json
++[1794785183.137843] RC=1
++[1794785183.168040] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/R12-spec-band0-on-top
++[1794785184.170202] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/R12-spec-band0-on-top.json
++[1794785196.482185] RC=1
++[1794785196.514210] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/R13-spec-newest-left
++[1794785197.516573] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/R13-spec-newest-left.json
++[1794785209.801736] RC=1
++[1794785209.845951] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/R14-spec-opaque
++[1794785210.847913] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/R14-spec-opaque.json
++[1794785223.100783] RC=1
++[1794785223.134717] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/R15-off-draws-leds
++[1794785224.137215] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/R15-off-draws-leds.json
++[1794785236.516327] RC=1
++[1794785236.545293] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/R16-accent-hardcoded
++[1794785237.547486] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/R16-accent-hardcoded.json
++[1794785249.993298] RC=1
++[1794785250.033951] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/R17-led-colors-hardcoded
++[1794785251.035924] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/R17-led-colors-hardcoded.json
++[1794785263.523828] RC=1
++[1794785263.555210] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/R18-theme-no-repaint
++[1794785264.557500] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/R18-theme-no-repaint.json
++[1794785277.078823] RC=1
++[1794785277.115276] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/R19-dpr-ignored
++[1794785278.117810] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/R19-dpr-ignored.json
++[1794785290.563882] RC=1
++[1794785290.595469] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/R20-leds-unchanged-broken
++[1794785291.597518] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/R20-leds-unchanged-broken.json
++[1794785303.935829] RC=1
++[1794785303.970337] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/L1-scope-reads-frequency-too
++[1794785304.973104] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/L1-scope-reads-frequency-too.json
++[1794785318.257048] RC=1
++[1794785318.295359] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/L2-leds-reads-time-domain
++[1794785319.297320] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/L2-leds-reads-time-domain.json
++[1794785332.533343] RC=1
++[1794785332.583837] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/L3-scope-flat
++[1794785333.587890] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/L3-scope-flat.json
++[1794785355.836210] RC=1
++[1794785355.874049] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/L4-spec-uncapped
++[1794785356.876745] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/L4-spec-uncapped.json
++[1794785370.052774] RC=1
++[1794785370.086763] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/L5-spec-no-history
++[1794785371.088923] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/L5-spec-no-history.json
++[1794785393.192286] RC=1
++[1794785393.220031] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/L6-off-keeps-loop
++[1794785394.222025] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/L6-off-keeps-loop.json
++[1794785407.432992] RC=1
++[1794785407.460031] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/L7-off-analyses
++[1794785408.461975] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/L7-off-analyses.json
++[1794785421.608332] RC=1
++[1794785421.638439] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/L8-second-analyser
++[1794785422.640324] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/L8-second-analyser.json
++[1794785435.792483] RC=1
++[1794785435.822843] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/L9-leaving-off-no-restart
++[1794785436.825174] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/L9-leaving-off-no-restart.json
++[1794785454.044509] RC=1
++[1794785454.076574] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/L10-mirror-lopsided
++[1794785455.079728] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/L10-mirror-lopsided.json
++[1794785468.168497] RC=1
++[1794785468.198817] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/A1-radios-not-grouped
++[1794785469.201088] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/A1-radios-not-grouped.json
++[1794785482.617861] RC=1
++[1794785482.652061] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/A2-legend-hidden
++[1794785483.654041] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/A2-legend-hidden.json
++[1794785496.951146] RC=1
++[1794785496.982518] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/A3-radio-not-focusable
++[1794785497.984617] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/A3-radio-not-focusable.json
++[1794785511.320231] RC=1
++[1794785511.349875] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/A4-shortcuts-leak
++[1794785512.351934] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/A4-shortcuts-leak.json
++[1794785525.722009] RC=1
++[1794785525.753206] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/A5-no-focus-ring
++[1794785526.755911] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/A5-no-focus-ring.json
++[1794785540.144993] RC=1
++[1794785540.191531] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/A6-tiny-targets
++[1794785541.193540] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/A6-tiny-targets.json
++[1794785554.537815] RC=1
++[1794785554.570891] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/A7-checked-by-color-only
++[1794785555.572902] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/A7-checked-by-color-only.json
++[1794785568.979470] RC=1
++[1794785569.026797] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/A8-low-contrast-labels
++[1794785570.028695] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/A8-low-contrast-labels.json
++[1794785583.357059] RC=1
++[1794785583.381827] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/A9-reduced-motion-default
++[1794785584.384191] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/A9-reduced-motion-default.json
++[1794785597.719268] RC=1
++[1794785597.750965] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/P1-saved-without-readback
++[1794785598.753050] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/P1-saved-without-readback.json
++[1794785692.245281] RC=1
++[1794785692.279059] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/P2-default-stored
++[1794785693.281191] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/P2-default-stored.json
++[1794785786.975671] RC=1
++[1794785787.008372] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/P3-reader-lenient-case
++[1794785788.010739] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/P3-reader-lenient-case.json
++[1794785881.553188] RC=1
++[1794785881.580382] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/P4-load-rewrites-invalid
++[1794785882.583014] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/P4-load-rewrites-invalid.json
++[1794785976.107729] RC=1
++[1794785976.140311] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/P5-invalid-silent
++[1794785977.142440] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/P5-invalid-silent.json
++[1794786070.766545] RC=1
++[1794786070.799191] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/P6-no-visit-only-message
++[1794786071.801324] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/P6-no-visit-only-message.json
++[1794786165.922772] RC=1
++[1794786165.961868] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/P7-failed-write-reverts
++[1794786166.964102] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/P7-failed-write-reverts.json
++[1794786261.191082] RC=1
++[1794786261.235423] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/P8-choice-writes-theme
++[1794786262.237955] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/P8-choice-writes-theme.json
++[1794786356.326237] RC=1
++[1794786356.358967] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/P9-theme-switch-clears-viz
++[1794786357.360879] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/P9-theme-switch-clears-viz.json
++[1794786451.387680] RC=1
++[1794786451.419835] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/P10-blocked-read-throws
++[1794786452.422027] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/P10-blocked-read-throws.json
++[1794786581.485864] RC=1
++[1794786581.518830] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/P11-choice-not-applied-until-reload
++[1794786582.521250] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/P11-choice-not-applied-until-reload.json
++[1794786676.134666] RC=1
++[1794786676.168942] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/Q1-loop-never-stops
++[1794786677.171614] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/Q1-loop-never-stops.json
++[1794786733.892125] RC=1
++[1794786733.921413] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/Q2-stream-text-wrong
++[1794786734.923326] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/Q2-stream-text-wrong.json
++[1794786791.432856] RC=1
++[1794786791.468497] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/Q3-no-audio-text-wrong
++[1794786792.472909] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/Q3-no-audio-text-wrong.json
++[1794786848.835856] RC=1
++[1794786848.875866] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/Q4-pause-keeps-wave
++[1794786849.878448] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/Q4-pause-keeps-wave.json
++[1794786906.273353] RC=1
++[1794786906.304951] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/Q5-idle-text-wrong
++[1794786907.307025] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/Q5-idle-text-wrong.json
++[1794786963.776328] RC=1
++[1794786963.811598] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/Q6-spec-records-while-paused
++[1794786964.814250] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/Q6-spec-records-while-paused.json
++[1794787021.401500] RC=1
++[1794787021.434608] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/Q7-stream-reads-analyser
++[1794787022.437253] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/Q7-stream-reads-analyser.json
++[1794787079.059079] RC=1
++[1794787079.105079] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/Q8-paused-text-wrong
++[1794787080.107291] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/Q8-paused-text-wrong.json
++[1794787136.120322] RC=1
++[1794787136.150061] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/Y1-loop-guard-removed
++[1794787137.152050] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/Y1-loop-guard-removed.json
++[1794787159.592345] RC=1
++[1794787159.619370] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/Y2-doubled-frame-request
++[1794787160.621787] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/Y2-doubled-frame-request.json
++[1794787182.986680] RC=1
++[1794787183.029775] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/Y3-mode-change-seeks
++[1794787184.032161] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/Y3-mode-change-seeks.json
++[1794787208.665787] RC=1
++[1794787208.691442] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/Y4-mode-change-resets-speed
++[1794787209.693910] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/Y4-mode-change-resets-speed.json
++[1794787232.116445] RC=1
++[1794787232.148083] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/Y5-mode-change-builds-node
++[1794787233.150524] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/Y5-mode-change-builds-node.json
++[1794787255.525126] RC=1
++[1794787255.557110] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/Y6-loop-never-reschedules-live
++[1794787256.559400] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/Y6-loop-never-reschedules-live.json
++[1794787282.837704] RC=1
++[1794787282.865311] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/Y7-off-not-restartable
++[1794787283.867695] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/Y7-off-not-restartable.json
++[1794787310.124741] RC=1
++[1794787310.155932] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/Y8-off-keeps-analysing
++[1794787311.157848] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/Y8-off-keeps-analysing.json
++[1794787333.532086] RC=1
++[1794787333.567642] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/Y9-mode-change-counts-play
++[1794787334.569920] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/Y9-mode-change-counts-play.json
++[1794787357.024451] RC=1
++[1794787357.066798] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/B1-viz-in-backup-allowlist
++[1794787358.069296] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/B1-viz-in-backup-allowlist.json
++[1794787373.905829] RC=1
++[1794787373.942039] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/B2-restore-accepts-unknown-ls-key
++[1794787374.944731] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/B2-restore-accepts-unknown-ls-key.json
++[1794787391.322711] RC=1
++[1794787391.356111] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/B3-restore-removes-viz
++[1794787392.358217] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/B3-restore-removes-viz.json
++[1794787406.475523] RC=1
++[1794787406.509761] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/B4-restore-loads-viz
++[1794787407.512194] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/B4-restore-loads-viz.json
++[1794787421.733268] RC=1
++[1794787421.767506] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/B5-export-includes-credentials
++[1794787422.769465] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/B5-export-includes-credentials.json
++[1794787466.757964] RC=1
++[1794787466.805981] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/B6-restore-wipes-credentials
++[1794787467.808192] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/B6-restore-wipes-credentials.json
++[1794787481.970916] RC=1
++[1794787482.018746] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-unified1/unified/work/mut/B7-export-text-mentions-viz
++[1794787483.021126] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/unified/work/mw /home/claude/p7-wip5-unified1/unified/ev/B7-export-text-mentions-viz.json
++[1794787497.304009] RC=1
++[1794787497.341316] exit 0

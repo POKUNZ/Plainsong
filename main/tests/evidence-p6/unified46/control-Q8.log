@@ -1,0 +1,32 @@
+PASS K8 the meter canvas is rendered and, fully lit with no custom colors, shows the light-theme LED defaults (green x6, yellow x3, red x1)
+PASS K8 after setting g: the LED canvas pixels (read WITHOUT any repaint call by the test) are ["#00ff00","#00ff00","#00ff00","#00ff00","#00ff00","#00ff00","#e2a417","#e2a417","#e2a417","#e0524f"]
+PASS K8 after setting y: the LED canvas pixels (read WITHOUT any repaint call by the test) are ["#00ff00","#00ff00","#00ff00","#00ff00","#00ff00","#00ff00","#ffff00","#ffff00","#ffff00","#e0524f"]
+PASS K8 after setting r: the LED canvas pixels (read WITHOUT any repaint call by the test) are ["#00ff00","#00ff00","#00ff00","#00ff00","#00ff00","#00ff00","#ffff00","#ffff00","#ffff00","#ff00ff"]
+PASS K8 half lit before the unlit color changes: the LED canvas pixels (read WITHOUT any repaint call by the test) are ["#00ff00","#00ff00","#00ff00","#00ff00","#00ff00","#d2d9e3","#d2d9e3","#d2d9e3","#d2d9e3","#d2d9e3"]
+PASS K8 after setting off: the LED canvas pixels (read WITHOUT any repaint call by the test) are ["#00ff00","#00ff00","#00ff00","#00ff00","#00ff00","#102030","#102030","#102030","#102030","#102030"]
+PASS K8 an accent change leaves the LED pixels alone: the LED canvas pixels (read WITHOUT any repaint call by the test) are ["#00ff00","#00ff00","#00ff00","#00ff00","#00ff00","#102030","#102030","#102030","#102030","#102030"]
+PASS K8 after resetting only green: the LED canvas pixels (read WITHOUT any repaint call by the test) are ["#2fb67c","#2fb67c","#2fb67c","#2fb67c","#2fb67c","#102030","#102030","#102030","#102030","#102030"]
+PASS K8 full again: the LED canvas pixels (read WITHOUT any repaint call by the test) are ["#2fb67c","#2fb67c","#2fb67c","#2fb67c","#2fb67c","#2fb67c","#ffff00","#ffff00","#ffff00","#ff00ff"]
+PASS K8 after Reset all: the LED canvas pixels (read WITHOUT any repaint call by the test) are ["#2fb67c","#2fb67c","#2fb67c","#2fb67c","#2fb67c","#2fb67c","#e2a417","#e2a417","#e2a417","#e0524f"]
+PASS K8 theme button to dark (nothing customised): the LED canvas pixels (read WITHOUT any repaint call by the test) are ["#3ecf8e","#3ecf8e","#3ecf8e","#3ecf8e","#3ecf8e","#3ecf8e","#f0b429","#f0b429","#f0b429","#ef5b5b"]
+PASS K8 dark with yellow customised: the LED canvas pixels (read WITHOUT any repaint call by the test) are ["#3ecf8e","#3ecf8e","#3ecf8e","#3ecf8e","#3ecf8e","#3ecf8e","#ffff00","#ffff00","#ffff00","#ef5b5b"]
+PASS K8 back to light with yellow customised: green/red are the light defaults again: the LED canvas pixels (read WITHOUT any repaint call by the test) are ["#2fb67c","#2fb67c","#2fb67c","#2fb67c","#2fb67c","#2fb67c","#ffff00","#ffff00","#ffff00","#e0524f"]
+PASS K8 OS scheme light→dark (no saved theme): the LED canvas changes to the dark defaults on its own
+PASS K8 OS scheme back to light with a custom red: red stays custom, the others follow
+PASS K8 OS: no page errors or console errors
+PASS K8 prerequisite: a local song is really playing: not paused, and currentTime ADVANCED by at least 0.4 s over an 0.8 s wait (a positive delta, not just a non-zero time)
+PASS K8 while really playing, the live meter shows custom green lit segments and the custom unlit color
+PASS K8 while playing, not a single pixel has any of the default LED colors
+PASS K8 changing green WHILE PLAYING recolours the live meter: custom green pixels gone, new colour present
+PASS K8 after Reset on green while playing in the dark theme the live meter shows the DARK default green and the custom blue and custom green are gone
+PASS K8 playback: no page errors or console errors
+PASS K8 light: customising all five colors leaves all 13 other design variables, the cover tiles and the page background/text colors exactly as they were
+PASS K8 light: after Reset all every one of them is still identical
+PASS K8 dark: customising all five colors leaves all 13 other design variables, the cover tiles and the page background/text colors exactly as they were
+PASS K8 dark: after Reset all every one of them is still identical
+PASS K8 unrelated: no page errors or console errors
+PASS K8 LED: no page errors or console errors
+PASS network: NO request was attempted during any export or restore flow (run from the Library screen), except placeholder web-song addresses that were merely displayed
+PASS network: every non-local request any page made was blocked and went only to the app's own startup/search hosts or to a placeholder web-song address; none carried a color setting
+
+PHASE 6: 30 / 30 pass

@@ -1,0 +1,11 @@
+== runner controls (classifier negative/positive controls)
+RUNNER CONTROLS: 100 / 100 pass
+== controls on the UNMUTATED app (one per scenario used by a mutant)
+control R0: OK - unmutated app passed all 17 checks; every needle of the scenario resolves to exactly one passing check
+control R1: OK - unmutated app passed all 10 checks; every needle of the scenario resolves to exactly one passing check
+== mutants
+D7-contrast-vs-bg-only: scenario R1 exit=1 total=10 failed=1 VERDICT=DETECTED (1 check(s) failed, including EVERY intended assertion (1) and with 2 isolation check(s) still passing) | accent-text contrast is checked against --bg only, not --panel and --raise
+      failed: K1 dark: for 300 accents (extremes, borderline greys, the theme's own backgrounds, 280 seeded random) --accent is exact, --accent-text is exactly the documented minimal s…
+T9-close-focus-to-wrong-control: scenario R0 exit=1 total=17 failed=1 VERDICT=DETECTED (1 check(s) failed, including EVERY intended assertion (1) and with 1 isolation check(s) still passing) | closing the dialog sends focus to another header button instead of the Colors button
+      failed: K0: closing the dialog returns focus to the Colors button
+TOTAL: 2 mutants | DETECTED (valid, complete, intended check failed): 2 | SURVIVED or intended check not failed: 0 | ERROR/INCOMPLETE: 0 | control runs invalid: 0

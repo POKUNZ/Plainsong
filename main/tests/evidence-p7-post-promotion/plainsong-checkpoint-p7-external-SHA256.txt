@@ -1,0 +1,5 @@
+Plainsong Phase 7 canonical promotion (exact-byte copy of plainsong-checkpoint-p7-c1.zip; no rezip, no edit)
+165d32ceaaddb605b119443667c4d404df49ebdae08f82da27dd766a26a91b6e  plainsong-checkpoint-p7.zip  29166161 bytes
+165d32ceaaddb605b119443667c4d404df49ebdae08f82da27dd766a26a91b6e  plainsong-checkpoint-p7-c1.zip  29166161 bytes (source, identical)
+242dbeef627c51dcbbc80e326c96249a0f70d3410a98e2f2b392c3c7eb1a3363  P7-PROMOTION-RECEIPT.json  3598 bytes
+Gates: full162 162/162; classifier 109/109; unified 81/81 (8 controls, 0 errors); fresh14 matrix2 4011 checks / 4008 pass / exact 3 historical failures; validator_rc=1 timing-name false alarm adjudicated, bytes preserved. See receipt for all caveats. P6 promoted zip observed: 0fa8ff3da8c54ae8d6cb52c614788ae9568974cb11e21c559f148872f22895c0

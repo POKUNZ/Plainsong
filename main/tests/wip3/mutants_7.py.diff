@@ -1,0 +1,67 @@
+--- /home/claude/p7-wip3-before/mutants_7.py	2026-11-15 01:50:52.000000000 +0700
++++ mutants_7.py	2026-11-15 11:36:02.440456230 +0700
+@@ -88,7 +88,7 @@
+ mut('R17-led-colors-hardcoded', 'Spectrogram ignores the custom LED colors', 1, 'W1 custom LED colors drive Spectrogram',
+     ("M.c = { g: g('--led-g'), y: g('--led-y'), r: g('--led-r'), off:", "M.c = { g: '#3ecf8e', y: '#f0b429', r: '#ef5b5b', off:"), must_pass=['W1 choosing a custom accent through the Colors dialog'])
+ mut('R18-theme-no-repaint', 'a theme switch does not re-read the colors or repaint', 1, 'W1 switching the theme repaints Waveform at once',
+-    ("function themeIcon() { $('#themeBtn').innerHTML = ico(isDark() ? 'sun' : 'moon'); ccApply(); readLeds(); paintMeter(); }", "function themeIcon() { $('#themeBtn').innerHTML = ico(isDark() ? 'sun' : 'moon'); ccApply(); }"),
++    ("store.set('ps-theme', n); themeIcon(); };", "store.set('ps-theme', n); $('#themeBtn').innerHTML = ico(isDark() ? 'sun' : 'moon'); ccApply(); };"),   # WIP3: ONLY the theme-button click handler stops re-reading the colors and repainting; the boot path (themeIcon) keeps readLeds(), so the first light-theme check still sees the right palette and only the light-to-dark probe can notice
+     must_pass=['W1 choosing a custom accent through the Colors dialog'])
+ mut('R19-dpr-ignored', 'the canvas buffer ignores the device pixel ratio', 1, 'W1 device pixel ratio 2: the canvas buffer',
+     ("M.cv.width = Math.max(1, Math.round(r.width * d)); M.cv.height = Math.max(1, Math.round(r.height * d));", "M.cv.width = Math.max(1, Math.round(r.width)); M.cv.height = Math.max(1, Math.round(r.height));"),
+@@ -111,7 +111,7 @@
+     ("if (VZ.mode === 'off') { paintMeter(); vzSyncState(); return; }", "if (VZ.mode === 'off') { paintMeter(); vzSyncState(); M.raf = requestAnimationFrame(meterFrame); return; }"), must_pass=['W2 Off analyses nothing'])
+ mut('L7-off-analyses', 'Off still reads the analyser', 2, 'W2 Off analyses nothing',
+     ("if (VZ.mode === 'off') { paintMeter(); vzSyncState(); return; }", "if (VZ.mode === 'off') { if (G) G.an.getByteFrequencyData(M.bins); paintMeter(); vzSyncState(); return; }"), must_pass=['W2 Off while really playing'])
+-mut('L8-second-analyser', 'a second analyser node is created when a mode is chosen', 2, 'W2 one graph exists and it is the documented one',
++mut('L8-second-analyser', 'a second analyser node is created when a mode is chosen', 2, 'W2 after every mode has been chosen while playing',   # WIP3: the new post-cycle graph check (the earlier one runs before any mode is chosen)
+     ("      vzSync(); vzSyncState(); paintMeter(); startMeter();\n      return { ok: true, saved, mode };", "      try { if (G) G.ctx.createAnalyser(); } catch (e) { }\n      vzSync(); vzSyncState(); paintMeter(); startMeter();\n      return { ok: true, saved, mode };"), must_pass=['W2 prerequisite: a local song is really playing'])
+ mut('L9-leaving-off-no-restart', 'choosing a mode after Off does not restart the loop', 2, 'W2 leaving Off while playing brings the picture back',
+     ("      vzSync(); vzSyncState(); paintMeter(); startMeter();\n      return { ok: true, saved, mode };", "      vzSync(); vzSyncState(); paintMeter();\n      return { ok: true, saved, mode };"), must_pass=['W2 Off analyses nothing'])
+@@ -119,9 +119,9 @@
+     ("ctx.lineTo(xs(i), mid + M.lv[i] * amp);", "ctx.lineTo(xs(i), mid + M.lv[i] * amp * .4);"), must_pass=['W2 Mirror while really playing'])
+ 
+ # ============================================================ W3: keyboard, accessibility, contrast, reduced motion, narrow screens
+-mut('A1-radios-not-grouped', 'the radios do not share one name (no native arrow-key group)', 3, ['W3 the arrow keys move and select inside the group', 'W3 the browser\'s own accessibility tree'],
++mut('A1-radios-not-grouped', 'the radios do not share one name (no native arrow-key group)', 3, 'W3 the arrow keys move and select inside the group',   # WIP3: the "accessibility tree" needle was dropped: the group name comes from the fieldset legend and each radio's name from its label, neither of which depends on the radios' name attribute, so that check could never fail on this mutant
+     ('name="viz" value="scope"', 'name="viz-b" value="scope"'), must_pass=['W3 each choice has visible text'])
+-mut('A2-legend-hidden', 'the group has no visible legend (hidden)', 3, ['W3 the browser\'s own accessibility tree'],
++mut('A2-legend-hidden', 'the group has no visible legend (hidden)', 3, 'W3 the group legend "Visualizer" is really VISIBLE',   # WIP3: needle is the new visibility check (the accessibility-tree check still names the group from a hidden legend)
+     ('<legend>Visualizer</legend>', '<legend hidden>Visualizer</legend>'), must_pass=['W3 the checked state is exposed to assistive technology'])
+ mut('A3-radio-not-focusable', 'one radio is removed from the tab order and focus (tabindex -1)', 3, 'W3 the radios are really focusable controls',
+     ('<input type="radio" name="viz" value="off">', '<input type="radio" name="viz" value="off" tabindex="-1">'), must_pass=['W3 the checked state is exposed to assistive technology'])
+@@ -179,8 +179,9 @@
+ mut('Q5-idle-text-wrong', 'the idle state line is wrong', 5, 'W5 nothing playing: each mode shows its idle picture',
+     ("if (!S.cur) return 'Nothing playing.';", "if (!S.cur) return 'Idle.';"), must_pass=['W5 nothing playing: no animation loop'])
+ mut('Q6-spec-records-while-paused', 'the Spectrogram keeps recording columns while paused', 5, 'W5 pausing Spectrogram freezes it',
+-    ("else if (VZ.mode === 'spec' && (live || lvOn)) {", "else if (VZ.mode === 'spec') {"), must_pass=['W5 pausing a local song settles Waveform'])
+-mut('Q7-stream-reads-analyser', 'a streamed song is analysed through the local graph', 5, 'W5 streamed audio: the loop is not kept running',
++    ("(live || active)) M.raf = requestAnimationFrame(meterFrame);", "(live || active || VZ.mode === 'spec')) M.raf = requestAnimationFrame(meterFrame);"),
++    ("else if (VZ.mode === 'spec' && (live || lvOn)) {", "else if (VZ.mode === 'spec') {"), must_pass=['W5 pausing a local song settles Waveform'])   # WIP3: a paused Spectrogram keeps its loop alive AND keeps pushing columns (before, the second patch alone was equivalent because the loop stopped anyway)
++mut('Q7-stream-reads-analyser', 'a streamed song is analysed through the local graph', 5, 'W5 a STREAMED song played AFTER a local song has built the audio graph is still not analysed',   # WIP3: the needle is the new check in which the graph already exists (in the old fresh-page case G is null, so this patch could not change anything)
+     ("live = !!G && A === aL && playing,", "live = !!G && playing,"), must_pass=['W5 streamed audio keeps playing'])
+ mut('Q8-paused-text-wrong', 'the paused state line is wrong', 5, 'W5 pausing a local song settles Waveform',
+     ("if (!playing) return 'Paused.';", "if (!playing) return 'Reacting to the music.';"), must_pass=['W5 Waveform while playing swings away from the middle'])
+@@ -190,7 +191,7 @@
+     ("function startMeter() { vzSyncState(); if (!M.raf && VZ.mode !== 'off'", "function startMeter() { vzSyncState(); if (VZ.mode !== 'off'"), must_pass=['W6 the song was never interrupted'])
+ mut('Y2-doubled-frame-request', 'each frame requests two next frames (the loop doubles)', 6, 'W6 through 2 full cycles of all five modes',
+     ("(live || active)) M.raf = requestAnimationFrame(meterFrame);", "(live || active)) { requestAnimationFrame(meterFrame); M.raf = requestAnimationFrame(meterFrame); }"), must_pass=['W6 the song was never interrupted'])
+-mut('Y3-mode-change-seeks', 'choosing a mode restarts the song', 6, ['W6 the song was never interrupted', 'W6 playback state is unchanged'],
++mut('Y3-mode-change-seeks', 'choosing a mode restarts the song', 6, 'W6 the song was never interrupted',   # WIP3: the "playback state is unchanged" needle was dropped: that check compares paused/rate/source/EQ/queue/index etc. and deliberately not currentTime, which the "never interrupted" check owns
+     ("      vzSync(); vzSyncState(); paintMeter(); startMeter();\n      return { ok: true, saved, mode };", "      try { A.currentTime = 0; } catch (e) { }\n      vzSync(); vzSyncState(); paintMeter(); startMeter();\n      return { ok: true, saved, mode };"), must_pass=['W6 no second graph or connection was ever made'])
+ mut('Y4-mode-change-resets-speed', 'choosing a mode resets the playback speed', 6, 'W6 playback state is unchanged',
+     ("      vzSync(); vzSyncState(); paintMeter(); startMeter();\n      return { ok: true, saved, mode };", "      try { setRate(1); } catch (e) { }\n      vzSync(); vzSyncState(); paintMeter(); startMeter();\n      return { ok: true, saved, mode };"), must_pass=['W6 no second graph or connection was ever made'])
+@@ -211,10 +212,10 @@
+ mut('B2-restore-accepts-unknown-ls-key', 'a restore no longer refuses a backup whose browser-storage section carries a key outside the allow-list (so a hostile ps-viz entry is read)', 7, ['W7 hostile bad-psviz-with-theme', 'W7 hostile bad-psviz-only'],
+     ("if (!BACKUP.lsAllow.includes(k)) throw dbad('localstorage', 'The file carries a browser-storage key Plainsong doesn’t restore, so it won’t be read.', [k]);", "void 0;"),
+     must_pass=['W7 control ok-theme-only-regenerated', 'W7 the independent generator wrote'])
+-mut('B3-restore-removes-viz', 'a restore removes the browser-local visualizer choice', 7, ['W7 restoring that backup completes', 'W7 after the restore the radios and the canvas still show Mirror'],
++mut('B3-restore-removes-viz', 'a restore removes the browser-local visualizer choice', 7, 'W7 restoring that backup completes',   # WIP3: the "radios and canvas still show Mirror" needle was dropped: removing the STORED key does not change the in-memory radios, so only the restore check (which reads ps-viz back) can see this fault
+     ("      store.set('ps-theme', v);\n      const kept", "      store.set('ps-theme', v); try { localStorage.removeItem('ps-viz'); } catch (e) { }\n      const kept"), must_pass=['W7 the backup boundary is unchanged'])
+-mut('B4-restore-loads-viz', 'a restore re-reads and re-applies the visualizer from storage', 7, 'W7 restoring that backup completes',
+-    ("      store.set('ps-theme', v);\n      const kept", "      store.set('ps-theme', v); try { localStorage.getItem('ps-viz'); } catch (e) { }\n      const kept"), must_pass=['W7 the backup boundary is unchanged'])
++mut('B4-restore-loads-viz', 'a restore re-applies the default visualizer on screen (the id is kept; the stored choice is untouched)', 7, 'W7 after the restore the radios and the canvas still show Mirror',
++    ("      store.set('ps-theme', v);\n      const kept", "      store.set('ps-theme', v); VZ.mode = VZ.DEFAULT; VZ.state = 'default'; vzSync(); paintMeter();\n      const kept"), must_pass=['W7 the backup boundary is unchanged', 'W7 restoring that backup completes'])   # WIP3: replaces the old B4 (a bare localStorage.getItem, which no check could observe): the restore now really changes the visible choice in memory, which is what the radios/canvas check exists to catch
+ mut('B5-export-includes-credentials', 'the export no longer skips secret: keys', 7, 'W7 credentials stay out of the backup',
+     ("(x.key.startsWith(BACKUP.secretPrefix) ? kvExcluded : kvOut).push(x);", "kvOut.push(x);"), must_pass=['W7 the backup boundary is unchanged'])
+ mut('B6-restore-wipes-credentials', 'a restore removes this browser\'s own saved credentials', 7, 'W7 after the restore this browser',

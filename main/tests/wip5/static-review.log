@@ -1,0 +1,18 @@
+node --check phase7.test.js rc 0
+ast.parse ok mutants_7.py
+ast.parse ok mutant_verdict_7.py
+ast.parse ok test_mutant_verdict_7.py
+ast.parse ok make_viz_archives.py
+bash -n run_mutants_7.sh rc 0
+bash -n run_matrix.sh rc 0
+rec() literal names before/after: 133 133
+  REMOVED/CHANGED: W6 back to LED bars while still playing: the lit LEDs return
+  ADDED/CHANGED: W6 back to LED bars while still playing: the lit LEDs return AND the loop really restarted in this specific Off-to-LED transition (at least 
+expected check names: WIP4 full run 162 -> WIP5 162 unique 162 {'W0': 13, 'W1': 29, 'W2': 19, 'W3': 21, 'W4': 20, 'W5': 22, 'W6': 12, 'W7': 23, 'inventory': 1, 'network': 2}
+mutants 81 needles checked 178 unresolved/ambiguous 0
+Y7 obligations unchanged: {"scenario": 6, "must_fail": ["W6 back to LED bars while still playing"], "must_pass": ["W6 Off while playing"]}
+needle in harness: bkL True
+needle in harness: d.frames >= 5 True
+needle in harness: d.fd >= 5 True
+needle in harness: d.td === 0 True
+needle in harness: document.querySelector('#viz input[value="leds"]').click(); return s True

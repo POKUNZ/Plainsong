@@ -1,0 +1,26 @@
+file	bytes	sha256	role
+plainsong-p7-WIP0-recovery-partA-project-tree.zip	28939420	04c6f5b9ef54414c31a3cfcc34c475500adc207164160a722c1e814012a160df	recovery bundle (incomplete)
+plainsong-p7-WIP0-recovery-partB-scratch-and-notes.zip	605397	c99ce7292cccf857bd3f753ca6205cf992f684270c6d90d9f90cf3b05dedfeeb	recovery bundle (incomplete)
+plainsong-p7-WIP1-recovery-partA-project-tree.zip	28997236	950ff3f9514fd4d38511e3ada8f1fd9b62213ac5163a1a8a451f20674ca4d124	recovery bundle
+plainsong-p7-WIP1-recovery-partB-scratch-raw-provenance.zip	720723	834b1d3e07f915c0448872d10d0d9af897772fced9c30f304bc2749fef11c733	recovery bundle
+plainsong-p7-WIP2-recovery-partA-project-tree.zip	29009572	04354c0ef7ef487fd0e4c962d0dacbff06f69a1e2c9f5526426089d0a133a91b	recovery bundle
+plainsong-p7-WIP2-recovery-partB-scratch-dev2-provenance.zip	767116	04a9b9e0e54da5aeaa2b3339e171a19666304eb0f60235228b399ff43cdcb243	recovery bundle
+plainsong-p7-WIP3-recovery-partA-project-tree.zip	29206257	8eb432b52bfe76f60918b1ea43af17cd7303006c1ff6ea15e555a52c279c5bb7	static repair bundle
+plainsong-p7-WIP3-recovery-partB-scratch-provenance.zip	7172126	3edbda00178b45f710ab35c731b31dd474591837c59af70eb8e95b8a26b447ac	static repair bundle
+plainsong-p7-WIP4-recovery-partA-project-tree.zip	29227640	3513da8fa5d9f49c4a0df54e7c10be9e357b32b83f9a9cb206dfc9fc8204aa94	WIP4 static A4 repair bundle
+plainsong-p7-WIP4-recovery-partB-before-catalog-provenance.zip	13786451	b21b238bb64587ea0605bb7a1f1b5c0cf45a7292ca6385411ed83d15cf6714e2	WIP4 static A4 repair bundle
+plainsong-p7-WIP5-recovery-delta.zip	7120239	3d4cdb82069470424bec36830fa4be5766f42017e86d76146ebe404b89b4568e	WIP5 static Y7 oracle repair, delta bound to WIP4 partA
+plainsong-p7-c1-prepackaging-recovery.zip	377917	6a94afaba4c8c5cda1edf0b1bce7611f6165bfba233e2127227b68603a6fc14e	C1 pre-packaging recovery
+plainsong-p7-gate1-partF-frozen-inputs.zip	312957	cbb5a9c9d956b223aff2d03545c556e2558e2e4513c6a6cd0c6f5f20ed34515e	gate1: full 159/159 + classifier 109/109
+plainsong-p7-gate1-partR-raw-proof.zip	84561	63e653a6b766e9925a185c397de597bcd50e182a1672092678b3952b71a09017	gate1: full 159/159 + classifier 109/109
+plainsong-p7-unified81-partU-raw-proof.zip	1034977	21085b5affc211699f22d8ec4183e845b99c9ec1e11f34a5ede636d02fa36238	FIRST all-81 run: FAILED 63/81
+plainsong-p7-unified81-partV-variants-catalog.zip	6709072	3889f0bdf7b24f91f8bb49e7f591e4aa9b60a586cc102315a76b5011c7c98195	FIRST all-81 run: FAILED 63/81
+plainsong-p7-wip3-run1-partF-frozen-and-full-suite.zip	7750024	7c788d443dc32740e96378239b913ad1592b6296267a68bc285aa01833e089f4	static repair bundle
+plainsong-p7-wip3-run1-partM-focused18-raw.zip	7022537	efd34267c82f31fee9b1546be0cc5f8947eebe97d5c14b281c9e8999ec01b7cd	static repair bundle
+plainsong-p7-wip4-run1-a4-proof.zip	13792783	cf8babb568bbc5687045f04e7cf9b9e1ef4f88892274de18747b8fb92dd75874	compact A4 proof: DETECTED
+plainsong-p7-wip4-unified1-partF-frozen-and-full-suite.zip	941974	9931764c1f9b8f5e9b5c366feef4fed57043a37874011faab2c8eb67e6d47222	WIP4 full 162/162 + all-81: 80/81 (Y7 survived)
+plainsong-p7-wip4-unified1-partU-unified81-raw.zip	7628006	48f8cfdeb33b6d2dfb027d28307ea25a946c15cdc79461bb874858a2763e2f0a	FIRST all-81 run: FAILED 63/81
+plainsong-p7-wip5-unified1-partF-frozen-and-full-suite.zip	945708	0a8e980d9b7dac71e0ddbbf1d8cdd964e5f27c8617953c0b8d16effe066ba840	FINAL GATES on frozen WIP5 bytes: full 162/162 + all-81 81/81
+plainsong-p7-wip5-unified1-partU-unified81-raw.zip	916766	bde5d138de51d4137ecad4b7eb526deb8433d9fca385b2d23a1d3066e0637ae0	FIRST all-81 run: FAILED 63/81
+plainsong-p7-wip5-y7-focused-proof.zip	379488	ee9f630f7243644c1f4890e0846d6742e84c1ff4d9db2c9b0a5d0ed1893b1e23	focused Y7 proof: DETECTED
+plainsong-checkpoint-p6-c1.zip (promoted P6)	28645290	0fa8ff3da8c54ae8d6cb52c614788ae9568974cb11e21c559f148872f22895c0	promoted Phase 6 = the baseline of this phase

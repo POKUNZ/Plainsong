@@ -1,0 +1,24 @@
+# Plainsong Phase 7 WIP5 changed-harness validation proof (NOT release proof; P7 NOT RELEASE; P6 promoted). Created 2026-11-16T00:04:58.045744909Z
+driver outcome: state=ok full_rc=0 full_valid=PASS unified_rc=0 interrupted=0 intended_driver_exit=0
+identity gate: harness 23ac2ae1450eabe31c85819a716af158eee42c7e5502227a98f8829ba2af50ae | generator 9367e67b0e203ce10dd7239445efa18b0ebac13db40efcda5c411420feba334d | catalog ccc19c0acbc2db698561cba1d710ee21fcaccc9c343fa5bf9b8b50485de6cc3a | catalog files 163 IDENTITY GATE PASSED 
+full suite: start 2026-11-15T23:15:29.255796410Z end 2026-11-15T23:19:15.614496127Z rc 0; VALID-PASS-162 {'complete': True, 'only': '', 'scenariosSelected': [0, 1, 2, 3, 4, 5, 6, 7], 'scenariosFinished': [0, 1, 2, 3, 4, 5, 6, 7], 'scenariosAborted': [], 'total': 162, 'failed': 0, 'duplicateNames': 0} rc 0 names 162 162 failed rows 0
+unified81: start 2026-11-15T23:19:15.796783063Z end 2026-11-16T00:04:57.342908631Z wrapper rc 0; runner.xtrace.log: 2163 of 2164 lines carry an epoch timestamp
+RUNNER CONTROLS: 109 / 109 pass
+control W0: OK - unmutated app passed all 16 checks; every needle of the scenario resolves to exactly one passing check
+control W1: OK - unmutated app passed all 32 checks; every needle of the scenario resolves to exactly one passing check
+control W2: OK - unmutated app passed all 22 checks; every needle of the scenario resolves to exactly one passing check
+control W3: OK - unmutated app passed all 24 checks; every needle of the scenario resolves to exactly one passing check
+control W4: OK - unmutated app passed all 23 checks; every needle of the scenario resolves to exactly one passing check
+control W5: OK - unmutated app passed all 25 checks; every needle of the scenario resolves to exactly one passing check
+control W6: OK - unmutated app passed all 15 checks; every needle of the scenario resolves to exactly one passing check
+control W7: OK - unmutated app passed all 26 checks; every needle of the scenario resolves to exactly one passing check
+TOTAL: 81 mutants | DETECTED (valid, complete, intended check failed): 81 | SURVIVED or intended check not failed: 0 | ERROR/INCOMPLETE: 0 | control runs invalid: 0
+tree/fixtures: full: WHOLE-TREE-IDENTICAL / FIXTURES-IDENTICAL; unified: WHOLE-TREE-IDENTICAL / FIXTURES-IDENTICAL
+zip test: None 86 entries
+945708 bytes  0a8e980d9b7dac71e0ddbbf1d8cdd964e5f27c8617953c0b8d16effe066ba840  plainsong-p7-wip5-unified1-partF-frozen-and-full-suite.zip
+  manifest: 72 files; fresh-extract check: exit=0
+zip test: None 488 entries
+916766 bytes  bde5d138de51d4137ecad4b7eb526deb8433d9fca385b2d23a1d3066e0637ae0  plainsong-p7-wip5-unified1-partU-unified81-raw.zip
+  manifest: 305 files; fresh-extract check: exit=0
+  partU unified/ vs live: identical
+  partF frozen/ vs live: identical; full/ vs live: identical

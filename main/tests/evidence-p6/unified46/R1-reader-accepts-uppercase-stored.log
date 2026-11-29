@@ -1,0 +1,110 @@
+PASS K5 refused "not JSON": the default colors are in use and no color property is set inline
+PASS K5 refused "not JSON": the page did not rewrite or remove the bad record while loading
+PASS K5 refused "not JSON": the dialog says a saved setting could not be read, offers "Reset all colors", and shows Default values
+PASS K5 refused "not JSON": nothing leaked into the object prototype
+FAIL K5 refused "stored upper-case hex": the default colors are in use and no color property is set inline  :: inline=--accent: #2255CC; --accent-text: #2255CC; --on-accent: #ffffff; --sel: rgba(34, 85, 204, 0.2); --bar-h: 87px;
+PASS K5 refused "stored upper-case hex": the page did not rewrite or remove the bad record while loading
+FAIL K5 refused "stored upper-case hex": the dialog says a saved setting could not be read, offers "Reset all colors", and shows Default values  :: {"note":"","all":false,"resets":false,"vals":["Custom #2255CC","Default #2fb67c","Default #e2a417","Default #e0524f","Default #d2d9e3"]}
+PASS K5 refused "stored upper-case hex": nothing leaked into the object prototype
+PASS K5 refused "wrong version": the default colors are in use and no color property is set inline
+PASS K5 refused "wrong version": the page did not rewrite or remove the bad record while loading
+PASS K5 refused "wrong version": the dialog says a saved setting could not be read, offers "Reset all colors", and shows Default values
+PASS K5 refused "wrong version": nothing leaked into the object prototype
+PASS K5 refused "array": the default colors are in use and no color property is set inline
+PASS K5 refused "array": the page did not rewrite or remove the bad record while loading
+PASS K5 refused "array": the dialog says a saved setting could not be read, offers "Reset all colors", and shows Default values
+PASS K5 refused "array": nothing leaked into the object prototype
+PASS K5 refused "color name": the default colors are in use and no color property is set inline
+PASS K5 refused "color name": the page did not rewrite or remove the bad record while loading
+PASS K5 refused "color name": the dialog says a saved setting could not be read, offers "Reset all colors", and shows Default values
+PASS K5 refused "color name": nothing leaked into the object prototype
+PASS K5 refused "valid role plus an unknown key": the default colors are in use and no color property is set inline
+PASS K5 refused "valid role plus an unknown key": the page did not rewrite or remove the bad record while loading
+PASS K5 refused "valid role plus an unknown key": the dialog says a saved setting could not be read, offers "Reset all colors", and shows Default values
+PASS K5 refused "valid role plus an unknown key": nothing leaked into the object prototype
+PASS K5 refused "CSS payload in a value": the default colors are in use and no color property is set inline
+PASS K5 refused "CSS payload in a value": the page did not rewrite or remove the bad record while loading
+PASS K5 refused "CSS payload in a value": the dialog says a saved setting could not be read, offers "Reset all colors", and shows Default values
+PASS K5 refused "CSS payload in a value": nothing leaked into the object prototype
+PASS K5 refused "over 400 characters": the default colors are in use and no color property is set inline
+PASS K5 refused "over 400 characters": the page did not rewrite or remove the bad record while loading
+PASS K5 refused "over 400 characters": the dialog says a saved setting could not be read, offers "Reset all colors", and shows Default values
+PASS K5 refused "over 400 characters": nothing leaked into the object prototype
+PASS K5 refused "__proto__ key": the default colors are in use and no color property is set inline
+PASS K5 refused "__proto__ key": the page did not rewrite or remove the bad record while loading
+PASS K5 refused "__proto__ key": the dialog says a saved setting could not be read, offers "Reset all colors", and shows Default values
+PASS K5 refused "__proto__ key": nothing leaked into the object prototype
+PASS K5 refused "empty string": the default colors are in use and no color property is set inline
+PASS K5 refused "empty string": the page did not rewrite or remove the bad record while loading
+PASS K5 refused "empty string": the dialog says a saved setting could not be read, offers "Reset all colors", and shows Default values
+PASS K5 refused "empty string": nothing leaked into the object prototype
+PASS K5 refused "null literal": the default colors are in use and no color property is set inline
+PASS K5 refused "null literal": the page did not rewrite or remove the bad record while loading
+PASS K5 refused "null literal": the dialog says a saved setting could not be read, offers "Reset all colors", and shows Default values
+PASS K5 refused "null literal": nothing leaked into the object prototype
+PASS K5 refused "trailing text": the default colors are in use and no color property is set inline
+PASS K5 refused "trailing text": the page did not rewrite or remove the bad record while loading
+PASS K5 refused "trailing text": the dialog says a saved setting could not be read, offers "Reset all colors", and shows Default values
+PASS K5 refused "trailing text": nothing leaked into the object prototype
+PASS K5 refused "short hex": the default colors are in use and no color property is set inline
+PASS K5 refused "short hex": the page did not rewrite or remove the bad record while loading
+PASS K5 refused "short hex": the dialog says a saved setting could not be read, offers "Reset all colors", and shows Default values
+PASS K5 refused "short hex": nothing leaked into the object prototype
+PASS K5 refused "version as string": the default colors are in use and no color property is set inline
+PASS K5 refused "version as string": the page did not rewrite or remove the bad record while loading
+PASS K5 refused "version as string": the dialog says a saved setting could not be read, offers "Reset all colors", and shows Default values
+PASS K5 refused "version as string": nothing leaked into the object prototype
+PASS K5 refused "valid JSON padded past 400": the default colors are in use and no color property is set inline
+PASS K5 refused "valid JSON padded past 400": the page did not rewrite or remove the bad record while loading
+PASS K5 refused "valid JSON padded past 400": the dialog says a saved setting could not be read, offers "Reset all colors", and shows Default values
+PASS K5 refused "valid JSON padded past 400": nothing leaked into the object prototype
+PASS K5 refused "valid record whose only fault is length (whitespace padded past 400)": the default colors are in use and no color property is set inline
+PASS K5 refused "valid record whose only fault is length (whitespace padded past 400)": the page did not rewrite or remove the bad record while loading
+PASS K5 refused "valid record whose only fault is length (whitespace padded past 400)": the dialog says a saved setting could not be read, offers "Reset all colors", and shows Default values
+PASS K5 refused "valid record whose only fault is length (whitespace padded past 400)": nothing leaked into the object prototype
+FAIL K5 choosing a color over a refused record stores a clean record with only that color (the old bad one, including its valid-looking part, is not carried over)  :: "{\"v\":1,\"accent\":\"#2255CC\",\"g\":\"#00ff00\",\"y\":\"#ffff00\"}"
+PASS K5 reopening after that shows no "could not be read" note
+PASS K5 "Reset all colors" on a refused record removes it, clears the note, says it was saved and disables itself
+PASS K5 the API accepts "#ABCDEF" but normalizes it, so the STORED value is the canonical lower-case #abcdef
+PASS K5 valid "empty valid record": applied exactly
+PASS K5 valid "empty valid record": not rewritten at load
+PASS K5 valid "empty valid record": no "could not be read" note
+PASS K5 valid "keys in another order": applied exactly
+PASS K5 valid "keys in another order": not rewritten at load
+PASS K5 valid "keys in another order": no "could not be read" note
+PASS K5 valid "only the unlit LED": applied exactly
+PASS K5 valid "only the unlit LED": not rewritten at load
+PASS K5 valid "only the unlit LED": no "could not be read" note
+PASS K5 valid "all five roles": applied exactly
+PASS K5 valid "all five roles": not rewritten at load
+PASS K5 valid "all five roles": no "could not be read" note
+PASS K5 corrupt records: no page errors or console errors
+PASS K5 reads blocked at load: the app starts and is usable despite the storage fault
+PASS K5 reads blocked at load: the page loads with the default colors (it cannot know a record exists) and no page error
+PASS K5 reads blocked: the new color is applied for this visit
+PASS K5 reads blocked: the write cannot be read back, so the status says "for this visit only" and does not claim it was saved
+PASS K5 reads blocked at load: no page errors or console errors
+PASS K5 writes silently dropped: the app starts and is usable despite the storage fault
+PASS K5 dropped write: applied for this visit, nothing stored, status says visit-only
+PASS K5 dropped write: a reset is shown honestly too (defaults back; with nothing to store the removal reads back as absent, so it may say saved only because the key really is absent)
+PASS K5 writes silently dropped: no page errors or console errors
+PASS K5 quota exceeded: the app starts and is usable despite the storage fault
+PASS K5 quota error: both colors applied for this visit, status says visit-only, nothing stored
+PASS K5 quota exceeded: no page errors or console errors
+PASS K5 first write fails then works: the app starts and is usable despite the storage fault
+PASS K5 first write fails: status says visit-only
+PASS K5 next write works: status says saved, and the stored record contains BOTH colors (the unsaved one is persisted with it)
+PASS K5 first write fails then works: no page errors or console errors
+PASS K5 removal blocked: the app starts and is usable despite the storage fault
+PASS K5 removal blocked: the seeded record loads normally
+PASS K5 removal blocked: Reset all shows the defaults now, and the status says "for this visit only" (the stored record could not be removed)
+PASS K5 removal blocked: no page errors or console errors
+PASS K5 localStorage denied entirely: the app starts and is usable despite the storage fault
+PASS K5 localStorage denied entirely: the page loads with the default colors
+PASS K5 localStorage denied entirely: the color applies for this visit and the status says so
+PASS K5 localStorage denied entirely: Reset all returns the defaults
+PASS K5 localStorage denied: no page errors or console errors
+PASS network: NO request was attempted during any export or restore flow (run from the Library screen), except placeholder web-song addresses that were merely displayed
+PASS network: every non-local request any page made was blocked and went only to the app's own startup/search hosts or to a placeholder web-song address; none carried a color setting
+
+PHASE 6: 105 / 108 pass

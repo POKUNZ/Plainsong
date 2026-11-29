@@ -1,0 +1,3 @@
+MUT_ONLY=Y7-off-not-restartable
+ONLY=<unset>
+BASH_ENV=/home/claude/p7-wip5-y7/scripts/xtrace-ps4.env

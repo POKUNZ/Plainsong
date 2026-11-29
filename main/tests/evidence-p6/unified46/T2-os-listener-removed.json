@@ -1,0 +1,105 @@
+{
+ "complete": true,
+ "only": "3",
+ "scenariosSelected": [
+  3
+ ],
+ "scenariosFinished": [
+  3
+ ],
+ "scenariosAborted": [],
+ "total": 18,
+ "failed": 2,
+ "results": [
+  {
+   "name": "K3 light with accent+green customised: expected state",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "K3 theme button to dark: theme is dark and saved as ps-theme=dark",
+   "ok": true,
+   "detail": "dark dark"
+  },
+  {
+   "name": "K3 dark: the accent is re-derived against the DARK backgrounds (text contrast ≥ 4.5 on dark --bg/--panel/--raise), the green stays custom, the uncustomised LEDs switched to the dark defaults",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "K3 dark: the derived accent-text really changed with the theme (it is not left over from the light derivation)",
+   "ok": true,
+   "detail": "#2255cc -> #6488db; rgba(34, 85, 204, 0.2) -> rgba(34, 85, 204, 0.16)"
+  },
+  {
+   "name": "K3 dark: ps-colors did not change by switching theme",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "K3 back to light: derived values re-derived for light again and the dark defaults are gone",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "K3 Reset all while dark returns exactly the dark defaults (nothing is hard-coded to the light palette)",
+   "ok": true,
+   "detail": "{\"--accent\":\"#f0b429\",\"--accent-text\":\"#f4c24a\",\"--on-accent\":\"#1d1500\",\"--sel\":\"rgba(240, 180, 41, .16)\",\"--led-g\":\"#3ecf8e\",\"--led-y\":\"#f0b429\",\"--led-r\":\"#ef5b5b\",\"--led-off\":\"#262e39\",\"--bg\":\"#0e1116\",\"--panel\":\"#141921\",\"--raise\":\"#1b222c\"}"
+  },
+  {
+   "name": "K3 then switching to light returns the light defaults",
+   "ok": true,
+   "detail": "{\"--accent\":\"#f0b429\",\"--accent-text\":\"#8a5600\",\"--on-accent\":\"#1d1500\",\"--sel\":\"rgba(240, 180, 41, .2)\",\"--led-g\":\"#2fb67c\",\"--led-y\":\"#e2a417\",\"--led-r\":\"#e0524f\",\"--led-off\":\"#d2d9e3\",\"--bg\":\"#edf0f4\",\"--panel\":\"#f6f8fb\",\"--raise\":\"#ffffff\"}"
+  },
+  {
+   "name": "K3 dark: resetting only the accent restores the dark accent defaults and keeps the custom unlit LED",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "K3 theme button: no page errors or console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "K3 OS scheme light→dark (no saved theme): accent re-derived for dark, uncustomised LEDs follow the OS, the custom red stays",
+   "ok": false,
+   "detail": "accent-text #2255cc is not the documented minimal dark shade #6488db | accent-text #2255cc on #0e1116 = 2.92 | accent-text #2255cc on #141921 = 2.72"
+  },
+  {
+   "name": "K3 OS scheme change did not write ps-theme",
+   "ok": true,
+   "detail": "{\"ps-colors\":\"{\\\"v\\\":1,\\\"accent\\\":\\\"#2255cc\\\",\\\"r\\\":\\\"#ff00ff\\\"}\"}"
+  },
+  {
+   "name": "K3 with the dialog open, an OS scheme change updates the \"Default #…\" text of the uncustomised roles and leaves the custom ones alone",
+   "ok": false,
+   "detail": "{\"dlgBefore\":\"Default #e2a417\",\"dlgAfter\":{\"y\":\"Default #e2a417\",\"yv\":\"#e2a417\",\"a\":\"#2255cc\",\"at\":\"Custom #2255cc\"}}"
+  },
+  {
+   "name": "K3 OS scheme back to light: state follows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "K3 Reset all after OS changes: light defaults, nothing inline",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "K3 OS scheme: no page errors or console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network: NO request was attempted during any export or restore flow (run from the Library screen), except placeholder web-song addresses that were merely displayed",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "network: every non-local request any page made was blocked and went only to the app's own startup/search hosts or to a placeholder web-song address; none carried a color setting",
+   "ok": true,
+   "detail": "6 blocked requests; hosts: api.audius.co, archive.org, fonts.googleapis.com; stray: []"
+  }
+ ]
+}

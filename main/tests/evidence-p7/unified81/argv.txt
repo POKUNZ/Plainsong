@@ -1,0 +1,1 @@
+cd /home/claude/p7 && env -u MUT_ONLY -u ONLY BASH_ENV=/home/claude/p7-wip5-unified1/scripts/xtrace-ps4.env bash -x tests/run_mutants_7.sh /home/claude/p7 /home/claude/p7-wip5-unified1/unified/ev /home/claude/p7-wip5-unified1/unified/work   (stdout -> wrapper-stdout.log, stderr -> runner.xtrace.log; the runner's own http.server argv for each control/mutant is in the trace)

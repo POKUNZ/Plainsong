@@ -1,0 +1,16 @@
+EXPECTED LEGACY FAILURES, quoted from the ACTUAL raw Phase 6 fresh-extract matrix (p6, candidate C1, immutable evidence zip plainsong-p6-c1-final-extract-evidence.zip, 9,950,845 B, sha256 1c5924ff327b4e0b371cc756105f7ca124cd47e1f514139142635a220d10908b).
+This is the PHASE 6 observation, kept here only for comparison. NO fourteen-suite matrix has been run on any Phase 7 file yet (it is PENDING on the exact candidate). The three suites are ORIGINAL (unmodified) and fail by design on assertions that became obsolete; they must stay exact FAILs, never weakened. Exit codes are as the runner recorded them (note: p1-original exits 0 although one assertion FAILs).
+
+p2b-original | exit=1 | PHASE 2B: 188 / 189 pass
+  total checks 189, failing 1, the single failing check name (verbatim from results.json): "rebuilt app state: 6 songs, playlists [pl-1,pl-2], queue and index from the session, volume from the session, home view"
+  results.json sha256 7babc41112294e65f545c33e382a6fa1917bacae8d8b7840a0488c30472e0658  run.log sha256 c589d4c3e7df6414eb1064c6b69fdf5bae2b6eabd1f8ea7128d21e37fe8413d3
+
+p1-original | exit=0 | TOTAL 225  PASS 224  FAIL 1
+  total checks 225, failing 1, the single failing check name (verbatim from results.json): "S1 success dialog states restore is not built yet and shows counts"
+  results.json sha256 f3bd72226731a9d9d36ce7a1628576a49174bfa168477b82f630dab7193ee187  run.log sha256 b0356b56cd145c27b1596af460ae04eb1804cdd0c9ced22a03ceb06c5b322ac1
+
+p2a-original | exit=1 | PHASE 2A: 215 / 216 pass
+  total checks 216, failing 1, the single failing check name (verbatim from results.json): "app boots without restore UI wired (no restore button/input exists yet)"
+  results.json sha256 491829cb2acd6dc3483b1cb58a38ff36a4d78f3cb5eda154a53880e57cc36163  run.log sha256 11c6d50d8ad3bb832bce43cd42d805e9bb79613304caad17e9509c2d653a23c5
+
+All other matrix lines of that Phase 6 run (for context): p6 | exit=0 | PHASE 6: 297 / 297 pass; p5 | exit=0 | PHASE 5: 320 / 320 pass; p4 | exit=0 | PHASE 4: 469 / 469 pass; p3b | exit=0 | PHASE 3B: 600 / 600 pass; p3a | exit=0 | PHASE 3A: 354 / 354 pass; p2c | exit=0 | PHASE 2C: 510 / 510 pass; p2b-adapted | exit=0 | PHASE 2B: 189 / 189 pass; p0-original | exit=0 | TOTAL 38  PASS 38  FAIL 0; p1-adapted | exit=0 | TOTAL 225  PASS 225  FAIL 0; p2a-adapted | exit=0 | PHASE 2A: 217 / 217 pass

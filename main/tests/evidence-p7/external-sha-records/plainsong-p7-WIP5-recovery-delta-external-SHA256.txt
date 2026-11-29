@@ -1,0 +1,8 @@
+Plainsong P7 WIP5 recovery delta (STATIC ONLY, NO runtime validation; P7 NOT RELEASE, P6 promoted)
+3d4cdb82069470424bec36830fa4be5766f42017e86d76146ebe404b89b4568e  plainsong-p7-WIP5-recovery-delta.zip
+bytes: 7120239
+verify: unzip -tq OK; manifest (self-excluding, MANIFEST-WIP5-delta.sha256, 184 payload lines, sha256 43e1a102393c8a26775ece331d05a7b09516cd3f61712a5703b8da70e8cc1a33) sha256sum -c: 184/184 OK on a fresh extract; 185 files extracted = 184 payloads + the manifest
+base (immutable WIP4 partA): 3513da8fa5d9f49c4a0df54e7c10be9e357b32b83f9a9cb206dfc9fc8204aa94  plainsong-p7-WIP4-recovery-partA-project-tree.zip (29,227,640 B)
+closure: base extract + changed/ overlay == inventory/tree-after-WIP5-1970.sha256 exactly (1966 base files -> 1970: 1964 unchanged, 2 changed, 4 added)
+changed: tests/phase7.test.js 66843b9f95b28a02ca2224f32efeec3e3eaf6e277cc2f74d1ab5c75928ffc699 -> 23ac2ae1450eabe31c85819a716af158eee42c7e5502227a98f8829ba2af50ae ; progress.md 234b3fdb5dce03f8d9563a02dead53e476030b8aaaf8d178dcf3030ec84aaa70 -> d3c72816bd2a2ed3d1cc7fcf9e9171d9ddba61030567d0b22034ecf99f151e5d ; added tests/wip5/ (4 files)
+unchanged: index.html b4f165d7a0aa5470d036046ab6ba9d41262477b6776c595cd6e4cbb9a8a07329 ; style.css d20ba282a80b129505d8ab4b4124d5a1432f18e1c6639b98a35d4e00fb57b2f2 ; mutants_7.py 9367e67b0e203ce10dd7239445efa18b0ebac13db40efcda5c411420feba334d ; catalog mutants.json ccc19c0acbc2db698561cba1d710ee21fcaccc9c343fa5bf9b8b50485de6cc3a (81 variants byte-identical to WIP4)

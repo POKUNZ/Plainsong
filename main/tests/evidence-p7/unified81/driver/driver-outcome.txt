@@ -1,0 +1,1 @@
+state=ok full_rc=0 full_valid=PASS unified_rc=0 interrupted=0 intended_driver_exit=0

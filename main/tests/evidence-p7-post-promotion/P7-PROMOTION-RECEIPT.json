@@ -1,0 +1,67 @@
+{
+  "receipt": "P7-PROMOTION-RECEIPT",
+  "written_utc_local": "2026-11-16 Asia/Jakarta (UTC+07:00)",
+  "promotion": {
+    "canonical": "plainsong-checkpoint-p7.zip",
+    "source": "plainsong-checkpoint-p7-c1.zip",
+    "method": "byte-for-byte cp (no rezip, no edit)",
+    "sha256": "165d32ceaaddb605b119443667c4d404df49ebdae08f82da27dd766a26a91b6e",
+    "bytes": 29166161,
+    "verified_identical_with_cmp": true,
+    "unzip_test": "no errors"
+  },
+  "tested_bytes_unchanged": true,
+  "p6_promoted_zip_sha256_observed": "0fa8ff3da8c54ae8d6cb52c614788ae9568974cb11e21c559f148872f22895c0",
+  "p4_p5_p6": "hashes preserved per external adjudication; this receipt did not touch them",
+  "gates_adjudicated_externally": {
+    "full_p7": "162/162",
+    "classifier": "109/109",
+    "unified_mutation": "81/81 with 8 valid controls and 0 errors",
+    "fresh14_matrix2": {
+      "checks": 4011,
+      "pass": 4008,
+      "historical_obsolete_failures": 3,
+      "failures": [
+        "p2b-original (exit 1): rebuilt app state: 6 songs, playlists [pl-1,pl-2], queue and index from the session, volume from the session, home view",
+        "p1-original (exit 0): S1 success dialog states restore is not built yet and shows counts",
+        "p2a-original (exit 1): app boots without restore UI wired (no restore button/input exists yet)"
+      ],
+      "wrapper_rc": 0,
+      "p7_lifecycle": "scenarios 0..7 complete, 162 names equal WIP5",
+      "served_samples": "50 exact",
+      "matrix2_archives": {
+        "partF": {
+          "sha256": "a82c508e5a815308d967fb2c3e40953813acbd06634603daf297cbe028489b96",
+          "bytes": 573987
+        },
+        "partU": {
+          "sha256": "4fe51c9df454fee3867b5a5eed1d8af1f4d8fe5ce6f713091e0208efe692abdc",
+          "bytes": 9910146
+        },
+        "external_sha_txt": {
+          "sha256": "d725a8024dea51764c9183345652a7693f4c5fe5a741aa8837f051187249b957",
+          "bytes": 1427
+        },
+        "addendum": {
+          "sha256": "a312665fd54ef55a27e44a461684d6c4dadc8bd54f7cbab0fea9cb5bfc74aad5",
+          "bytes": 892
+        }
+      }
+    }
+  },
+  "caveats": [
+    "The packaged validator for matrix2 returned validation_rc=1 / MATRIX-UNEXPECTED. Externally adjudicated as a timing-name bookkeeping false alarm: 8 legacy check names across p2b-adapted, p2b-original, p2a-original, p2a-adapted differ from the P6 raw only in elapsed 'N ms' values; all PASS unchanged. Its bytes and verdict are preserved unchanged, not fixed or rerun.",
+    "An earlier original fresh14 invocation (matrix, not matrix2) was aborted by a VM restart during p7 (144 PASS / 0 FAIL, no results.json); it is preserved in the INCOMPLETE archives and was not counted as a pass.",
+    "The 3 failing legacy checks are obsolete-by-design historical failures, identical to Phase 6.",
+    "The P2C duplicate check name (510 rows, 509 unique) is baseline-preserved identically from P6."
+  ],
+  "supersession": "The in-archive ledger, progress and README text inside the C1 ZIP remain historically pre-promotion and are superseded ONLY by this receipt. No tested byte changed.",
+  "constraints_unchanged": [
+    "Last.fm client-secret gate",
+    "ListenBrainz token excluded from backup",
+    "advanced audio processing local-only",
+    "dual-local-deck crossfade prerequisite",
+    "secret: kv entries excluded from backup"
+  ],
+  "not_done_by_this_step": "no project or docs edits, no repack, no tests/classifier/validator/mutation reruns, no Phase 8, no Git or pushes, no live account linking, no Gawe. Future pushes: GitHub Agent only, after Russell's personal approval."
+}

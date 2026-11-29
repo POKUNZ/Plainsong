@@ -1,0 +1,11 @@
++[1794784076.329803] python3 -I /home/claude/p7/tests/test_mutant_verdict_7.py
++[1794784083.600021] python3 -I /home/claude/p7/tests/mutant_verdict_7.py list /home/claude/p7-wip5-y7/y7/work/mut/mutants.json Y7-off-not-restartable
++[1794784083.642129] python3 -I -m http.server 8794 --directory /home/claude/p7
++[1794784084.644468] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-y7/y7/work/mw /home/claude/p7-wip5-y7/y7/ev/control-W6.json
++[1794784107.881181] RC=0
++[1794784107.884967] python3 -I /home/claude/p7/tests/mutant_verdict_7.py control /home/claude/p7-wip5-y7/y7/work/mut/mutants.json 6 /home/claude/p7-wip5-y7/y7/ev/control-W6.log /home/claude/p7-wip5-y7/y7/ev/control-W6.json 0
++[1794784107.913320] python3 -I -m http.server 8794 --directory /home/claude/p7-wip5-y7/y7/work/mut/Y7-off-not-restartable
++[1794784108.915207] timeout 900 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-y7/y7/work/mw /home/claude/p7-wip5-y7/y7/ev/Y7-off-not-restartable.json
++[1794784135.237526] RC=1
++[1794784135.240880] python3 -I /home/claude/p7/tests/mutant_verdict_7.py verdict /home/claude/p7-wip5-y7/y7/work/mut/mutants.json Y7-off-not-restartable /home/claude/p7-wip5-y7/y7/ev/Y7-off-not-restartable.log /home/claude/p7-wip5-y7/y7/ev/Y7-off-not-restartable.json 1 /home/claude/p7-wip5-y7/y7/ev/control-W6.json
++[1794784135.266483] exit 0

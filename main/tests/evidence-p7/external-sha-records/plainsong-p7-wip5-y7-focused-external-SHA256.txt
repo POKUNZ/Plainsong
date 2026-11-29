@@ -1,0 +1,11 @@
+# Plainsong Phase 7 WIP5 focused Y7 runtime proof (NOT full/all81 proof; P7 NOT RELEASE; P6 promoted). Created 2026-11-15T23:08:55.640002458Z
+379488 bytes  ee9f630f7243644c1f4890e0846d6742e84c1ff4d9db2c9b0a5d0ed1893b1e23  plainsong-p7-wip5-y7-focused-proof.zip
+zip test: None 75 entries; self-excluding MANIFEST.sha256: 62 payload lines, fresh-extract files 63 (=62 payloads + manifest), sha256sum -c exit=0
+driver: state=ok wrapper_rc=0 interrupted=0; identity gate: harness 23ac2ae1450eabe31c85819a716af158eee42c7e5502227a98f8829ba2af50ae | generator 9367e67b0e203ce10dd7239445efa18b0ebac13db40efcda5c411420feba334d | catalog ccc19c0acbc2db698561cba1d710ee21fcaccc9c343fa5bf9b8b50485de6cc3a | catalog files 163 IDENTITY GATE PASSED 
+UTC run start 2026-11-15T23:07:56.319954110Z end 2026-11-15T23:08:55.268048512Z; wrapper (run_mutants_7.sh) RC 0; runner.xtrace.log: 96 of 97 lines carry an epoch timestamp
+RUNNER CONTROLS: 109 / 109 pass
+control W6: OK - unmutated app passed all 15 checks; every needle of the scenario resolves to exactly one passing check
+Y7-off-not-restartable: scenario W6 exit=1 total=15 failed=2 VERDICT=DETECTED (2 check(s) failed, including EVERY intended assertion (1) and with 1 isolation check(s) still passing) | back from Off the loop never restarts
+TOTAL: 1 mutants | DETECTED (valid, complete, intended check failed): 1 | SURVIVED or intended check not failed: 0 | ERROR/INCOMPLETE: 0 | control runs invalid: 0
+tree: WHOLE-TREE-IDENTICAL; fixtures: FIXTURES-IDENTICAL; runner catalog vs WIP5 catalog: diff -r exit=0 variant dirs: 81
+processes after: none ; chrome states:       2 Z 

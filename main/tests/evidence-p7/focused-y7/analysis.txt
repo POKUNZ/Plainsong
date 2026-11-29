@@ -1,0 +1,19 @@
+Y7 obligations: {"scenario": 6, "must_fail": ["W6 back to LED bars while still playing"], "must_pass": ["W6 Off while playing"]}
+CONTROL W6 {'complete': True, 'only': '6', 'scenariosSelected': [6], 'scenariosFinished': [6], 'scenariosAborted': [], 'total': 15, 'failed': 0, 'duplicateNames': 0} rows 15 unique 15 failed rows []
+MUTANT Y7 {'complete': True, 'only': '6', 'scenariosSelected': [6], 'scenariosFinished': [6], 'scenariosAborted': [], 'total': 15, 'failed': 2, 'duplicateNames': 0} rows 15 unique 15 failed rows ['W6 while the song really plays, every non-Off mode dwell (350 ms, both cycles) runs frames and makes REAL anal', 'W6 back to LED bars while still playing: the lit LEDs return AND the loop really restarted in this specific Of']
+same names control vs mutant: True rows 15 15
+CONTROL complete/15 rows/all pass: True
+MUTANT complete/same 15 names: True
+--- must_fail needle: W6 back to LED bars while still playing
+  name: W6 back to LED bars while still playing: the lit LEDs return AND the loop really restarted in this specific Off-to-LED transition (at least 5 new meterFrames and at least 5 new frequency-data reads and no time-domain read since the click, counters snapshotted in the same task as the click, the local song still advancing, so a single static repaint is not enough)
+  control ok=True  mutant ok=False
+  control detail: {"cnt":{"none":3728,"other":17516,"acc":0,"g":2,"y":2,"r":0,"off":0},"bkL":{"fr":0,"fd":484,"td":117,"t":23.664,"w":19656.300000000003},"n":{"fr":11,"fd":495,"td":117,"t":23.942379,"w":19836.5,"paused":false,"ended":false,"isL":true,"mode":"leds"},"d":{"frames":11,"fd":11,"td":0,"dPlay":0.278,"dWall":0.18}}
+  mutant  detail: {"cnt":{"none":3728,"other":17520,"acc":0,"g":0,"y":0,"r":0,"off":0},"bkL":{"fr":0,"fd":443,"td":117,"t":23.712,"w":19079.70000000001},"n":{"fr":0,"fd":443,"td":117,"t":29.669121,"w":23056.70000000001,"paused":false,"ended":false,"isL":true,"mode":"leds"},"d":{"frames":0,"fd":0,"td":0,"dPlay":5.957,"dWall":3.977}}
+--- must_pass needle: W6 Off while playing
+  name: W6 Off while playing: no frame, no analyser read (counters snapshotted in the same task as the click that chose Off, so the frame already pending then is included), the song keeps playing
+  control ok=True  mutant ok=True
+  control detail: {"frames":0,"atClick":{"f":484,"t":117},"f":[484,484],"t":[117,117],"dt":0.904515}
+  mutant  detail: {"frames":0,"atClick":{"f":443,"t":117},"f":[443,443],"t":[117,117],"dt":0.9070889999999991}
+--- every row whose ok differs control vs mutant:
+  ctl=True mut=False | W6 while the song really plays, every non-Off mode dwell (350 ms, both cycles) runs frames and makes REAL analyser reads of the right kind only (Waveform: time-
+  ctl=True mut=False | W6 back to LED bars while still playing: the lit LEDs return AND the loop really restarted in this specific Off-to-LED transition (at least 5 new meterFrames an

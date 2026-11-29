@@ -1,0 +1,90 @@
+{
+ "complete": true,
+ "only": "4",
+ "scenariosSelected": [
+  4
+ ],
+ "scenariosFinished": [
+  4
+ ],
+ "scenariosAborted": [],
+ "total": 15,
+ "failed": 0,
+ "results": [
+  {
+   "name": "K4 prerequisite: a non-default volume (35%) is set through the real slider and saved in the session",
+   "ok": true,
+   "detail": "{\"vol0\":{\"vol\":0.35,\"slider\":35,\"muted\":false,\"wv\":0.18642702577112427},\"sv0\":0.35}"
+  },
+  {
+   "name": "K4 setting all five colors and the theme changed neither the volume, the slider, the mute state nor the saved session volume",
+   "ok": true,
+   "detail": "{\"vol\":0.35,\"slider\":35,\"muted\":false,\"wv\":0.18642702577112427}"
+  },
+  {
+   "name": "K4 after reload: all five custom colors are applied on the saved dark theme",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "K4 after reload: the stored record and ps-theme are byte-identical to before",
+   "ok": true,
+   "detail": "{\"ps-colors\":\"{\\\"v\\\":1,\\\"accent\\\":\\\"#2255cc\\\",\\\"g\\\":\\\"#00ff00\\\",\\\"y\\\":\\\"#ffff00\\\",\\\"r\\\":\\\"#ff00ff\\\",\\\"off\\\":\\\"#102030\\\"}\",\"ps-theme\":\"dark\"}"
+  },
+  {
+   "name": "K4 after reload the non-default volume is intact (state, slider, element gain, saved session) while the colors are applied",
+   "ok": true,
+   "detail": "{\"vol\":0.35,\"slider\":35,\"muted\":false,\"wv\":0.18642702577112427}"
+  },
+  {
+   "name": "K4 after reload: the library, the queue and the current position are exactly as before (colors do not touch them)",
+   "ok": true,
+   "detail": "{\"before\":{\"songs\":3,\"queue\":[\"a1f29890-c482-403e-97e4-0bb8089b10ca\",\"e77c2925-db08-462f-854f-b7ebb49203dd\",\"313ccb52-85aa-40bc-a6f3-f6cfc89f6744\"],\"qi\":1,\"theme\":\"dark\"},\"after\":{\"songs\":3,\"queue\":[\"a1f29890-c482-403e-97e4-0bb8089b10ca\",\"e77c2925-db08-462f-854f-b7ebb49203dd\",\"313ccb52-85aa-40bc-a6f3-f6cfc89f6744\"],\"qi\":1,\"theme\":\"dark\"}}"
+  },
+  {
+   "name": "K4 after reload: the dialog shows each color as \"Custom …\" with its picker value and Reset enabled",
+   "ok": true,
+   "detail": "[[\"#2255cc\",\"Custom #2255cc\",false],[\"#00ff00\",\"Custom #00ff00\",false],[\"#ffff00\",\"Custom #ffff00\",false],[\"#ff00ff\",\"Custom #ff00ff\",false],[\"#102030\",\"Custom #102030\",false]]"
+  },
+  {
+   "name": "K4 after reload: no stale note or status in the freshly opened dialog",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "K4 a second tab opened later applies the same saved colors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "K4 Reset all after a reload removes the key",
+   "ok": true,
+   "detail": "{\"ps-theme\":\"dark\"}"
+  },
+  {
+   "name": "K4 Reset all left the non-default volume and the saved session volume alone",
+   "ok": true,
+   "detail": "{\"vol\":0.35,\"slider\":35,\"muted\":false,\"wv\":0.18642702577112427}"
+  },
+  {
+   "name": "K4 next reload: dark defaults, no key, ps-theme and library intact",
+   "ok": true,
+   "detail": "{\"ps-theme\":\"dark\"}"
+  },
+  {
+   "name": "K4: no page errors or console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network: NO request was attempted during any export or restore flow (run from the Library screen), except placeholder web-song addresses that were merely displayed",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "network: every non-local request any page made was blocked and went only to the app's own startup/search hosts or to a placeholder web-song address; none carried a color setting",
+   "ok": true,
+   "detail": "9 blocked requests; hosts: api.audius.co, archive.org, fonts.googleapis.com; stray: []"
+  }
+ ]
+}

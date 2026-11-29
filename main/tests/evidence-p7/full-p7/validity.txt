@@ -1,0 +1,1 @@
+VALID-PASS-162 {'complete': True, 'only': '', 'scenariosSelected': [0, 1, 2, 3, 4, 5, 6, 7], 'scenariosFinished': [0, 1, 2, 3, 4, 5, 6, 7], 'scenariosAborted': [], 'total': 162, 'failed': 0, 'duplicateNames': 0} rc 0 names 162 162 failed rows 0

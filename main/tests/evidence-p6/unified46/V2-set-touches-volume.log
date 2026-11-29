@@ -1,0 +1,17 @@
+PASS K4 prerequisite: a non-default volume (35%) is set through the real slider and saved in the session
+FAIL K4 setting all five colors and the theme changed neither the volume, the slider, the mute state nor the saved session volume  :: {"vol":1,"slider":100,"muted":false,"wv":1}
+PASS K4 after reload: all five custom colors are applied on the saved dark theme
+PASS K4 after reload: the stored record and ps-theme are byte-identical to before
+PASS K4 after reload the non-default volume is intact (state, slider, element gain, saved session) while the colors are applied
+PASS K4 after reload: the library, the queue and the current position are exactly as before (colors do not touch them)
+PASS K4 after reload: the dialog shows each color as "Custom …" with its picker value and Reset enabled
+PASS K4 after reload: no stale note or status in the freshly opened dialog
+PASS K4 a second tab opened later applies the same saved colors
+PASS K4 Reset all after a reload removes the key
+PASS K4 Reset all left the non-default volume and the saved session volume alone
+PASS K4 next reload: dark defaults, no key, ps-theme and library intact
+PASS K4: no page errors or console errors
+PASS network: NO request was attempted during any export or restore flow (run from the Library screen), except placeholder web-song addresses that were merely displayed
+PASS network: every non-local request any page made was blocked and went only to the app's own startup/search hosts or to a placeholder web-song address; none carried a color setting
+
+PHASE 6: 14 / 15 pass

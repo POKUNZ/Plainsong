@@ -1,0 +1,14 @@
+Plainsong Phase 7 candidate C1: fresh-extract default fourteen-suite matrix (NOT promoted, NOT release; this run did not change the candidate)
+candidate: plainsong-checkpoint-p7-c1.zip 165d32ceaaddb605b119443667c4d404df49ebdae08f82da27dd766a26a91b6e 29166161 bytes
+a82c508e5a815308d967fb2c3e40953813acbd06634603daf297cbe028489b96  plainsong-p7-c1-matrix2-partF-provenance.zip  573987 bytes
+No errors detected in compressed data of /home/claude/plainsong-p7-c1-matrix2-partF-provenance.zip.
+plainsong-p7-c1-matrix2-partF-provenance sha256sum -c rc=0 lines=58 files=59
+4fe51c9df454fee3867b5a5eed1d8af1f4d8fe5ce6f713091e0208efe692abdc  plainsong-p7-c1-matrix2-partU-raw.zip  9910146 bytes
+No errors detected in compressed data of /home/claude/plainsong-p7-c1-matrix2-partU-raw.zip.
+plainsong-p7-c1-matrix2-partU-raw sha256sum -c rc=0 lines=323 files=324
+outcome: state=ok wrapper_rc=0 validation_rc=1 interrupted=0
+UTC start 2026-11-16T09:13:13.461779160Z end 2026-11-16T09:38:36.737076580Z; true wrapper RC 0
+  p2a-original: 216 rows, 215 pass, runner line "PHASE 2A: 215 / 216 pass"
+FAIL lines in matrix-summary.txt: 3
+VERDICT: MATRIX-UNEXPECTED: p2b-adapted: check names differ from the Phase 6 raw | p2b-original: check names differ from the Phase 6 raw | p2a-original: check names differ from the Phase 6 raw | p2a-adapted: check names differ from the Phase 6 raw
+matrix.xtrace.log: 376 of 377 lines carry an epoch timestamp

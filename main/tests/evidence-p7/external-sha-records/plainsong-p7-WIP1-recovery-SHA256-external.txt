@@ -1,0 +1,5 @@
+# Plainsong Phase 7 WIP1 recovery parts (INCOMPLETE, not a candidate, not proof). Created 2026-11-14T18:35:06Z
+28997236 bytes  950ff3f9514fd4d38511e3ada8f1fd9b62213ac5163a1a8a451f20674ca4d124  plainsong-p7-WIP1-recovery-partA-project-tree.zip
+720723 bytes  834b1d3e07f915c0448872d10d0d9af897772fced9c30f304bc2749fef11c733  plainsong-p7-WIP1-recovery-partB-scratch-raw-provenance.zip
+inner self-excluding manifests: partA MANIFEST-parta.sha256 (1,957 files), partB MANIFEST-partb.sha256 (50 files); both verified exit 0 after fresh extract; extracted project == live /home/claude/p7, scratch == live p7-scratch, raw == live p7-dev1 (diff -r / cmp).
+WIP0 retained: 04c6f5b9ef54414c31a3cfcc34c475500adc207164160a722c1e814012a160df (28,939,420), c99ce7292cccf857bd3f753ca6205cf992f684270c6d90d9f90cf3b05dedfeeb (605,397); P6 0fa8ff3da8c54ae8d6cb52c614788ae9568974cb11e21c559f148872f22895c0 unchanged.

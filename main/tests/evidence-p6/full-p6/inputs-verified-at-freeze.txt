@@ -1,0 +1,9 @@
+index.html: OK
+style.css: OK
+tests/phase6.test.js: OK
+tests/mutants_6.py: OK
+tests/mutant_verdict_6.py: OK
+tests/test_mutant_verdict_6.py: OK
+tests/run_mutants_6.sh: OK
+tests/make_color_archives.py: OK
+tests/run_matrix.sh: OK

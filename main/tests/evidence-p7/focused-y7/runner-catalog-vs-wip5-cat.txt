@@ -1,0 +1,2 @@
+diff -r exit=0 variant dirs: 81
+ccc19c0acbc2db698561cba1d710ee21fcaccc9c343fa5bf9b8b50485de6cc3a  /home/claude/p7-wip5-y7/y7/work/mut/mutants.json

@@ -1,0 +1,10 @@
+== runner controls (classifier negative/positive controls)
+RUNNER CONTROLS: 109 / 109 pass
+81 mutants written
+== controls on the UNMUTATED app (one per scenario used by a mutant)
+control W6: OK - unmutated app passed all 15 checks; every needle of the scenario resolves to exactly one passing check
+== mutants
+Y7-off-not-restartable: scenario W6 exit=1 total=15 failed=2 VERDICT=DETECTED (2 check(s) failed, including EVERY intended assertion (1) and with 1 isolation check(s) still passing) | back from Off the loop never restarts
+      failed: W6 while the song really plays, every non-Off mode dwell (350 ms, both cycles) runs frames and makes REAL analyser reads of the right kind only (Waveform: time-domain rea…
+      failed: W6 back to LED bars while still playing: the lit LEDs return AND the loop really restarted in this specific Off-to-LED transition (at least 5 new meterFrames and at least…
+TOTAL: 1 mutants | DETECTED (valid, complete, intended check failed): 1 | SURVIVED or intended check not failed: 0 | ERROR/INCOMPLETE: 0 | control runs invalid: 0

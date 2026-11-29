@@ -1,0 +1,1 @@
+cd /home/claude/p7 && env -u ONLY -u MUT_ONLY PS_URL=http://localhost:8795/index.html timeout 3000 node tests/phase7.test.js tests/fixtures-wav /home/claude/p7-wip5-unified1/full/work /home/claude/p7-wip5-unified1/full/p7full.json   [server: python3 -I -B -m http.server 8795 --directory /home/claude/p7]

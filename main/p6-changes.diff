@@ -1,0 +1,230 @@
+--- a/index.html
++++ b/index.html
+@@ -63,6 +63,7 @@
+           data-ico="restore"></span></button>
+       <button class="icon-btn" data-act="help" aria-label="Keyboard shortcuts" title="Keyboard shortcuts"><span
+           style="font:600 15px var(--f-mono)">?</span></button>
++      <button class="icon-btn" data-act="colors" aria-label="Colors" title="Colors"><span data-ico="palette"></span></button>
+       <button class="icon-btn" id="themeBtn" aria-label="Switch theme" title="Switch theme"></button>
+     </header>
+     <div class="view" id="view" tabindex="-1"></div>
+@@ -171,6 +172,7 @@
+       queue: '<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>',
+       more: '<circle cx="12" cy="5" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="19" r="1.4" fill="currentColor"/>',
+       plus: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
++      palette: '<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.5-1.9-.3-1 .4-2.1 1.5-2.1H17a4 4 0 0 0 4-4c0-5-4-10-9-10z"/><path d="M7.5 11h.01M10 7h.01M15 7h.01"/>',
+       spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>',
+       search: '<circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
+       home: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
+@@ -1338,7 +1340,7 @@
+       items.push({ sep: true }, { label: 'New playlist…', icon: 'plus', fn: async () => { const pl = await newPlaylist([tid]); if (pl) toast(`Added to ${pl.name}`); } }, { label: 'Back', icon: 'back', fn: () => { openTrackMenu(tid, x, y, ctx); return 'keep'; } });
+       openMenu(items, x, y);
+     }
+-    function dialog(html) { const d = $('#dlg'); d.innerHTML = html; d.showModal(); return d; }
++    function dialog(html) { const d = $('#dlg'); d.removeAttribute('aria-labelledby'); d.removeAttribute('aria-label'); d.innerHTML = html; d.showModal(); return d; }
+     function askText(title, val = '', ok = 'Save') {
+       return new Promise(res => {
+         const d = dialog(`<h3>${esc(title)}</h3><input id="dlgIn" type="text" maxlength="80" autocomplete="off" aria-label="${esc(title)}"><div class="btn-row end"><button class="btn" id="dlgNo">Cancel</button><button class="btn primary" id="dlgOk">${esc(ok)}</button></div>`);
+@@ -2679,6 +2681,7 @@
+         case 'searchSrc': S.view.src = d.v; render(); break;
+         case 'retry': render(true); break;
+         case 'help': showHelp(); break;
++        case 'colors': showColors(); break;
+         case 'saveAll': { S.archTracks.forEach(saveWeb); toast(`Saved ${S.archTracks.length} songs to your library`); break; }
+         case 'plRename': { const pl = S.playlists.find(p => p.id === d.id); if (!pl) break; if (isSmart(pl)) { await smartRename(pl); break; } const n = await askText('Rename playlist', pl.name, 'Rename'); if (n) { pl.name = n; dbPut('playlists', pl); renderSide(); render(true); } break; }
+         case 'plDelete': { const pl = S.playlists.find(p => p.id === d.id); if (!pl) break; if (isSmart(pl)) { await smartRemove(pl); break; } if (await confirmBox(`Delete the playlist “${pl.name}”? The songs stay in your library.`, 'Delete')) { S.playlists = S.playlists.filter(p => p.id !== pl.id); dbDel('playlists', pl.id); renderSide(); S.stack = []; S.view = { name: 'library', tab: 'playlists' }; render(); } break; }
+@@ -2810,8 +2813,114 @@
+     addEventListener('dragleave', e => { if (e.relatedTarget === null) $('#drop').hidden = true; });
+     addEventListener('drop', async e => { if (!hasFiles(e)) return; e.preventDefault(); $('#drop').hidden = true; const files = await collectDrop(e.dataTransfer); importFiles(files); });
+ 
++    /* ---- Phase 6: custom accent and LED colors (browser-local; see PLAINSONG_LEDGER.md "Phase 6 contract") ----
++       One localStorage key, {"v":1, accent?, g?, y?, r?, off?} with each value exactly "#rrggbb" (lower case). Not part of backups (BACKUP.lsAllow stays ['ps-theme']).
++       Applied as inline custom properties on <html> computed from validated numbers only; reset REMOVES them so the stylesheet default of the CURRENT theme returns. */
++    const CC = { KEY: 'ps-colors', ROLES: ['accent', 'g', 'y', 'r', 'off'], MAX: 400, rec: {}, state: 'default', saved: true, problem: '' };
++    const CC_LABEL = { accent: 'Accent', g: 'LED low (green)', y: 'LED middle (yellow)', r: 'LED high (red)', off: 'LED unlit' };
++    const CC_PROPS = { accent: ['--accent', '--accent-text', '--on-accent', '--sel'], g: ['--led-g'], y: ['--led-y'], r: ['--led-r'], off: ['--led-off'] };
++    const ccHex = v => typeof v === 'string' && /^#[0-9a-fA-F]{6}$/.test(v) ? v.toLowerCase() : null;
++    function ccParse(t) {
++      const bad = m => ({ rec: {}, problems: [m] });
++      if (typeof t !== 'string' || t.length > CC.MAX) return bad('the saved color setting is not short text');
++      let o; try { o = JSON.parse(t); } catch (e) { return bad('the saved color setting is not valid JSON'); }
++      if (!o || typeof o !== 'object' || Array.isArray(o) || Object.getPrototypeOf(o) !== Object.prototype) return bad('the saved color setting is not an object');
++      const problems = [], rec = {};
++      if (o.v !== 1) problems.push('v must be 1');
++      for (const k of Object.keys(o)) {
++        if (k === 'v') continue;
++        if (!CC.ROLES.includes(k)) problems.push(`unknown key ${k}`);
++        else if (ccHex(o[k]) === null || ccHex(o[k]) !== o[k]) problems.push(`${k} must be a lower-case #rrggbb color`);
++        else rec[k] = o[k];
++      }
++      return { rec: problems.length ? {} : rec, problems };
++    }
++    const ccRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
++    const ccToHex = c => '#' + c.map(x => Math.max(0, Math.min(255, Math.round(x))).toString(16).padStart(2, '0')).join('');
++    const ccLum = h => { const [r, g, b] = ccRgb(h).map(x => { x /= 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }); return .2126 * r + .7152 * g + .0722 * b; };
++    const ccContrast = (a, b) => { const x = ccLum(a), y = ccLum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
++    function ccShade(h, t) { /* t < 0 mixes toward black, t > 0 toward white (amount |t| in 0..1) */ const c = ccRgb(h), to = t < 0 ? 0 : 255, a = Math.abs(t); return ccToHex(c.map(x => x + (to - x) * a)); }
++    function ccAccentValues(hex, dark, bgs) {
++      const on = ccContrast(hex, '#ffffff') >= ccContrast(hex, '#000000') ? '#ffffff' : '#000000';
++      let txt = hex, k = 0; const worst = c => Math.min(...bgs.map(b => ccContrast(c, b)));
++      while (worst(txt) < 4.5 && k < 50) { k++; txt = ccShade(hex, (dark ? 1 : -1) * k * .02); }
++      if (worst(txt) < 4.5) txt = dark ? '#ffffff' : '#000000';
++      const [r, g, b] = ccRgb(hex);
++      return { accent: hex, text: txt, on, sel: `rgba(${r}, ${g}, ${b}, ${dark ? .16 : .2})` };
++    }
++    function ccTheme() { const cs = getComputedStyle(document.documentElement), g = k => ccHex(cs.getPropertyValue(k).trim()); return ['--bg', '--panel', '--raise'].map(k => g(k)).filter(Boolean); }
++    function ccLoad() {
++      let t = null; try { t = localStorage.getItem(CC.KEY); } catch (e) { t = null; }
++      CC.rec = {}; CC.state = 'default'; CC.problem = ''; CC.saved = true;
++      if (t === null) return;
++      const r = ccParse(t);
++      if (r.problems.length) { CC.state = 'ignored'; CC.problem = r.problems[0]; return; }
++      CC.rec = r.rec; CC.state = Object.keys(r.rec).length ? 'custom' : 'default';
++    }
++    function ccApply() {
++      const st = document.documentElement.style, dark = isDark();
++      for (const role of CC.ROLES) for (const p of CC_PROPS[role]) st.removeProperty(p);
++      if (CC.rec.accent) {
++        const bgs = ccTheme(), v = ccAccentValues(CC.rec.accent, dark, bgs.length ? bgs : [dark ? '#0e1116' : '#edf0f4']);
++        st.setProperty('--accent', v.accent); st.setProperty('--accent-text', v.text); st.setProperty('--on-accent', v.on); st.setProperty('--sel', v.sel);
++      }
++      for (const k of ['g', 'y', 'r', 'off']) if (CC.rec[k]) st.setProperty('--led-' + k, CC.rec[k]);
++      ccSync();
++    }
++    function ccPersist() {
++      const keys = CC.ROLES.filter(k => CC.rec[k]);
++      try {
++        if (!keys.length) { localStorage.removeItem(CC.KEY); CC.saved = localStorage.getItem(CC.KEY) === null; }
++        else { const o = { v: 1 }; keys.forEach(k => o[k] = CC.rec[k]); const t = JSON.stringify(o); localStorage.setItem(CC.KEY, t); CC.saved = localStorage.getItem(CC.KEY) === t; }
++      } catch (e) { CC.saved = false; }
++      return CC.saved;
++    }
++    function ccSet(role, text) {
++      if (!CC.ROLES.includes(role)) return { ok: false, msg: 'Unknown color.' };
++      const h = ccHex(text); if (!h) return { ok: false, msg: 'Colors must look like #rrggbb.' };
++      CC.rec[role] = h; CC.state = 'custom'; CC.problem = '';
++      ccApply(); readLeds(); paintMeter();
++      return { ok: true, saved: ccPersist(), color: h };
++    }
++    function ccReset(role) {
++      if (role != null && !CC.ROLES.includes(role)) return { ok: false, msg: 'Unknown color.' };
++      if (role == null) CC.rec = {}; else delete CC.rec[role];
++      CC.state = Object.keys(CC.rec).length ? 'custom' : 'default'; CC.problem = '';
++      ccApply(); readLeds(); paintMeter();
++      return { ok: true, saved: ccPersist() };
++    }
++    function ccDefaultHex(role) { const cs = getComputedStyle(document.documentElement); return ccHex(cs.getPropertyValue(CC_PROPS[role][0]).trim()) || '#000000'; }
++    function ccSync() {
++      const d = document.getElementById('dlg'); if (!d || !d.open || !d.querySelector('#ccForm')) return;
++      for (const role of CC.ROLES) {
++        const inp = d.querySelector('#cc_' + role), val = d.querySelector('#cc_' + role + '_v'), rb = d.querySelector('#cc_' + role + '_r'), custom = !!CC.rec[role];
++        if (inp) inp.value = custom ? CC.rec[role] : ccDefaultHex(role);
++        if (val) val.textContent = custom ? `Custom ${CC.rec[role]}` : `Default ${ccDefaultHex(role)}`;
++        if (rb) rb.disabled = !custom;
++      }
++      const all = d.querySelector('#ccAll'); if (all) all.disabled = !Object.keys(CC.rec).length && CC.state !== 'ignored';
++    }
++    function showColors() {
++      const opener = document.activeElement;
++      const rows = CC.ROLES.map(r => `<div class="cc-row"><label for="cc_${r}">${CC_LABEL[r]}</label><input type="color" id="cc_${r}" aria-describedby="cc_${r}_v"><span class="cc-val" id="cc_${r}_v"></span><button type="button" class="btn" id="cc_${r}_r" aria-label="Reset ${CC_LABEL[r]} to its default color">Reset</button></div>`).join('');
++      const d = dialog(`<h3 id="ccTitle">Colors</h3><form id="ccForm" class="cc-form" novalidate><p class="dim">Choose the accent color and the colors of the level meter. They are kept in this browser only and are not part of a backup.</p><div class="cc-rows" role="group" aria-label="Color choices">${rows}</div><p id="ccNote" class="dim"></p><p id="ccStatus" class="cc-status" role="status" aria-live="polite"></p><div class="btn-row meta-btns"><button type="button" class="btn" id="ccAll">Reset all colors</button><span class="meta-gap"></span><button type="button" class="btn primary" id="ccClose">Close</button></div></form>`);
++      const note = $('#ccNote', d), status = $('#ccStatus', d);
++      if (CC.state === 'ignored') note.textContent = 'A saved color setting could not be read, so the default colors are in use. “Reset all colors” clears it.';
++      const say = (r, what) => { status.textContent = r.saved ? what + ' Saved in this browser.' : what + ' For this visit only: this browser would not keep the setting.'; };
++      d.setAttribute('aria-labelledby', 'ccTitle');   // the dialog element itself is named "Colors"; dialog() clears this for every other dialog
++      d.onclose = null;
++      d.addEventListener('close', () => { d.removeAttribute('aria-labelledby'); if (opener && opener.isConnected && opener.focus) opener.focus(); }, { once: true });
++      for (const role of CC.ROLES) {
++        $('#cc_' + role, d).addEventListener('input', e => { const r = ccSet(role, e.target.value); if (r.ok) say(r, `${CC_LABEL[role]} set to ${r.color}.`); else status.textContent = r.msg; });
++        $('#cc_' + role + '_r', d).addEventListener('click', () => { const r = ccReset(role); say(r, `${CC_LABEL[role]} is back to the default.`); const inp = $('#cc_' + role, d); if (inp) inp.focus(); });
++      }
++      $('#ccAll', d).addEventListener('click', () => { const r = ccReset(null); note.textContent = ''; say(r, 'All colors are back to the defaults.'); $('#cc_accent', d).focus(); });
++      $('#ccClose', d).addEventListener('click', () => d.close());
++      d.querySelector('#ccForm').addEventListener('submit', e => e.preventDefault());
++      ccSync();
++    }
+     const isDark = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
+-    function themeIcon() { $('#themeBtn').innerHTML = ico(isDark() ? 'sun' : 'moon'); readLeds(); paintMeter(); }
++    function themeIcon() { $('#themeBtn').innerHTML = ico(isDark() ? 'sun' : 'moon'); ccApply(); readLeds(); paintMeter(); }
+     $('#themeBtn').onclick = () => { const n = isDark() ? 'light' : 'dark'; document.documentElement.dataset.theme = n; store.set('ps-theme', n); themeIcon(); };
+     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', themeIcon);
+     new ResizeObserver(() => document.documentElement.style.setProperty('--bar-h', $('#bar').offsetHeight + 'px')).observe($('#bar'));
+@@ -2846,7 +2955,7 @@
+       $('#shuffleBtn').innerHTML = ico('shuffle'); $('#prevBtn').innerHTML = ico('prev'); $('#playBtn').innerHTML = ico('play', 22); $('#nextBtn').innerHTML = ico('next');
+       $('#repeatBtn').innerHTML = ico('repeat'); $('#lyricsBtn').innerHTML = ico('mic'); $('#npToggle').innerHTML = ico('queue'); $('#likeBtn').innerHTML = ico('heart');
+       const th = store.get('ps-theme'); if (th === 'dark' || th === 'light') document.documentElement.dataset.theme = th;
+-      themeIcon(); applyVol(); syncModes(); syncLikeBtn();
++      ccLoad(); themeIcon(); applyVol(); syncModes(); syncLikeBtn();
+       try { await DB.open(); } catch (e) { toast('This browser mode can’t save a library, so imports last only for this visit.', 7000); }
+       if (DB.ok) await hydrate();
+       renderSide(); libStat(); render();
+--- a/style.css
++++ b/style.css
+@@ -2056,3 +2056,67 @@
+     grid-template-columns: 1fr
+   }
+ }
++
++/* ---- Phase 6: color settings dialog ---- */
++dialog:has(.cc-form) {
++  width: min(460px, calc(100vw - 24px))
++}
++
++.cc-form .cc-rows {
++  display: grid;
++  gap: 10px;
++  margin: 12px 0
++}
++
++.cc-row {
++  display: grid;
++  grid-template-columns: minmax(0, 1fr) 46px auto auto;
++  align-items: center;
++  gap: 10px
++}
++
++.cc-row label {
++  font-weight: 600
++}
++
++.cc-row input[type="color"] {
++  width: 46px;
++  height: 32px;
++  padding: 2px;
++  border: 1px solid var(--line);
++  border-radius: 8px;
++  background: var(--raise);
++  cursor: pointer
++}
++
++.cc-val {
++  font: 500 12px var(--f-mono);
++  color: var(--dim);
++  min-width: 11ch
++}
++
++.cc-status {
++  min-height: 1.4em;
++  margin: 6px 0 0
++}
++
++.cc-row .btn:disabled {
++  opacity: .5;
++  cursor: default
++}
++
++@media (max-width:560px) {
++  .cc-row {
++    grid-template-columns: minmax(0, 1fr) 46px auto;
++  }
++
++  .cc-val {
++    grid-column: 1 / 3;
++    grid-row: 2
++  }
++
++  .cc-row .btn {
++    grid-row: 1 / 3;
++    grid-column: 3
++  }
++}

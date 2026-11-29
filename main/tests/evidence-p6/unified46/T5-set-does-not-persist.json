@@ -1,0 +1,295 @@
+{
+ "complete": true,
+ "only": "2",
+ "scenariosSelected": [
+  2
+ ],
+ "scenariosFinished": [
+  2
+ ],
+ "scenariosAborted": [],
+ "total": 56,
+ "failed": 8,
+ "results": [
+  {
+   "name": "K2 start: every color property is the custom value or the light default, as expected",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "K2 start: localStorage \"ps-colors\" is exactly absent",
+   "ok": true,
+   "detail": "got undefined"
+  },
+  {
+   "name": "K2 start: exactly the properties of the customised roles are set inline (no others)",
+   "ok": true,
+   "detail": "inline=--bar-h: 87px;"
+  },
+  {
+   "name": "K2 accent set: every color property is the custom value or the light default, as expected",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "K2 accent set: localStorage \"ps-colors\" is exactly {\"v\":1,\"accent\":\"#2255cc\"}",
+   "ok": false,
+   "detail": "got undefined"
+  },
+  {
+   "name": "K2 accent set: exactly the properties of the customised roles are set inline (no others)",
+   "ok": true,
+   "detail": "inline=--bar-h: 87px; --accent: #2255cc; --accent-text: #2255cc; --on-accent: #ffffff; --sel: rgba(34, 85, 204, 0.2);"
+  },
+  {
+   "name": "K2 accent set: the status line says what happened and that it was saved",
+   "ok": true,
+   "detail": "Accent set to #2255cc. Saved in this browser."
+  },
+  {
+   "name": "K2 accent set: its row reads \"Custom #2255cc\" with Reset enabled; the other rows still read \"Default …\" with Reset disabled; Reset all is enabled",
+   "ok": true,
+   "detail": "[{\"k\":\"accent\",\"v\":\"#2255cc\",\"t\":\"Custom #2255cc\",\"dis\":false},{\"k\":\"g\",\"v\":\"#2fb67c\",\"t\":\"Default #2fb67c\",\"dis\":true},{\"k\":\"y\",\"v\":\"#e2a417\",\"t\":\"Default #e2a417\",\"dis\":true},{\"k\":\"r\",\"v\":\"#e0524f\",\"t\":\"Default #e0524f\",\"dis\":true},{\"k\":\"off\",\"v\":\"#d2d9e3\",\"t\":\"Default #d2d9e3\",\"dis\":true}]"
+  },
+  {
+   "name": "K2 accent set: the LED colors did not move (roles are independent)",
+   "ok": true,
+   "detail": "{\"--accent\":\"#2255cc\",\"--accent-text\":\"#2255cc\",\"--on-accent\":\"#ffffff\",\"--sel\":\"rgba(34, 85, 204, 0.2)\",\"--led-g\":\"#2fb67c\",\"--led-y\":\"#e2a417\",\"--led-r\":\"#e0524f\",\"--led-off\":\"#d2d9e3\",\"--bg\":\"#edf0f4\",\"--panel\":\"#f6f8fb\",\"--raise\":\"#ffffff\"}"
+  },
+  {
+   "name": "K2 after setting r: every color property is the custom value or the light default, as expected",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "K2 after setting r: localStorage \"ps-colors\" is exactly {\"v\":1,\"accent\":\"#2255cc\",\"r\":\"#ff00ff\"}",
+   "ok": false,
+   "detail": "got undefined"
+  },
+  {
+   "name": "K2 after setting r: exactly the properties of the customised roles are set inline (no others)",
+   "ok": true,
+   "detail": "inline=--bar-h: 87px; --accent: #2255cc; --accent-text: #2255cc; --on-accent: #ffffff; --sel: rgba(34, 85, 204, 0.2); --led-r: #ff00ff;"
+  },
+  {
+   "name": "K2 after setting g: every color property is the custom value or the light default, as expected",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "K2 after setting g: localStorage \"ps-colors\" is exactly {\"v\":1,\"accent\":\"#2255cc\",\"g\":\"#00ff00\",\"r\":\"#ff00ff\"}",
+   "ok": false,
+   "detail": "got undefined"
+  },
+  {
+   "name": "K2 after setting g: exactly the properties of the customised roles are set inline (no others)",
+   "ok": true,
+   "detail": "inline=--bar-h: 87px; --accent: #2255cc; --accent-text: #2255cc; --on-accent: #ffffff; --sel: rgba(34, 85, 204, 0.2); --led-g: #00ff00; --led-r: #ff00ff;"
+  },
+  {
+   "name": "K2 after setting off: every color property is the custom value or the light default, as expected",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "K2 after setting off: localStorage \"ps-colors\" is exactly {\"v\":1,\"accent\":\"#2255cc\",\"g\":\"#00ff00\",\"r\":\"#ff00ff\",\"off\":\"#102030\"}",
+   "ok": false,
+   "detail": "got undefined"
+  },
+  {
+   "name": "K2 after setting off: exactly the properties of the customised roles are set inline (no others)",
+   "ok": true,
+   "detail": "inline=--bar-h: 87px; --accent: #2255cc; --accent-text: #2255cc; --on-accent: #ffffff; --sel: rgba(34, 85, 204, 0.2); --led-g: #00ff00; --led-r: #ff00ff; --led-off: #102030;"
+  },
+  {
+   "name": "K2 after setting y: every color property is the custom value or the light default, as expected",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "K2 after setting y: localStorage \"ps-colors\" is exactly {\"v\":1,\"accent\":\"#2255cc\",\"g\":\"#00ff00\",\"y\":\"#ffff00\",\"r\":\"#ff00ff\",\"off\":\"#102030\"}",
+   "ok": false,
+   "detail": "got undefined"
+  },
+  {
+   "name": "K2 after setting y: exactly the properties of the customised roles are set inline (no others)",
+   "ok": true,
+   "detail": "inline=--bar-h: 87px; --accent: #2255cc; --accent-text: #2255cc; --on-accent: #ffffff; --sel: rgba(34, 85, 204, 0.2); --led-g: #00ff00; --led-y: #ffff00; --led-r: #ff00ff; --led-off: #102030;"
+  },
+  {
+   "name": "K2 all five set: the last status names the last role and its color",
+   "ok": true,
+   "detail": "LED middle (yellow) set to #ffff00. Saved in this browser."
+  },
+  {
+   "name": "K2 all five set: the inline style attribute contains only known properties; every color value is a #rrggbb or the rgba(r, g, b, a) form the contract allows",
+   "ok": true,
+   "detail": "[[\"--bar-h\",\"87px\"],[\"--accent\",\"#2255cc\"],[\"--accent-text\",\"#2255cc\"],[\"--on-accent\",\"#ffffff\"],[\"--sel\",\"rgba(34, 85, 204, 0.2)\"],[\"--led-g\",\"#00ff00\"],[\"--led-y\",\"#ffff00\"],[\"--led-r\",\"#ff00ff\"],[\"--led-off\",\"#102030\"]]"
+  },
+  {
+   "name": "K2: setting the same color again leaves the stored record byte-identical",
+   "ok": false,
+   "detail": ""
+  },
+  {
+   "name": "K2 accent overwritten: every color property is the custom value or the light default, as expected",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "K2 accent overwritten: localStorage \"ps-colors\" is exactly {\"v\":1,\"accent\":\"#aa0000\",\"g\":\"#00ff00\",\"y\":\"#ffff00\",\"r\":\"#ff00ff\",\"off\":\"#102030\"}",
+   "ok": false,
+   "detail": "got undefined"
+  },
+  {
+   "name": "K2 accent overwritten: exactly the properties of the customised roles are set inline (no others)",
+   "ok": true,
+   "detail": "inline=--bar-h: 87px; --accent: #aa0000; --accent-text: #aa0000; --on-accent: #ffffff; --sel: rgba(170, 0, 0, 0.2); --led-g: #00ff00; --led-y: #ffff00; --led-r: #ff00ff; --led-off: #102030;"
+  },
+  {
+   "name": "K2 after resetting g: every color property is the custom value or the light default, as expected",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "K2 after resetting g: localStorage \"ps-colors\" is exactly {\"v\":1,\"accent\":\"#aa0000\",\"y\":\"#ffff00\",\"r\":\"#ff00ff\",\"off\":\"#102030\"}",
+   "ok": true,
+   "detail": "got \"{\\\"v\\\":1,\\\"accent\\\":\\\"#aa0000\\\",\\\"y\\\":\\\"#ffff00\\\",\\\"r\\\":\\\"#ff00ff\\\",\\\"off\\\":\\\"#102030\\\"}\""
+  },
+  {
+   "name": "K2 after resetting g: exactly the properties of the customised roles are set inline (no others)",
+   "ok": true,
+   "detail": "inline=--bar-h: 87px; --accent: #aa0000; --accent-text: #aa0000; --on-accent: #ffffff; --sel: rgba(170, 0, 0, 0.2); --led-y: #ffff00; --led-r: #ff00ff; --led-off: #102030;"
+  },
+  {
+   "name": "K2 reset g: focus moves to its picker (the Reset button just became disabled)",
+   "ok": true,
+   "detail": "cc_g"
+  },
+  {
+   "name": "K2 reset g: the status line says so and that it was saved",
+   "ok": true,
+   "detail": "LED low (green) is back to the default. Saved in this browser."
+  },
+  {
+   "name": "K2 reset g: its row reads \"Default …\" and its Reset is disabled",
+   "ok": true,
+   "detail": "{\"t\":\"Default #2fb67c\",\"dis\":true}"
+  },
+  {
+   "name": "K2 after resetting accent: every color property is the custom value or the light default, as expected",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "K2 after resetting accent: localStorage \"ps-colors\" is exactly {\"v\":1,\"y\":\"#ffff00\",\"r\":\"#ff00ff\",\"off\":\"#102030\"}",
+   "ok": true,
+   "detail": "got \"{\\\"v\\\":1,\\\"y\\\":\\\"#ffff00\\\",\\\"r\\\":\\\"#ff00ff\\\",\\\"off\\\":\\\"#102030\\\"}\""
+  },
+  {
+   "name": "K2 after resetting accent: exactly the properties of the customised roles are set inline (no others)",
+   "ok": true,
+   "detail": "inline=--bar-h: 87px; --led-y: #ffff00; --led-r: #ff00ff; --led-off: #102030;"
+  },
+  {
+   "name": "K2 reset accent: focus moves to its picker (the Reset button just became disabled)",
+   "ok": true,
+   "detail": "cc_accent"
+  },
+  {
+   "name": "K2 reset accent: the status line says so and that it was saved",
+   "ok": true,
+   "detail": "Accent is back to the default. Saved in this browser."
+  },
+  {
+   "name": "K2 reset accent: its row reads \"Default …\" and its Reset is disabled",
+   "ok": true,
+   "detail": "{\"t\":\"Default #f0b429\",\"dis\":true}"
+  },
+  {
+   "name": "K2 after Reset all colors: every color property is the custom value or the light default, as expected",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "K2 after Reset all colors: localStorage \"ps-colors\" is exactly absent",
+   "ok": true,
+   "detail": "got undefined"
+  },
+  {
+   "name": "K2 after Reset all colors: exactly the properties of the customised roles are set inline (no others)",
+   "ok": true,
+   "detail": "inline=--bar-h: 87px;"
+  },
+  {
+   "name": "K2 Reset all: status, focus and disabled state",
+   "ok": true,
+   "detail": "All colors are back to the defaults. Saved in this browser."
+  },
+  {
+   "name": "K2 Reset all: the pickers hold the defaults again",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "K2: ps-theme and an unrelated key were never touched, and no other localStorage key was created",
+   "ok": true,
+   "detail": "{\"ps-theme\":\"light\",\"zz-canary\":\"keep-me\"}"
+  },
+  {
+   "name": "K2: not one IndexedDB write and not one network request during all the sets and resets",
+   "ok": true,
+   "detail": "tw 0 vs 0"
+  },
+  {
+   "name": "K2 re-set after reset all: every color property is the custom value or the light default, as expected",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "K2 re-set after reset all: localStorage \"ps-colors\" is exactly {\"v\":1,\"off\":\"#0a0b0c\"}",
+   "ok": false,
+   "detail": "got undefined"
+  },
+  {
+   "name": "K2 re-set after reset all: exactly the properties of the customised roles are set inline (no others)",
+   "ok": true,
+   "detail": "inline=--bar-h: 87px; --led-off: #0a0b0c;"
+  },
+  {
+   "name": "K2 single custom reset to nothing: every color property is the custom value or the light default, as expected",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "K2 single custom reset to nothing: localStorage \"ps-colors\" is exactly absent",
+   "ok": true,
+   "detail": "got undefined"
+  },
+  {
+   "name": "K2 single custom reset to nothing: exactly the properties of the customised roles are set inline (no others)",
+   "ok": true,
+   "detail": "inline=--bar-h: 87px;"
+  },
+  {
+   "name": "K2: with nothing customised again every Reset is disabled and the key is gone",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "K2: no page errors or console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network: NO request was attempted during any export or restore flow (run from the Library screen), except placeholder web-song addresses that were merely displayed",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "network: every non-local request any page made was blocked and went only to the app's own startup/search hosts or to a placeholder web-song address; none carried a color setting",
+   "ok": true,
+   "detail": "3 blocked requests; hosts: api.audius.co, archive.org, fonts.googleapis.com; stray: []"
+  }
+ ]
+}

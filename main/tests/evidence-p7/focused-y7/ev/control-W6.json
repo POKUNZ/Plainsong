@@ -1,0 +1,91 @@
+{
+ "complete": true,
+ "only": "6",
+ "scenariosSelected": [
+  6
+ ],
+ "scenariosFinished": [
+  6
+ ],
+ "scenariosAborted": [],
+ "total": 15,
+ "failed": 0,
+ "duplicateNames": 0,
+ "results": [
+  {
+   "name": "W6 prerequisite: the LOCAL deck (aL) is really playing the local song at 1.5x speed before any visualizer action",
+   "ok": true,
+   "detail": "{\"paused\":false,\"ended\":false,\"t\":1.518196,\"kind\":\"local\",\"deck\":\"aL\",\"isL\":true,\"otherPaused\":true,\"src\":\"blob:\",\"delta\":1.205413,\"ok\":true}"
+  },
+  {
+   "name": "W6 through 2 full cycles of all five modes, two resizes (900 and 390 px wide, then back), two theme switches, a custom accent and its reset, an OS dark/light change, reduced-motion on/off, closing and reopening the panel and 25 rapid mode clicks: at most ONE meterFrame was ever pending, no two frames ran in the same animation frame, and the frame rate stayed at most 70 per second",
+   "ok": true,
+   "detail": "{\"maxPending\":1,\"capped\":0,\"dups\":0,\"frames\":544,\"secs\":12.5}"
+  },
+  {
+   "name": "W6 the song was never interrupted: currentTime never went backwards at 20+ samples, advanced by about elapsed x 1.5, and the loop A-B (1 s - 85 s) did not fire",
+   "ok": true,
+   "detail": "{\"n\":21,\"mono\":true,\"dT\":18.71,\"expect\":18.72}"
+  },
+  {
+   "name": "W6 playback state is unchanged by all of that: still playing on aL with the same source, speed 1.5, pitch setting, EQ gains (audio nodes and stored), A-B loop, volume (and gain node), queue and index, same song, no extra play() call, no new load; the same graph objects",
+   "ok": true,
+   "detail": "{\"diff\":[],\"i0\":{\"paused\":false,\"ended\":false,\"isL\":true,\"src\":\"blob:http://localhost:8794/c6b6c6b3-953b-422e-865a-a894ab119285\",\"rate\":1.5,\"sRate\":1.5,\"pres\":false,\"pitch\":false,\"eq\":[6,5,4,2,0,0,0,0,0,0],\"sEq\":[6,5,4,2,0,0,0,0,0,0],\"ab\":\"{\\\"a\\\":1,\\\"b\\\":85}\",\"vol\":0.55,\"gvol\":0.3842,\"muted\":false,\"queue\":[\"5a86874d-7b35-4c17-b9bd-9f236e6a0795\"],\"qi\":0,\"cur\":\"5a86874d-7b35-4c17-b9bd-9f236e6a0795\",\"plays\":1,\"ls\":1,\"nPlays\":0,\"counted\":false,\"sameG\":true,\"sameAn\":true,\"ctxState\":\"running\",\"aW\":true},\"i1\":{\"paused\":false,\"ended\":false,\"isL\":true,\"src\":\"blob:http://localhost:8794/c6b6c6b3-953b-422e-865a-a894ab119285\",\"rate\":1.5,\"sRate\":1.5,\"pres\":false,\"pitch\":false,\"eq\":[6,5,4,2,0,0,0,0,0,0],\"sEq\":[6,5,4,2,0,0,0,0,0,0],\"ab\":\"{\\\"a\\\":1,\\\"b\\\":85}\",\"vol\":0.55,\"gvol\":0.3842,\"muted\":false,\"queue\":[\"5a86874d-7b35-4c17-b9bd-9f236e6a0795\"],\"qi\":0,\"cur\":\"5a86874d-7b35-4c17-b9bd-9f236e6a0795\",\"plays\":"
+  },
+  {
+   "name": "W6 play-count statistics are untouched by the visualizer: the song's play count changed only by the one normal count at 10 s (exactly +1 if it was counted during the run, else 0)",
+   "ok": true,
+   "detail": "{\"dPlays\":1,\"c0\":false,\"c1\":true}"
+  },
+  {
+   "name": "W6 no second graph or connection was ever made: the context, media source, analyser, filter, gain and connection counts and the exact edge list are the same before and after (one source created for aL), and the analyser is still the app's",
+   "ok": true,
+   "detail": "{\"a0\":{\"ctx\":1,\"src\":1,\"an\":1,\"bq\":10,\"gain\":1,\"conn\":13,\"tdata\":0,\"fdata\":63,\"srcEls\":[\"aL\"],\"edges\":[\"MediaElementAudioSourceNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFilterNode\",\"BiquadFilterNode>AnalyserNode\",\"AnalyserNode>GainNode\",\"GainNode>AudioDestinationNode\"],\"anIsG\":true},\"a1\":{\"ctx\":1,\"src\":1,\"an\":1,\"bq\":10,\"gain\":1,\"conn\":13,\"tdata\":117,\"fdata\":484,\"srcEls\":[\"aL\"],\"edges\":[\"MediaElementAudioSourceNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFil"
+  },
+  {
+   "name": "W6 every scheduled meterFrame ran: over the whole action window the number scheduled and the number executed are BOTH positive (the loop really ran, not zero of each) and differ by at most 1 (the one that may be pending at either end)",
+   "ok": true,
+   "detail": "{\"sched\":544,\"ran\":544,\"secs\":12.5}"
+  },
+  {
+   "name": "W6 while the song really plays, every non-Off mode dwell (350 ms, both cycles) runs frames and makes REAL analyser reads of the right kind only (Waveform: time-domain reads only; LED bars, Spectrogram, Mirror: frequency reads only), Off makes none, and the whole window shows positive increases of both counters",
+   "ok": true,
+   "detail": "{\"dwell\":[{\"r\":0,\"m\":\"leds\",\"frames\":22,\"fd\":21,\"td\":0},{\"r\":0,\"m\":\"scope\",\"frames\":22,\"fd\":0,\"td\":22},{\"r\":0,\"m\":\"spec\",\"frames\":21,\"fd\":22,\"td\":0},{\"r\":0,\"m\":\"mirror\",\"frames\":21,\"fd\":22,\"td\":0},{\"r\":0,\"m\":\"off\",\"frames\":0,\"fd\":0,\"td\":0},{\"r\":1,\"m\":\"leds\",\"frames\":22,\"fd\":22,\"td\":0},{\"r\":1,\"m\":\"scope\",\"frames\":21,\"fd\":0,\"td\":21},{\"r\":1,\"m\":\"spec\",\"frames\":22,\"fd\":22,\"td\":0},{\"r\":1,\"m\":\"mirror\",\"frames\":21,\"fd\":22,\"td\":0},{\"r\":1,\"m\":\"off\",\"frames\":0,\"fd\":0,\"td\":0}],\"totFd\":421,\"totTd\":117}"
+  },
+  {
+   "name": "W6 Off while playing: no frame, no analyser read (counters snapshotted in the same task as the click that chose Off, so the frame already pending then is included), the song keeps playing",
+   "ok": true,
+   "detail": "{\"frames\":0,\"atClick\":{\"f\":484,\"t\":117},\"f\":[484,484],\"t\":[117,117],\"dt\":0.904515}"
+  },
+  {
+   "name": "W6 back to LED bars while still playing: the lit LEDs return AND the loop really restarted in this specific Off-to-LED transition (at least 5 new meterFrames and at least 5 new frequency-data reads and no time-domain read since the click, counters snapshotted in the same task as the click, the local song still advancing, so a single static repaint is not enough)",
+   "ok": true,
+   "detail": "{\"cnt\":{\"none\":3728,\"other\":17516,\"acc\":0,\"g\":2,\"y\":2,\"r\":0,\"off\":0},\"bkL\":{\"fr\":0,\"fd\":484,\"td\":117,\"t\":23.664,\"w\":19656.300000000003},\"n\":{\"fr\":11,\"fd\":495,\"td\":117,\"t\":23.942379,\"w\":19836.5,\"paused\":false,\"ended\":false,\"isL\":true,\"mode\":\"leds\"},\"d\":{\"frames\":11,\"fd\":11,\"td\":0,\"dPlay\":0.278,\"dWall\":0.18}}"
+  },
+  {
+   "name": "W6 pausing and resuming and (re)starting playback in a visualizer mode never starts a second loop",
+   "ok": true,
+   "detail": "{\"max\":1,\"dups\":0,\"n\":152}"
+  },
+  {
+   "name": "W6: no page errors or console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network: NO request was attempted during any export or restore flow (run from the Library screen), except placeholder web-song addresses that were merely displayed",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "network: every non-local request any page made was blocked and went only to the app's own startup/search hosts or to a placeholder web-song address; none carried a visualizer or color setting (the synthetic stream address is served locally by the harness and never leaves it)",
+   "ok": true,
+   "detail": "3 blocked requests; hosts: api.audius.co, archive.org, fonts.googleapis.com; stray: []"
+  },
+  {
+   "name": "inventory: every selected scenario recorded exactly its expected number of checks (W0 13, W1 29, W2 19, W3 21, W4 20, W5 22, W6 12, W7 23) plus the 2 network checks, with no unexpected or unnamed rows",
+   "ok": true,
+   "detail": "{\"got\":{\"6\":12},\"wrong\":[],\"extra\":[],\"other\":2}"
+  }
+ ]
+}

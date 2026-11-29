@@ -1,0 +1,26 @@
+PASS K7 the <dialog> ITSELF is a modal dialog named "Colors" through aria-labelledby (not merely its inner form)
+PASS K7 each color picker is a native color input with exactly one visible label naming its role
+PASS K7 each picker is described by its "Default/Custom #rrggbb" text
+PASS K7 each Reset is a real button (type=button) whose accessible name says which color it resets
+PASS K7 results are announced through a polite status region; the color rows are a labelled group; ids in the page are unique
+PASS K7 closing the dialog removes the "Colors" name from the shared <dialog> (the close event is asynchronous, so allow it up to 1.5 s)
+FAIL K7 another dialog opened through the shared element straight after Colors (read before any close event runs) does NOT inherit the name "Colors" or a stale aria-label  :: {"lid":"ccTitle","lbl":"stale label","hasForm":false}
+PASS K7 opening with the keyboard puts focus on the first picker
+PASS K7 Tab order with nothing customised: accent, green, yellow, red, unlit, Close (disabled Resets are skipped)
+PASS K7 every stop reached by keyboard shows a visible focus ring (matches :focus-visible, outline style not none and width not 0)
+PASS K7 Shift+Tab moves back to the unlit picker
+PASS K7 with the accent customised, Tab from its picker reaches its Reset button
+PASS K7 Enter on Reset resets that color, announces it, and moves focus to its picker
+PASS K7 Space on Reset works the same way
+PASS K7 Escape closes the dialog, returns focus to the Colors button and removes the dialog name
+PASS K7 the focus ring colour is the derived --accent-text and has at least 3:1 contrast against the page background
+PASS K7 the dialog's primary button shows the chosen accent as its background with ≥ 4.5:1 text, for 8 accents in both themes (real computed styles of the rendered button)
+PASS K7 desktop: no page errors or console errors
+PASS K7 390x780 light: no horizontal overflow, every control inside the dialog, every target at least 24x24 CSS px, no clipped text, the dialog fits or scrolls
+PASS K7 390: no page errors or console errors
+PASS K7 320x640 dark: no horizontal overflow, every control inside the dialog, every target at least 24x24 CSS px, no clipped text, the dialog fits or scrolls
+PASS K7 320: no page errors or console errors
+PASS network: NO request was attempted during any export or restore flow (run from the Library screen), except placeholder web-song addresses that were merely displayed
+PASS network: every non-local request any page made was blocked and went only to the app's own startup/search hosts or to a placeholder web-song address; none carried a color setting
+
+PHASE 6: 23 / 24 pass

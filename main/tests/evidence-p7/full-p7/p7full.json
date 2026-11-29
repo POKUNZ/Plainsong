@@ -1,0 +1,840 @@
+{
+ "complete": true,
+ "only": "",
+ "scenariosSelected": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "scenariosFinished": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "scenariosAborted": [],
+ "total": 162,
+ "failed": 0,
+ "duplicateNames": 0,
+ "results": [
+  {
+   "name": "W0 loading the page and opening Now Playing writes nothing: no ps-viz and no ps-colors key, and no localStorage write or removal at all",
+   "ok": true,
+   "detail": "{\"ls0\":{},\"w0\":[]}"
+  },
+  {
+   "name": "W0 the selector is a native fieldset with the visible legend \"Visualizer\"",
+   "ok": true,
+   "detail": "{\"tag\":\"FIELDSET\",\"nGroups\":1,\"legend\":\"Visualizer\",\"legVisible\":true,\"radios\":[{\"type\":\"radio\",\"name\":\"viz\",\"value\":\"leds\",\"checked\":true,\"label\":\"LED bars\"},{\"type\":\"radio\",\"name\":\"viz\",\"value\":\"scope\",\"checked\":false,\"label\":\"Waveform\"},{\"type\":\"radio\",\"name\":\"viz\",\"value\":\"spec\",\"checked\":false,\"label\":\"Spectrogram\"},{\"type\":\"radio\",\"name\":\"viz\",\"value\":\"mirror\",\"checked\":false,\"label\":\"Mirror\"},{\"type\":\"radio\",\"name\":\"viz\",\"value\":\"off\",\"checked\":false,\"label\":\"Off\"}],\"canvases\":1,\"anyCanvas\":1,\"audios\":[\"aL\",\"aW\"],\"aria\":\"true\",\"dv\":\"leds\",\"allow\":[\"ps-theme\"]}"
+  },
+  {
+   "name": "W0 the selector holds exactly five native radio inputs in one group named viz, in the order LED bars, Waveform, Spectrogram, Mirror, Off, each with its visible label text",
+   "ok": true,
+   "detail": "[{\"type\":\"radio\",\"name\":\"viz\",\"value\":\"leds\",\"checked\":true,\"label\":\"LED bars\"},{\"type\":\"radio\",\"name\":\"viz\",\"value\":\"scope\",\"checked\":false,\"label\":\"Waveform\"},{\"type\":\"radio\",\"name\":\"viz\",\"value\":\"spec\",\"checked\":false,\"label\":\"Spectrogram\"},{\"type\":\"radio\",\"name\":\"viz\",\"value\":\"mirror\",\"checked\":false,\"label\":\"Mirror\"},{\"type\":\"radio\",\"name\":\"viz\",\"value\":\"off\",\"checked\":false,\"label\":\"Off\"}]"
+  },
+  {
+   "name": "W0 by default exactly one radio is checked: LED bars, and the canvas is marked LED bars (the Phase 1-6 meter stays the default)",
+   "ok": true,
+   "detail": "{\"dv\":\"leds\"}"
+  },
+  {
+   "name": "W0 nothing was added to the page: one meter canvas, one canvas element, still exactly the two audio elements aL and aW; the canvas stays aria-hidden",
+   "ok": true,
+   "detail": "{\"tag\":\"FIELDSET\",\"nGroups\":1,\"legend\":\"Visualizer\",\"legVisible\":true,\"radios\":[{\"type\":\"radio\",\"name\":\"viz\",\"value\":\"leds\",\"checked\":true,\"label\":\"LED bars\"},{\"type\":\"radio\",\"name\":\"viz\",\"value\":\"scope\",\"checked\":false,\"label\":\"Waveform\"},{\"type\":\"radio\",\"name\":\"viz\",\"value\":\"spec\",\"checked\":false,\"label\":\"Spectrogram\"},{\"type\":\"radio\",\"name\":\"viz\",\"value\":\"mirror\",\"checked\":false,\"label\":\"Mirror\"},{\"type\":\"radio\",\"name\":\"viz\",\"value\":\"off\",\"checked\":false,\"label\":\"Off\"}],\"canvases\":1,\"anyCanvas\":1,\"audios\":[\"aL\",\"aW\"],\"aria\":\"true\",\"dv\":\"leds\",\"allow\":[\"ps-theme\"]}"
+  },
+  {
+   "name": "W0 the backup boundary is unchanged: BACKUP.lsAllow is exactly [\"ps-theme\"]",
+   "ok": true,
+   "detail": "[\"ps-theme\"]"
+  },
+  {
+   "name": "W0 with nothing playing the state line says \"Nothing playing.\" and the message line is empty; the message line is a polite status region and the state line is not live",
+   "ok": true,
+   "detail": "{\"state\":\"Nothing playing.\",\"msg\":\"\",\"role\":\"status\",\"live\":\"polite\",\"stateLive\":null,\"stateRole\":null}"
+  },
+  {
+   "name": "W0 the idle LED meter is the unchanged Phase 1-6 picture: all 280 segment centers show the light-theme unlit LED color",
+   "ok": true,
+   "detail": "{\"n\":280,\"bad\":[]}"
+  },
+  {
+   "name": "W0 nothing playing: the animation loop is idle (no meter frame in 0.9 s)",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "W0 the source still has exactly one analyser, one media source and two requestAnimationFrame(meterFrame) call sites (the loop and its starter): no second loop or graph path was added",
+   "ok": true,
+   "detail": "{\"an\":1,\"ms\":1,\"raf\":2}"
+  },
+  {
+   "name": "W0 no audio graph exists before the first local song is played (nothing is created just by drawing the meter or showing the selector)",
+   "ok": true,
+   "detail": "{\"ctx\":0,\"src\":0,\"an\":0,\"bq\":0,\"gain\":0,\"conn\":0,\"tdata\":0,\"fdata\":0,\"srcEls\":[],\"edges\":[],\"anIsG\":null}"
+  },
+  {
+   "name": "W0 the storage trace (which records reads, writes and removals but not this harness's own snapshots) shows the app read ps-viz exactly once at load and never wrote it",
+   "ok": true,
+   "detail": "{\"lr\":[[\"get\",\"ps-colors\",null],[\"get\",\"ps-viz\",null]],\"w0\":[]}"
+  },
+  {
+   "name": "W0: no page errors or console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "W1 prerequisite: the meter canvas has a real size at device pixel ratio 1 and the five custom colors are really in effect",
+   "ok": true,
+   "detail": "{\"w\":332,\"h\":64,\"dpr\":1,\"css\":332}"
+  },
+  {
+   "name": "W1 LED bars: all 280 segment centers show the expected lit/unlit color (green below 60%, yellow below 85%, red above, unlit otherwise; peak marker one segment)",
+   "ok": true,
+   "detail": "{\"bad\":[],\"n\":280}"
+  },
+  {
+   "name": "W1 LED bars use only the four LED colors: green, yellow, red and unlit present, the accent absent",
+   "ok": true,
+   "detail": "{\"none\":3728,\"other\":36,\"acc\":0,\"g\":8088,\"y\":1584,\"r\":264,\"off\":7548}"
+  },
+  {
+   "name": "W1 Waveform: the accent line passes through the expected height at 16 sampled positions of an injected sine period (independent geometry: y = middle - 1.8 x value x (half height - 2))",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "W1 Waveform: the unlit-color centerline is visible where the trace is far from the middle (row at the middle, two positions)",
+   "ok": true,
+   "detail": "[[16,32,48,255],[16,32,48,255]]"
+  },
+  {
+   "name": "W1 Waveform uses only the accent and the unlit color: accent and unlit present; green, yellow and red absent; nothing outside the trace extent",
+   "ok": true,
+   "detail": "{\"w\":332,\"h\":64,\"cnt\":{\"none\":19917,\"other\":8,\"acc\":1003,\"g\":0,\"y\":0,\"r\":0,\"off\":320},\"box\":{\"acc\":{\"x0\":0,\"x1\":331,\"y0\":4,\"y1\":59},\"g\":{\"x0\":1000000000,\"x1\":-1,\"y0\":1000000000,\"y1\":-1},\"y\":{\"x0\":1000000000,\"x1\":-1,\"y0\":1000000000,\"y1\":-1},\"r\":{\"x0\":1000000000,\"x1\":-1,\"y0\":1000000000,\"y1\":-1},\"off\":{\"x0\":2,\"x1\":327,\"y0\":32,\"y1\":32}}}"
+  },
+  {
+   "name": "W1 Waveform with silence: a flat accent line in the middle rows only (no accent pixel outside rows middle-2 .. middle+1)",
+   "ok": true,
+   "detail": "{\"w\":332,\"h\":64,\"cnt\":{\"none\":20584,\"other\":0,\"acc\":664,\"g\":0,\"y\":0,\"r\":0,\"off\":0},\"box\":{\"acc\":{\"x0\":0,\"x1\":331,\"y0\":31,\"y1\":32},\"g\":{\"x0\":1000000000,\"x1\":-1,\"y0\":1000000000,\"y1\":-1},\"y\":{\"x0\":1000000000,\"x1\":-1,\"y0\":1000000000,\"y1\":-1},\"r\":{\"x0\":1000000000,\"x1\":-1,\"y0\":1000000000,\"y1\":-1},\"off\":{\"x0\":1000000000,\"x1\":-1,\"y0\":1000000000,\"y1\":-1}}}"
+  },
+  {
+   "name": "W1 Mirror: for every band tall enough to sample, just inside the top and bottom edge is the 35% accent fill and just outside is transparent, mirrored about the middle",
+   "ok": true,
+   "detail": "{\"n\":20,\"bad\":[]}"
+  },
+  {
+   "name": "W1 Mirror outline: with ALL peaks zero (no tick drawn) along the top and bottom edge of every sampled band there is an almost opaque accent line (alpha at least 150, within one pixel row of the expected edge)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "W1 Mirror: the peak ticks are accent at the expected heights above the shape (7 sampled bands, at least 150 of 255 opaque: a 2 px tick can straddle two pixel rows)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "W1 Mirror uses only the accent: accent present, green, yellow, red and the unlit LED color absent",
+   "ok": true,
+   "detail": "{\"none\":10078,\"other\":0,\"acc\":11170,\"g\":0,\"y\":0,\"r\":0,\"off\":0}"
+  },
+  {
+   "name": "W1 Mirror with silence: only a flat accent outline in the middle rows (no accent pixel outside rows middle-2 .. middle+1)",
+   "ok": true,
+   "detail": "{\"w\":332,\"h\":64,\"cnt\":{\"none\":20584,\"other\":0,\"acc\":664,\"g\":0,\"y\":0,\"r\":0,\"off\":0},\"box\":{\"acc\":{\"x0\":0,\"x1\":331,\"y0\":31,\"y1\":32},\"g\":{\"x0\":1000000000,\"x1\":-1,\"y0\":1000000000,\"y1\":-1},\"y\":{\"x0\":1000000000,\"x1\":-1,\"y0\":1000000000,\"y1\":-1},\"r\":{\"x0\":1000000000,\"x1\":-1,\"y0\":1000000000,\"y1\":-1},\"off\":{\"x0\":1000000000,\"x1\":-1,\"y0\":1000000000,\"y1\":-1}}}"
+  },
+  {
+   "name": "W1 Spectrogram: 103 sampled cells of an injected history match the documented mapping (below 6% empty; green below 35%, yellow below 70%, red above; opacity 35% + 65% x level; band 0 at the bottom; the newest column at the right edge)",
+   "ok": true,
+   "detail": "{\"n\":103,\"bad\":[]}"
+  },
+  {
+   "name": "W1 Spectrogram: where there is no history yet (left of the first column) the canvas is transparent",
+   "ok": true,
+   "detail": "[[0,0,0,0],[0,0,0,0],[0,0,0,0]]"
+  },
+  {
+   "name": "W1 Spectrogram baseline: the bottom row is solid in the unlit color where there is no history (3 positions), and the row above it is transparent",
+   "ok": true,
+   "detail": "{\"base\":[[16,32,48,255],[16,32,48,255],[16,32,48,255]],\"above\":[[0,0,0,0],[0,0,0,0],[0,0,0,0]]}"
+  },
+  {
+   "name": "W1 Spectrogram uses the three LED colors (green, yellow, red) plus the unlit baseline; the accent is absent",
+   "ok": true,
+   "detail": "{\"none\":15018,\"other\":1431,\"acc\":0,\"g\":1704,\"y\":1098,\"r\":1749,\"off\":248}"
+  },
+  {
+   "name": "W1 Off: the canvas is completely transparent even though data is present (nothing is drawn)",
+   "ok": true,
+   "detail": "{\"none\":21248,\"other\":0,\"acc\":0,\"g\":0,\"y\":0,\"r\":0,\"off\":0}"
+  },
+  {
+   "name": "W1 the same injected data drawn by the five modes gives five distinct pictures: every pair of modes differs in at least 3% of the pixels",
+   "ok": true,
+   "detail": "[[\"leds\",\"scope\",0.836],[\"leds\",\"spec\",0.879],[\"leds\",\"mirror\",0.903],[\"leds\",\"off\",0.825],[\"scope\",\"spec\",0.339],[\"scope\",\"mirror\",0.504],[\"scope\",\"off\",0.063],[\"spec\",\"mirror\",0.647],[\"spec\",\"off\",0.293],[\"mirror\",\"off\",0.488]]"
+  },
+  {
+   "name": "W1 custom colors: no page errors or console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "W1 default colors, light theme, Waveform: the line is the default accent and the centerline the light unlit color",
+   "ok": true,
+   "detail": "{\"none\":19917,\"other\":8,\"acc\":1003,\"off\":320,\"g\":0,\"y\":0,\"r\":0}"
+  },
+  {
+   "name": "W1 switching the theme repaints Waveform at once: the centerline is now the dark unlit color (no frame needed)",
+   "ok": true,
+   "detail": "{\"none\":19917,\"other\":8,\"acc\":1003,\"off\":320,\"g\":0,\"y\":0,\"r\":0}"
+  },
+  {
+   "name": "W1 choosing a custom accent through the Colors dialog recolors the Waveform line at once (the new accent present, the old default gone)",
+   "ok": true,
+   "detail": "{\"none\":19917,\"other\":328,\"acc\":1003,\"old\":0}"
+  },
+  {
+   "name": "W1 the custom accent also drives Mirror",
+   "ok": true,
+   "detail": "{\"none\":10078,\"other\":14,\"acc\":11156,\"old\":0}"
+  },
+  {
+   "name": "W1 \"Reset all colors\" brings the default accent back into Mirror and removes the custom one",
+   "ok": true,
+   "detail": "{\"none\":10078,\"other\":38,\"acc\":0,\"old\":11132}"
+  },
+  {
+   "name": "W1 custom LED colors drive Spectrogram: custom green, yellow and red present, the defaults gone",
+   "ok": true,
+   "detail": "{\"none\":15018,\"other\":1679,\"g\":1704,\"y\":1098,\"r\":1749,\"dg\":0,\"dy\":0,\"dr\":0}"
+  },
+  {
+   "name": "W1 themes and colors: no page errors or console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "W1 device pixel ratio 2: the canvas buffer is twice its CSS size",
+   "ok": true,
+   "detail": "{\"w\":664,\"h\":128,\"dpr\":2,\"css\":332}"
+  },
+  {
+   "name": "W1 device pixel ratio 2: Waveform, Spectrogram and Mirror all still draw their own palette at the doubled size",
+   "ok": true,
+   "detail": "{\"scope\":{\"none\":79543,\"other\":20,\"acc\":3501,\"g\":0,\"y\":0,\"r\":0,\"off\":1928},\"spec\":{\"none\":61504,\"other\":2750,\"acc\":0,\"g\":6944,\"y\":5816,\"r\":6990,\"off\":988},\"mirror\":{\"none\":41807,\"other\":0,\"acc\":43185,\"g\":0,\"y\":0,\"r\":0,\"off\":0}}"
+  },
+  {
+   "name": "W1 device pixel ratio 2: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "W2 prerequisite: a local song is really playing: not paused, and currentTime ADVANCED by at least 0.4 s over an 0.8 s wait (a positive delta, not just a non-zero time)",
+   "ok": true,
+   "detail": "{\"paused\":false,\"ended\":false,\"t\":1.112054,\"kind\":\"local\",\"deck\":\"aL\",\"isL\":true,\"otherPaused\":true,\"src\":\"blob:\",\"delta\":0.8031290000000001,\"ok\":true}"
+  },
+  {
+   "name": "W2 LED bars while really playing: lit custom-green segments and unlit segments are on the canvas, no accent pixel (the live pipeline still reaches the unchanged meter)",
+   "ok": true,
+   "detail": "{\"none\":3728,\"other\":150,\"acc\":0,\"g\":2124,\"y\":420,\"r\":60,\"off\":14766}"
+  },
+  {
+   "name": "W2 in LED bars mode only the frequency data is read (time-domain data never)",
+   "ok": true,
+   "detail": "{\"f\":68,\"t\":0}"
+  },
+  {
+   "name": "W2 one graph exists and it is the documented one: exactly one AudioContext, one media source created FOR aL, one analyser (and it is the app's G.an), ten EQ filters, one gain, and exactly the thirteen connections source>EQ x10, EQ>analyser, analyser>gain, gain>destination",
+   "ok": true,
+   "detail": "{\"ctx\":1,\"src\":1,\"an\":1,\"bq\":10,\"gain\":1,\"conn\":13,\"tdata\":0,\"fdata\":68,\"srcEls\":[\"aL\"],\"edges\":[\"MediaElementAudioSourceNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFilterNode\",\"BiquadFilterNode>AnalyserNode\",\"AnalyserNode>GainNode\",\"GainNode>AudioDestinationNode\"],\"anIsG\":true}"
+  },
+  {
+   "name": "W2 Waveform while really playing: the accent trace swings at least 6 px above and below the middle while the song plays, on the unlit centerline, with no green, yellow or red",
+   "ok": true,
+   "detail": "{\"w\":332,\"h\":64,\"cnt\":{\"none\":19695,\"other\":72,\"acc\":1269,\"g\":0,\"y\":0,\"r\":0,\"off\":212},\"box\":{\"acc\":{\"x0\":0,\"x1\":331,\"y0\":22,\"y1\":41},\"g\":{\"x0\":1000000000,\"x1\":-1,\"y0\":1000000000,\"y1\":-1},\"y\":{\"x0\":1000000000,\"x1\":-1,\"y0\":1000000000,\"y1\":-1},\"r\":{\"x0\":1000000000,\"x1\":-1,\"y0\":1000000000,\"y1\":-1},\"off\":{\"x0\":4,\"x1\":328,\"y0\":32,\"y1\":32}}}"
+  },
+  {
+   "name": "W2 Waveform is live, not a still picture: two frames 137 ms apart differ",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "W2 the time-domain data is read only in Waveform mode: it was never read before and now is",
+   "ok": true,
+   "detail": "{\"t\":18}"
+  },
+  {
+   "name": "W2 in Waveform mode ONLY time-domain data is read: over 0.5 s the time-domain count grows and the frequency-data count does not move",
+   "ok": true,
+   "detail": "{\"f0\":70,\"f1\":70,\"t0\":18,\"t1\":48}"
+  },
+  {
+   "name": "W2 leaving Waveform stops the time-domain reads (none in the next 0.5 s) while frequency reads continue",
+   "ok": true,
+   "detail": "{\"tdA\":51,\"tdB\":51}"
+  },
+  {
+   "name": "W2 Spectrogram while really playing: history grows (at least 40 columns, never more than 120) and the canvas holds custom green/yellow/red cells and no accent",
+   "ok": true,
+   "detail": "{\"hl\":49,\"cnt\":{\"none\":18060,\"other\":139,\"acc\":0,\"g\":1088,\"y\":1046,\"r\":583,\"off\":332}}"
+  },
+  {
+   "name": "W2 Spectrogram scrolls: two frames 400 ms apart differ in at least 1% of the pixels",
+   "ok": true,
+   "detail": "0.1841"
+  },
+  {
+   "name": "W2 Spectrogram history is capped at 120 columns after enough playing time",
+   "ok": true,
+   "detail": "{\"hl\":74,\"hl2\":120}"
+  },
+  {
+   "name": "W2 Mirror while really playing: a substantial accent shape is on the canvas with no green, yellow or red",
+   "ok": true,
+   "detail": "{\"none\":17480,\"other\":0,\"acc\":3768,\"g\":0,\"y\":0,\"r\":0,\"off\":0}"
+  },
+  {
+   "name": "W2 Mirror is symmetric about the middle: in a live frame at most 3% of the pixel pairs (row y and its mirror row) differ in opacity by more than 20",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "W2 Off while really playing: the canvas is completely transparent, no meter frame runs in 0.8 s, and the song keeps playing (currentTime advanced)",
+   "ok": true,
+   "detail": "{\"none\":21248,\"frames\":0,\"dt\":0.7006570000000014}"
+  },
+  {
+   "name": "W2 Off analyses nothing: no frequency-data or time-domain read at all from the very instant Off was chosen (snapshot taken in the same task as the click, so the frame already pending then is included) through the following 2+ s (about 2.4 s)",
+   "ok": true,
+   "detail": "{\"atOff\":{\"f\":360,\"t\":51},\"atEnd\":{\"f\":360,\"t\":51}}"
+  },
+  {
+   "name": "W2 leaving Off while playing brings the picture back within 4 s: the accent trace is drawn AND the loop really restarted (at least 5 new meterFrames and at least 5 new time-domain reads, so a single static repaint at the click is not enough)",
+   "ok": true,
+   "detail": "{\"cnt\":{\"none\":18758,\"other\":52,\"acc\":2188,\"g\":0,\"y\":0,\"r\":0,\"off\":250},\"bk0\":{\"td\":51,\"fr\":0},\"n\":{\"td\":60,\"fr\":9}}"
+  },
+  {
+   "name": "W2 after every mode has been chosen while playing (LED bars, Waveform, Spectrogram, Mirror, Off, Waveform again) there is still exactly one graph: one AudioContext, one media source for aL, one analyser (the app's), ten EQ filters, one gain, the same thirteen connections",
+   "ok": true,
+   "detail": "{\"ctx\":1,\"src\":1,\"an\":1,\"bq\":10,\"gain\":1,\"conn\":13,\"tdata\":60,\"fdata\":360,\"srcEls\":[\"aL\"],\"edges\":[\"MediaElementAudioSourceNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFilterNode\",\"BiquadFilterNode>AnalyserNode\",\"AnalyserNode>GainNode\",\"GainNode>AudioDestinationNode\"],\"anIsG\":true}"
+  },
+  {
+   "name": "W2: no page errors or console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "W3 the browser's own accessibility tree exposes one group named \"Visualizer\" holding exactly five radios, each with the accessible name of its visible label (LED bars, Waveform, Spectrogram, Mirror, Off)",
+   "ok": true,
+   "detail": "{\"grp\":1,\"allRadios\":5,\"roles\":{\"leds\":1,\"scope\":1,\"spec\":1,\"mirror\":1,\"off\":1}}"
+  },
+  {
+   "name": "W3 the checked state is exposed to assistive technology: LED bars is the checked radio",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "W3 the group legend \"Visualizer\" is really VISIBLE on screen (WIP3: the accessibility-tree check alone does not notice a hidden legend): the text is Visualizer, the hidden attribute is off, display is not none, visibility is visible and the box is not empty",
+   "ok": true,
+   "detail": "{\"text\":\"Visualizer\",\"hiddenAttr\":false,\"disp\":\"block\",\"vis\":\"visible\",\"w\":71.8,\"h\":15.9,\"fs\":\"11px\"}"
+  },
+  {
+   "name": "W3 prerequisite: a local song is really playing so a stray global shortcut would be visible (currentTime advanced, volume 55%)",
+   "ok": true,
+   "detail": "{\"paused\":false,\"ended\":false,\"t\":1.118056,\"kind\":\"local\",\"deck\":\"aL\",\"isL\":true,\"otherPaused\":true,\"src\":\"blob:\",\"delta\":0.8030599999999999,\"ok\":true}"
+  },
+  {
+   "name": "W3 the arrow keys move and select inside the group (Right/Down next, Left/Up previous): six presses give scope, spec, mirror, spec, scope, leds, and each choice is applied to the canvas mode and stored (LED bars removes the key)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "W3 those arrow presses did not trigger the global shortcuts: measured at EACH of the six presses separately (WIP4: so opposing keys cannot cancel each other) playback advanced by about the elapsed time (no 5 s seek in either direction: within 1 s), the volume did not change at that press (and was 55% at the start), it stayed not muted and still playing",
+   "ok": true,
+   "detail": "[{\"k\":\"ArrowRight\",\"dtPlay\":0.128,\"dtWall\":0.128,\"volBefore\":0.55,\"volAfter\":0.55,\"muted\":false,\"paused\":false},{\"k\":\"ArrowDown\",\"dtPlay\":0.135,\"dtWall\":0.13,\"volBefore\":0.55,\"volAfter\":0.55,\"muted\":false,\"paused\":false},{\"k\":\"ArrowRight\",\"dtPlay\":0.123,\"dtWall\":0.125,\"volBefore\":0.55,\"volAfter\":0.55,\"muted\":false,\"paused\":false},{\"k\":\"ArrowLeft\",\"dtPlay\":0.116,\"dtWall\":0.124,\"volBefore\":0.55,\"volAfter\":0.55,\"muted\":false,\"paused\":false},{\"k\":\"ArrowUp\",\"dtPlay\":0.124,\"dtWall\":0.125,\"volBefore\":0.55,\"volAfter\":0.55,\"muted\":false,\"paused\":false},{\"k\":\"ArrowLeft\",\"dtPlay\":0.124,\"dtWall\":0.126,\"volBefore\":0.55,\"volAfter\":0.55,\"muted\":false,\"paused\":false}]"
+  },
+  {
+   "name": "W3 letter shortcuts typed while a radio has focus (q, m, s) do nothing: the panel stays open, not muted, shuffle unchanged",
+   "ok": true,
+   "detail": "{\"np\":true,\"muted\":false,\"shuffle\":false}"
+  },
+  {
+   "name": "W3 keyboard focus shows a visible ring: the focused radio matches :focus-visible and its label pill has a 2px solid outline in the accent-text color",
+   "ok": true,
+   "detail": "{\"name\":\"viz\",\"value\":\"spec\",\"fv\":true,\"style\":\"solid\",\"width\":\"2px\",\"color\":\"rgb(138, 86, 0)\",\"acc\":\"#8a5600\",\"panelReopenedAfterShortcutCheck\":false}"
+  },
+  {
+   "name": "W3 the group is ONE tab stop: Tab leaves it (focus is no longer inside the selector) and Shift+Tab returns to the checked radio",
+   "ok": true,
+   "detail": "{\"out\":{\"inViz\":false,\"tag\":\"BUTTON\"},\"back\":{\"ok\":true,\"v\":\"spec\"}}"
+  },
+  {
+   "name": "W3 each choice has visible text and a touch/pointer target of at least 24 x 24 CSS px",
+   "ok": true,
+   "detail": "[[\"leds\",75,29],[\"scope\",83,29],[\"spec\",98,29],[\"mirror\",59,29],[\"off\",42,29]]"
+  },
+  {
+   "name": "W3 label text contrast is at least 4.5:1 for every choice (checked and unchecked) in the light theme and in the dark theme",
+   "ok": true,
+   "detail": "{\"light\":[{\"v\":\"leds\",\"c\":false,\"r\":17.46},{\"v\":\"scope\",\"c\":false,\"r\":17.46},{\"v\":\"spec\",\"c\":true,\"r\":15.27},{\"v\":\"mirror\",\"c\":false,\"r\":17.46},{\"v\":\"off\",\"c\":false,\"r\":17.46}],\"dark\":[{\"v\":\"leds\",\"c\":false,\"r\":13.62},{\"v\":\"scope\",\"c\":false,\"r\":13.62},{\"v\":\"spec\",\"c\":true,\"r\":16.08},{\"v\":\"mirror\",\"c\":false,\"r\":13.62},{\"v\":\"off\",\"c\":false,\"r\":13.62}]}"
+  },
+  {
+   "name": "W3 the checked choice is not shown by color alone: its pill is inverted (different background than the unchecked ones), and the real input stays focusable (opacity 0, not display:none)",
+   "ok": true,
+   "detail": "[[\"leds\",\"rgb(255, 255, 255)\",\"0\"],[\"scope\",\"rgb(255, 255, 255)\",\"0\"],[\"spec\",\"rgb(21, 26, 34)\",\"0\"],[\"mirror\",\"rgb(255, 255, 255)\",\"0\"],[\"off\",\"rgb(255, 255, 255)\",\"0\"]]"
+  },
+  {
+   "name": "W3 the radios are really focusable controls: ALL FIVE are not display:none, not hidden, not disabled, have a tabindex that is not negative, and really take keyboard focus when focus() is called (WIP3: this used to look at the first radio only)",
+   "ok": true,
+   "detail": "[{\"v\":\"leds\",\"disp\":\"block\",\"vis\":\"visible\",\"tab\":0,\"dis\":false,\"focused\":true},{\"v\":\"scope\",\"disp\":\"block\",\"vis\":\"visible\",\"tab\":0,\"dis\":false,\"focused\":true},{\"v\":\"spec\",\"disp\":\"block\",\"vis\":\"visible\",\"tab\":0,\"dis\":false,\"focused\":true},{\"v\":\"mirror\",\"disp\":\"block\",\"vis\":\"visible\",\"tab\":0,\"dis\":false,\"focused\":true},{\"v\":\"off\",\"disp\":\"block\",\"vis\":\"visible\",\"tab\":0,\"dis\":false,\"focused\":true}]"
+  },
+  {
+   "name": "W3 desktop: no page errors or console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "W3 reduced motion requested: the selector has no meaningful transition (at most 1 ms) and the default mode is still LED bars (no default change is made for this setting)",
+   "ok": true,
+   "detail": "{\"rm\":true,\"vzMode\":\"leds\",\"vzState\":\"default\",\"td\":0.00001,\"mode\":\"leds\"}"
+  },
+  {
+   "name": "W3 reduced motion requested: choosing Waveform still works and draws (the canvas is not a CSS animation; \"Off\" is the person's switch)",
+   "ok": true,
+   "detail": "{\"none\":19917,\"other\":328,\"acc\":1003}"
+  },
+  {
+   "name": "W3 reduced motion requested: Off clears the canvas",
+   "ok": true,
+   "detail": "{\"none\":21248,\"other\":0,\"acc\":0}"
+  },
+  {
+   "name": "W3 reduced motion: no page errors or console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "W3 at 390 px wide the whole selector is on screen: all five choices inside the viewport, wrapping onto more lines, no horizontal scrolling of the page or the panel",
+   "ok": true,
+   "detail": "{\"rs\":[{\"l\":39,\"r\":114.34375,\"t\":472.234375,\"b\":501.625},{\"l\":120.34375,\"r\":203.015625,\"t\":472.234375,\"b\":501.625},{\"l\":209.015625,\"r\":307.40625,\"t\":472.234375,\"b\":501.625},{\"l\":39,\"r\":98.078125,\"t\":507.625,\"b\":537.015625},{\"l\":104.078125,\"r\":145.90625,\"t\":507.625,\"b\":537.015625}],\"vw\":390,\"vh\":800,\"docW\":390,\"npSW\":371,\"npCW\":371,\"vzL\":39,\"vzR\":370,\"vzB\":557.3125}"
+  },
+  {
+   "name": "W3 at 390 px wide a tap on a choice selects it",
+   "ok": true,
+   "detail": "{\"checked\":\"spec\",\"dv\":\"spec\"}"
+  },
+  {
+   "name": "W3 narrow: no page errors or console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "W4 choosing each of the five modes through the UI (LED bars last, since choosing the already-checked default is not a change) stores exactly the mode id under ps-viz (LED bars, the default, REMOVES the key instead), writes nothing else, applies the mode to the radios and canvas, and says \"<name> visualizer. Saved in this browser.\"",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "W4 choices: no page errors or console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "W4 a saved mode survives a reload for Waveform, Spectrogram, Mirror and Off: after reload the radio, the canvas mode and the actual idle picture are that mode's, the stored value is unchanged, no message is shown and the page wrote nothing to ps-viz while loading",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "W4 after choosing LED bars again, a reload shows LED bars and no stored key",
+   "ok": true,
+   "detail": "{\"st\":{\"checked\":\"leds\",\"dv\":\"leds\"},\"id\":\"ok\"}"
+  },
+  {
+   "name": "W4 reload: no page errors or console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "W4 prerequisite: the independent strict reader accepts exactly the five mode ids and none of the invalid values below",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "W4 each of 17 invalid or stale stored values (other case, padded, quoted, JSON, empty, \"null\", \"__proto__\", control characters, 10,000 characters, ...) is ignored: LED bars is used and drawn, the stored value is NOT rewritten or removed by loading, the message says it could not be read, and there are no page errors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "W4 a stored \"leds\" is valid (the reader accepts the id): LED bars, no message, the key is left as it is and not rewritten",
+   "ok": true,
+   "detail": "{\"st\":{\"checked\":\"leds\",\"dv\":\"leds\"},\"tx\":{\"state\":\"Nothing playing.\",\"msg\":\"\"},\"ls\":\"leds\",\"wr\":0}"
+  },
+  {
+   "name": "W4 choosing a mode replaces an invalid stored value (Mirror overwrites \"Scope\") and the message becomes the saved confirmation",
+   "ok": true,
+   "detail": "{\"ls\":\"mirror\",\"tx\":{\"state\":\"Nothing playing.\",\"msg\":\"Mirror visualizer. Saved in this browser.\"}}"
+  },
+  {
+   "name": "W4 choosing LED bars removes an invalid stored value",
+   "ok": true,
+   "detail": "{\"tx\":{\"state\":\"Nothing playing.\",\"msg\":\"LED bars visualizer. Saved in this browser.\"}}"
+  },
+  {
+   "name": "W4 storage entirely denied (every read, write and removal throws): the page starts with LED bars, tries to read the key, and after choosing Waveform it IS applied for this visit (radio, canvas mode and the real Waveform picture) while the message says \"For this visit only: this browser would not keep the setting.\" and never \"Saved in this browser\"; the write was attempted; no page errors",
+   "ok": true,
+   "detail": "{\"st0\":{\"checked\":\"leds\",\"dv\":\"leds\"},\"tr0\":1,\"st\":{\"checked\":\"scope\",\"dv\":\"scope\"},\"id\":\"ok\",\"msg\":\"For this visit only: this browser would not keep the setting.\",\"att\":[[\"set\",\"ps-viz\",\"scope\"]],\"errs\":[]}"
+  },
+  {
+   "name": "W4 writes throw a quota error: the page starts with LED bars, tries to read the key, and after choosing Waveform it IS applied for this visit (radio, canvas mode and the real Waveform picture) while the message says \"For this visit only: this browser would not keep the setting.\" and never \"Saved in this browser\"; the write was attempted; no page errors",
+   "ok": true,
+   "detail": "{\"st0\":{\"checked\":\"leds\",\"dv\":\"leds\"},\"tr0\":1,\"st\":{\"checked\":\"scope\",\"dv\":\"scope\"},\"id\":\"ok\",\"msg\":\"For this visit only: this browser would not keep the setting.\",\"att\":[[\"set\",\"ps-viz\",\"scope\"]],\"errs\":[]}"
+  },
+  {
+   "name": "W4 writes are silently dropped: the page starts with LED bars, tries to read the key, and after choosing Waveform it IS applied for this visit (radio, canvas mode and the real Waveform picture) while the message says \"For this visit only: this browser would not keep the setting.\" and never \"Saved in this browser\"; the write was attempted; no page errors",
+   "ok": true,
+   "detail": "{\"st0\":{\"checked\":\"leds\",\"dv\":\"leds\"},\"tr0\":1,\"st\":{\"checked\":\"scope\",\"dv\":\"scope\"},\"id\":\"ok\",\"msg\":\"For this visit only: this browser would not keep the setting.\",\"att\":[[\"set\",\"ps-viz\",\"scope\"]],\"errs\":[]}"
+  },
+  {
+   "name": "W4 reads back a different value: the page starts with LED bars, tries to read the key, and after choosing Waveform it IS applied for this visit (radio, canvas mode and the real Waveform picture) while the message says \"For this visit only: this browser would not keep the setting.\" and never \"Saved in this browser\"; the write was attempted; no page errors",
+   "ok": true,
+   "detail": "{\"st0\":{\"checked\":\"leds\",\"dv\":\"leds\"},\"tr0\":1,\"st\":{\"checked\":\"scope\",\"dv\":\"scope\"},\"id\":\"ok\",\"msg\":\"For this visit only: this browser would not keep the setting.\",\"att\":[[\"set\",\"ps-viz\",\"scope\"]],\"errs\":[]}"
+  },
+  {
+   "name": "W4 reads are blocked but writes work: the page starts with LED bars, tries to read the key, and after choosing Waveform it IS applied for this visit (radio, canvas mode and the real Waveform picture) while the message says \"For this visit only: this browser would not keep the setting.\" and never \"Saved in this browser\"; the write was attempted; no page errors",
+   "ok": true,
+   "detail": "{\"st0\":{\"checked\":\"leds\",\"dv\":\"leds\"},\"tr0\":1,\"st\":{\"checked\":\"scope\",\"dv\":\"scope\"},\"id\":\"ok\",\"msg\":\"For this visit only: this browser would not keep the setting.\",\"att\":[[\"set\",\"ps-viz\",\"scope\"]],\"errs\":[]}"
+  },
+  {
+   "name": "W4 the theme and the visualizer are independent keys: after switching to dark and choosing Waveform, storage holds exactly ps-theme=dark and ps-viz=scope",
+   "ok": true,
+   "detail": "{\"ps-theme\":\"dark\",\"ps-viz\":\"scope\"}"
+  },
+  {
+   "name": "W4 choosing modes never writes or removes ps-colors or ps-theme (the only keys written are ps-viz)",
+   "ok": true,
+   "detail": "[\"ps-viz\",\"ps-viz\"]"
+  },
+  {
+   "name": "W4 resetting all colors and switching the theme leave ps-viz exactly as it was (spec) and never touch it",
+   "ok": true,
+   "detail": "{\"ls\":{\"ps-theme\":\"light\",\"ps-viz\":\"spec\"},\"w2\":[\"ps-colors\",\"ps-theme\"]}"
+  },
+  {
+   "name": "W4 choosing LED bars removes only ps-viz: the theme key remains",
+   "ok": true,
+   "detail": "{\"ps-theme\":\"light\"}"
+  },
+  {
+   "name": "W4 independence: no page errors or console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "W5 nothing playing: each mode shows its idle picture (flat line, empty history with a baseline, unlit LEDs, or nothing for Off) and the state line says \"Nothing playing.\" (\"Off: nothing is drawn or analysed.\" for Off)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "W5 nothing playing: no animation loop keeps running (no frame in 0.9 s)",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "W5 idle: no page errors or console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "W5 prerequisite: the LOCAL deck (aL) is really playing a local song before pausing (kind local, deck aL, blob source, currentTime advanced)",
+   "ok": true,
+   "detail": "{\"paused\":false,\"ended\":false,\"t\":1.12,\"kind\":\"local\",\"deck\":\"aL\",\"isL\":true,\"otherPaused\":true,\"src\":\"blob:\",\"delta\":0.8031000000000001,\"ok\":true}"
+  },
+  {
+   "name": "W5 Waveform while playing swings away from the middle (prerequisite of the pause check)",
+   "ok": true,
+   "detail": "{\"x0\":0,\"x1\":331,\"y0\":22,\"y1\":41}"
+  },
+  {
+   "name": "W5 pausing a local song settles Waveform: the trace flattens to the middle rows, the state line says \"Paused.\", the loop stops by itself (no frame in 0.7 s)",
+   "ok": true,
+   "detail": "{\"pz\":{\"paused\":true},\"state\":\"Paused.\",\"box\":{\"x0\":0,\"x1\":331,\"y0\":31,\"y1\":32},\"frames\":0}"
+  },
+  {
+   "name": "W5 pausing Spectrogram freezes it: history length and the picture no longer change and the loop has stopped",
+   "ok": true,
+   "detail": "{\"h1\":90,\"h2\":90,\"same\":true,\"frames\":0}"
+  },
+  {
+   "name": "W5 pausing Mirror settles it to the flat outline in the middle rows",
+   "ok": true,
+   "detail": "{\"x0\":0,\"x1\":331,\"y0\":31,\"y1\":32}"
+  },
+  {
+   "name": "W5 pausing LED bars leaves every LED unlit (the unchanged Phase 1-6 behavior)",
+   "ok": true,
+   "detail": "{\"none\":3728,\"other\":160,\"acc\":0,\"g\":0,\"y\":0,\"r\":0,\"off\":17360}"
+  },
+  {
+   "name": "W5 pressing play again resumes: the state line says \"Reacting to the music.\" and the loop runs again",
+   "ok": true,
+   "detail": "{\"ok\":true,\"t\":{\"state\":\"Reacting to the music.\",\"msg\":\"LED bars visualizer. Saved in this browser.\"},\"f\":24}"
+  },
+  {
+   "name": "W5 paused: no page errors or console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "W5 prerequisite: a STREAMED song is really playing on the second deck (aW, kind web, currentTime advanced, the local deck idle)",
+   "ok": true,
+   "detail": "{\"paused\":false,\"t\":1.225692,\"isW\":true,\"deck\":\"aW\",\"kind\":\"web\",\"lPaused\":true,\"delta\":0.902768}"
+  },
+  {
+   "name": "W5 streamed audio: in every mode the canvas stays at its idle picture (no fake motion, two frames 0.6 s apart identical) and the state line says streamed audio can't be analysed here",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "W5 streamed audio: the loop is not kept running over zeros (no frame in 0.7 s) and no audio graph was built or read (no context, no source, no analyser data)",
+   "ok": true,
+   "detail": "{\"frames\":0,\"au\":{\"ctx\":0,\"src\":0,\"an\":0,\"bq\":0,\"gain\":0,\"conn\":0,\"tdata\":0,\"fdata\":0,\"srcEls\":[],\"edges\":[],\"anIsG\":null}}"
+  },
+  {
+   "name": "W5 streamed audio keeps playing while the visualizer stays still",
+   "ok": true,
+   "detail": "{\"moving\":9.396999,\"moving2\":9.999602}"
+  },
+  {
+   "name": "W5 after the streamed song, a local song makes the visualizer react again (state \"Reacting to the music.\", Waveform swings) and the one graph is created exactly once",
+   "ok": true,
+   "detail": "{\"ok\":true,\"o\":{\"isL\":true,\"paused\":false,\"t\":0.6271},\"tx\":{\"state\":\"Reacting to the music.\",\"msg\":\"Waveform visualizer. Saved in this browser.\"}}"
+  },
+  {
+   "name": "W5 a STREAMED song played AFTER a local song has built the audio graph is still not analysed: the streamed song really plays on aW with the local deck idle, the one graph exists, then (after the picture settles) no frequency or time-domain read, no animation frame in 0.7 s, the state line says streamed audio cannot be analysed here, and the picture is the flat idle line",
+   "ok": true,
+   "detail": "{\"sw\":{\"ok\":true,\"o\":{\"isW\":true,\"paused\":false,\"t\":0.37868,\"lPaused\":true}},\"sa0\":{\"ctx\":1,\"an\":1,\"f\":0,\"t\":39},\"sa1\":{\"f\":0,\"t\":39},\"frames\":0,\"state\":\"Streamed audio can’t be analysed here, so the visualizer stays still.\",\"acc\":{\"x0\":0,\"x1\":331,\"y0\":31,\"y1\":32}}"
+  },
+  {
+   "name": "W5 streamed: no page errors or console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "W5 prerequisite: with Web Audio unavailable the local song still really plays on aL (playback is unaffected)",
+   "ok": true,
+   "detail": "{\"paused\":false,\"ended\":false,\"t\":1.121325,\"kind\":\"local\",\"deck\":\"aL\",\"isL\":true,\"otherPaused\":true,\"src\":\"blob:\",\"delta\":0.802924,\"ok\":true}"
+  },
+  {
+   "name": "W5 no Web Audio: no audio graph exists (G is null), every mode stays at its idle picture, still, with the state line \"This browser can't analyse audio, so the visualizer stays still.\"",
+   "ok": true,
+   "detail": "{\"g\":{\"G\":true,\"ctor\":\"undefined\"},\"badE\":[]}"
+  },
+  {
+   "name": "W5 no Web Audio: the loop is not kept running and the song keeps playing",
+   "ok": true,
+   "detail": "{\"frames\":0,\"dt\":0.6023680000000002}"
+  },
+  {
+   "name": "W5 no audio: no page errors or console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "W6 prerequisite: the LOCAL deck (aL) is really playing the local song at 1.5x speed before any visualizer action",
+   "ok": true,
+   "detail": "{\"paused\":false,\"ended\":false,\"t\":1.518738,\"kind\":\"local\",\"deck\":\"aL\",\"isL\":true,\"otherPaused\":true,\"src\":\"blob:\",\"delta\":1.203978,\"ok\":true}"
+  },
+  {
+   "name": "W6 through 2 full cycles of all five modes, two resizes (900 and 390 px wide, then back), two theme switches, a custom accent and its reset, an OS dark/light change, reduced-motion on/off, closing and reopening the panel and 25 rapid mode clicks: at most ONE meterFrame was ever pending, no two frames ran in the same animation frame, and the frame rate stayed at most 70 per second",
+   "ok": true,
+   "detail": "{\"maxPending\":1,\"capped\":0,\"dups\":0,\"frames\":546,\"secs\":12.5}"
+  },
+  {
+   "name": "W6 the song was never interrupted: currentTime never went backwards at 20+ samples, advanced by about elapsed x 1.5, and the loop A-B (1 s - 85 s) did not fire",
+   "ok": true,
+   "detail": "{\"n\":21,\"mono\":true,\"dT\":18.8,\"expect\":18.81}"
+  },
+  {
+   "name": "W6 playback state is unchanged by all of that: still playing on aL with the same source, speed 1.5, pitch setting, EQ gains (audio nodes and stored), A-B loop, volume (and gain node), queue and index, same song, no extra play() call, no new load; the same graph objects",
+   "ok": true,
+   "detail": "{\"diff\":[],\"i0\":{\"paused\":false,\"ended\":false,\"isL\":true,\"src\":\"blob:http://localhost:8795/c4c75f4b-606d-4a44-9dcb-b64e61f63e09\",\"rate\":1.5,\"sRate\":1.5,\"pres\":false,\"pitch\":false,\"eq\":[6,5,4,2,0,0,0,0,0,0],\"sEq\":[6,5,4,2,0,0,0,0,0,0],\"ab\":\"{\\\"a\\\":1,\\\"b\\\":85}\",\"vol\":0.55,\"gvol\":0.3842,\"muted\":false,\"queue\":[\"c3540946-d71f-4d2b-a79c-c626d3b9fc96\"],\"qi\":0,\"cur\":\"c3540946-d71f-4d2b-a79c-c626d3b9fc96\",\"plays\":1,\"ls\":1,\"nPlays\":0,\"counted\":false,\"sameG\":true,\"sameAn\":true,\"ctxState\":\"running\",\"aW\":true},\"i1\":{\"paused\":false,\"ended\":false,\"isL\":true,\"src\":\"blob:http://localhost:8795/c4c75f4b-606d-4a44-9dcb-b64e61f63e09\",\"rate\":1.5,\"sRate\":1.5,\"pres\":false,\"pitch\":false,\"eq\":[6,5,4,2,0,0,0,0,0,0],\"sEq\":[6,5,4,2,0,0,0,0,0,0],\"ab\":\"{\\\"a\\\":1,\\\"b\\\":85}\",\"vol\":0.55,\"gvol\":0.3842,\"muted\":false,\"queue\":[\"c3540946-d71f-4d2b-a79c-c626d3b9fc96\"],\"qi\":0,\"cur\":\"c3540946-d71f-4d2b-a79c-c626d3b9fc96\",\"plays\":"
+  },
+  {
+   "name": "W6 play-count statistics are untouched by the visualizer: the song's play count changed only by the one normal count at 10 s (exactly +1 if it was counted during the run, else 0)",
+   "ok": true,
+   "detail": "{\"dPlays\":1,\"c0\":false,\"c1\":true}"
+  },
+  {
+   "name": "W6 no second graph or connection was ever made: the context, media source, analyser, filter, gain and connection counts and the exact edge list are the same before and after (one source created for aL), and the analyser is still the app's",
+   "ok": true,
+   "detail": "{\"a0\":{\"ctx\":1,\"src\":1,\"an\":1,\"bq\":10,\"gain\":1,\"conn\":13,\"tdata\":0,\"fdata\":62,\"srcEls\":[\"aL\"],\"edges\":[\"MediaElementAudioSourceNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFilterNode\",\"BiquadFilterNode>AnalyserNode\",\"AnalyserNode>GainNode\",\"GainNode>AudioDestinationNode\"],\"anIsG\":true},\"a1\":{\"ctx\":1,\"src\":1,\"an\":1,\"bq\":10,\"gain\":1,\"conn\":13,\"tdata\":116,\"fdata\":486,\"srcEls\":[\"aL\"],\"edges\":[\"MediaElementAudioSourceNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFilterNode\",\"BiquadFilterNode>BiquadFil"
+  },
+  {
+   "name": "W6 every scheduled meterFrame ran: over the whole action window the number scheduled and the number executed are BOTH positive (the loop really ran, not zero of each) and differ by at most 1 (the one that may be pending at either end)",
+   "ok": true,
+   "detail": "{\"sched\":546,\"ran\":546,\"secs\":12.5}"
+  },
+  {
+   "name": "W6 while the song really plays, every non-Off mode dwell (350 ms, both cycles) runs frames and makes REAL analyser reads of the right kind only (Waveform: time-domain reads only; LED bars, Spectrogram, Mirror: frequency reads only), Off makes none, and the whole window shows positive increases of both counters",
+   "ok": true,
+   "detail": "{\"dwell\":[{\"r\":0,\"m\":\"leds\",\"frames\":21,\"fd\":21,\"td\":0},{\"r\":0,\"m\":\"scope\",\"frames\":21,\"fd\":0,\"td\":21},{\"r\":0,\"m\":\"spec\",\"frames\":21,\"fd\":22,\"td\":0},{\"r\":0,\"m\":\"mirror\",\"frames\":21,\"fd\":21,\"td\":0},{\"r\":0,\"m\":\"off\",\"frames\":0,\"fd\":0,\"td\":0},{\"r\":1,\"m\":\"leds\",\"frames\":21,\"fd\":21,\"td\":0},{\"r\":1,\"m\":\"scope\",\"frames\":22,\"fd\":0,\"td\":22},{\"r\":1,\"m\":\"spec\",\"frames\":22,\"fd\":22,\"td\":0},{\"r\":1,\"m\":\"mirror\",\"frames\":22,\"fd\":22,\"td\":0},{\"r\":1,\"m\":\"off\",\"frames\":0,\"fd\":0,\"td\":0}],\"totFd\":424,\"totTd\":116}"
+  },
+  {
+   "name": "W6 Off while playing: no frame, no analyser read (counters snapshotted in the same task as the click that chose Off, so the frame already pending then is included), the song keeps playing",
+   "ok": true,
+   "detail": "{\"frames\":0,\"atClick\":{\"f\":486,\"t\":116},\"f\":[486,486],\"t\":[116,116],\"dt\":0.891921}"
+  },
+  {
+   "name": "W6 back to LED bars while still playing: the lit LEDs return AND the loop really restarted in this specific Off-to-LED transition (at least 5 new meterFrames and at least 5 new frequency-data reads and no time-domain read since the click, counters snapshotted in the same task as the click, the local song still advancing, so a single static repaint is not enough)",
+   "ok": true,
+   "detail": "{\"cnt\":{\"none\":3728,\"other\":17516,\"acc\":0,\"g\":2,\"y\":2,\"r\":0,\"off\":0},\"bkL\":{\"fr\":0,\"fd\":486,\"td\":116,\"t\":23.747863,\"w\":19026.899999999994},\"n\":{\"fr\":11,\"fd\":497,\"td\":116,\"t\":24.032821,\"w\":19214.800000000017,\"paused\":false,\"ended\":false,\"isL\":true,\"mode\":\"leds\"},\"d\":{\"frames\":11,\"fd\":11,\"td\":0,\"dPlay\":0.285,\"dWall\":0.188}}"
+  },
+  {
+   "name": "W6 pausing and resuming and (re)starting playback in a visualizer mode never starts a second loop",
+   "ok": true,
+   "detail": "{\"max\":1,\"dups\":0,\"n\":153}"
+  },
+  {
+   "name": "W6: no page errors or console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "W7 the backup boundary is unchanged: BACKUP.lsAllow is exactly [\"ps-theme\"]; IndexedDB \"plainsong\" is still version 1 with stores blobs, kv, playlists, tracks",
+   "ok": true,
+   "detail": "{\"dbs\":[[\"plainsong\",1]],\"stores\":[\"blobs\",\"kv\",\"playlists\",\"tracks\"],\"v\":1,\"allow\":[\"ps-theme\"]}"
+  },
+  {
+   "name": "W7 a backup made while Waveform is chosen and custom colors are set carries neither: no \"ps-viz\" or \"ps-colors\" and none of the custom values anywhere in the ZIP, and its browser-storage section is exactly {\"ps-theme\":\"dark\"}",
+   "ok": true,
+   "detail": "{\"seckeys\":[],\"names\":[\"manifest.json\",\"data/tracks.json\",\"data/playlists.json\",\"data/kv.json\",\"data/localstorage.json\",\"blobs/000001.bin\",\"blobs/000002.bin\",\"blobs/000003.bin\"],\"hits\":{},\"ls\":{\"ps-theme\":\"dark\"},\"excluded\":{\"kv\":[\"secret:lastfm\",\"secret:listenbrainz\"],\"localStorage\":\"only these keys are exported: ps-theme\",\"credentials\":\"integration credentials are never exported by default\"}}"
+  },
+  {
+   "name": "W7 credentials stay out of the backup: with a Last.fm secret and a ListenBrainz user token saved in this browser, neither value appears anywhere in the ZIP, no file except manifest.json names a \"secret:\" key, and the manifest lists them only as excluded keys",
+   "ok": true,
+   "detail": "{\"seckeys\":[],\"hits\":{}}"
+  },
+  {
+   "name": "W7 the export dialog text does not mention the visualizer",
+   "ok": true,
+   "detail": "Backup downloaded\n\n3 songs, 0 playlists, 1.6 MB. Your browser chooses where it goes, usually the Downloads folder. Keep a copy somewhere outside this browser. “Restore from backup…” can read this file"
+  },
+  {
+   "name": "W7 restoring that backup completes (\"Library restored\"), the THEME becomes the backup's (dark), and the browser-local visualizer choice (Mirror) and colors are exactly as the person had them: the restore never wrote, removed or re-read them (no ps-viz or ps-colors write or removal during the restore)",
+   "ok": true,
+   "detail": "{\"ls1\":{\"ps-colors\":\"{\\\"v\\\":1,\\\"accent\\\":\\\"#ff00ff\\\",\\\"off\\\":\\\"#102030\\\"}\",\"ps-theme\":\"dark\",\"ps-viz\":\"mirror\"},\"wr\":[\"ps-theme\"],\"text\":\"Library restored\\n\\n3 songs, 0 playlists and 3 audio files (1.6 MB) are now in this browser. Nothing is playing; press pla\"}"
+  },
+  {
+   "name": "W7 after the restore this browser's own saved credentials are exactly as they were (a restore neither imports nor removes them)",
+   "ok": true,
+   "detail": "{\"a\":\"PS7-SENTINEL-LASTFM-SECRET-5d41\",\"b\":\"PS7-SENTINEL-LISTENBRAINZ-USERTOKEN-8f3a\"}"
+  },
+  {
+   "name": "W7 after the restore the radios and the canvas still show Mirror",
+   "ok": true,
+   "detail": "{\"checked\":\"mirror\",\"dv\":\"mirror\"}"
+  },
+  {
+   "name": "W7 the independent generator wrote the hostile and control archives (exit 0; all 11 expected hostile ids present as REFUSE with their files, exactly 1 accept control, 12 cases)",
+   "ok": true,
+   "detail": "exit 0 wrote 12 archives (11 REFUSE, 1 ACCEPT) "
+  },
+  {
+   "name": "W7 prerequisite for the hostile checks: a non-empty paused state exists (queue holding the whole library of at least 3 songs, second song current, paused after real playback, position > 0, no restore/backup busy flag, DB not locked) and the browser-local state to protect (ps-viz=mirror, ps-theme=dark) really exists",
+   "ok": true,
+   "detail": "{\"m0\":{\"n\":3,\"lib\":3,\"qi\":1,\"cur\":true,\"paused\":true,\"pos\":1.271293,\"busy\":false},\"seed\":true}"
+  },
+  {
+   "name": "W7 hostile bad-psviz-with-theme: the backup with that ps-viz variant is refused by the browser-storage allow-list and NOTHING changed (IndexedDB stores, localStorage incl. ps-viz and ps-theme, mode, inline style, theme, zero IndexedDB writes, and the in-memory queue / current track / index / paused position and source / view / restore flags / DB lock)",
+   "ok": true,
+   "detail": "{\"refused\":true,\"text\":\"This backup can’t be restored\\n\\nThe file carries a browser-storage key Plainsong doesn’t restore, so it won’t be read. Nothing was changed.\\n\\n\",\"changed\":[]}"
+  },
+  {
+   "name": "W7 hostile bad-psviz-only: the backup with that ps-viz variant is refused by the browser-storage allow-list and NOTHING changed (IndexedDB stores, localStorage incl. ps-viz and ps-theme, mode, inline style, theme, zero IndexedDB writes, and the in-memory queue / current track / index / paused position and source / view / restore flags / DB lock)",
+   "ok": true,
+   "detail": "{\"refused\":true,\"text\":\"This backup can’t be restored\\n\\nThe file carries a browser-storage key Plainsong doesn’t restore, so it won’t be read. Nothing was changed.\\n\\n\",\"changed\":[]}"
+  },
+  {
+   "name": "W7 hostile bad-psviz-default-mode: the backup with that ps-viz variant is refused by the browser-storage allow-list and NOTHING changed (IndexedDB stores, localStorage incl. ps-viz and ps-theme, mode, inline style, theme, zero IndexedDB writes, and the in-memory queue / current track / index / paused position and source / view / restore flags / DB lock)",
+   "ok": true,
+   "detail": "{\"refused\":true,\"text\":\"This backup can’t be restored\\n\\nThe file carries a browser-storage key Plainsong doesn’t restore, so it won’t be read. Nothing was changed.\\n\\n\",\"changed\":[]}"
+  },
+  {
+   "name": "W7 hostile bad-psviz-garbage: the backup with that ps-viz variant is refused by the browser-storage allow-list and NOTHING changed (IndexedDB stores, localStorage incl. ps-viz and ps-theme, mode, inline style, theme, zero IndexedDB writes, and the in-memory queue / current track / index / paused position and source / view / restore flags / DB lock)",
+   "ok": true,
+   "detail": "{\"refused\":true,\"text\":\"This backup can’t be restored\\n\\nThe file carries a browser-storage key Plainsong doesn’t restore, so it won’t be read. Nothing was changed.\\n\\n\",\"changed\":[]}"
+  },
+  {
+   "name": "W7 hostile bad-psviz-empty-text: the backup with that ps-viz variant is refused by the browser-storage allow-list and NOTHING changed (IndexedDB stores, localStorage incl. ps-viz and ps-theme, mode, inline style, theme, zero IndexedDB writes, and the in-memory queue / current track / index / paused position and source / view / restore flags / DB lock)",
+   "ok": true,
+   "detail": "{\"refused\":true,\"text\":\"This backup can’t be restored\\n\\nThe file carries a browser-storage key Plainsong doesn’t restore, so it won’t be read. Nothing was changed.\\n\\n\",\"changed\":[]}"
+  },
+  {
+   "name": "W7 hostile bad-psviz-css-payload: the backup with that ps-viz variant is refused by the browser-storage allow-list and NOTHING changed (IndexedDB stores, localStorage incl. ps-viz and ps-theme, mode, inline style, theme, zero IndexedDB writes, and the in-memory queue / current track / index / paused position and source / view / restore flags / DB lock)",
+   "ok": true,
+   "detail": "{\"refused\":true,\"text\":\"This backup can’t be restored\\n\\nThe file carries a browser-storage key Plainsong doesn’t restore, so it won’t be read. Nothing was changed.\\n\\n\",\"changed\":[]}"
+  },
+  {
+   "name": "W7 hostile bad-psviz-object-value: the backup with that ps-viz variant is refused and NOTHING changed (IndexedDB stores, localStorage incl. ps-viz and ps-theme, mode, inline style, theme, zero IndexedDB writes, and the in-memory queue / current track / index / paused position and source / view / restore flags / DB lock)",
+   "ok": true,
+   "detail": "{\"refused\":true,\"text\":\"This backup can’t be restored\\n\\nThe file carries a browser-storage key Plainsong doesn’t restore, so it won’t be read. Nothing was changed.\\n\\n\",\"changed\":[]}"
+  },
+  {
+   "name": "W7 hostile bad-psviz-null-value: the backup with that ps-viz variant is refused and NOTHING changed (IndexedDB stores, localStorage incl. ps-viz and ps-theme, mode, inline style, theme, zero IndexedDB writes, and the in-memory queue / current track / index / paused position and source / view / restore flags / DB lock)",
+   "ok": true,
+   "detail": "{\"refused\":true,\"text\":\"This backup can’t be restored\\n\\nThe file carries a browser-storage key Plainsong doesn’t restore, so it won’t be read. Nothing was changed.\\n\\n\",\"changed\":[]}"
+  },
+  {
+   "name": "W7 hostile bad-psviz-uppercase-key: the backup with that ps-viz variant is refused by the browser-storage allow-list and NOTHING changed (IndexedDB stores, localStorage incl. ps-viz and ps-theme, mode, inline style, theme, zero IndexedDB writes, and the in-memory queue / current track / index / paused position and source / view / restore flags / DB lock)",
+   "ok": true,
+   "detail": "{\"refused\":true,\"text\":\"This backup can’t be restored\\n\\nThe file carries a browser-storage key Plainsong doesn’t restore, so it won’t be read. Nothing was changed.\\n\\n\",\"changed\":[]}"
+  },
+  {
+   "name": "W7 hostile bad-psviz-suffix-key: the backup with that ps-viz variant is refused by the browser-storage allow-list and NOTHING changed (IndexedDB stores, localStorage incl. ps-viz and ps-theme, mode, inline style, theme, zero IndexedDB writes, and the in-memory queue / current track / index / paused position and source / view / restore flags / DB lock)",
+   "ok": true,
+   "detail": "{\"refused\":true,\"text\":\"This backup can’t be restored\\n\\nThe file carries a browser-storage key Plainsong doesn’t restore, so it won’t be read. Nothing was changed.\\n\\n\",\"changed\":[]}"
+  },
+  {
+   "name": "W7 hostile bad-psviz-with-pscolors: the backup with that ps-viz variant is refused by the browser-storage allow-list and NOTHING changed (IndexedDB stores, localStorage incl. ps-viz and ps-theme, mode, inline style, theme, zero IndexedDB writes, and the in-memory queue / current track / index / paused position and source / view / restore flags / DB lock)",
+   "ok": true,
+   "detail": "{\"refused\":true,\"text\":\"This backup can’t be restored\\n\\nThe file carries a browser-storage key Plainsong doesn’t restore, so it won’t be read. Nothing was changed.\\n\\n\",\"changed\":[]}"
+  },
+  {
+   "name": "W7 control ok-theme-only-regenerated: the same pipeline without the visualizer key restores (\"Library restored\"); the theme is the archive's and ps-viz stays Mirror",
+   "ok": true,
+   "detail": "{\"text\":\"Library restored\\n\\n3 songs, 0 playlists and 3 audio files (1.6 MB) are now in this browser. Nothing i\",\"lsA\":{\"ps-colors\":\"{\\\"v\\\":1,\\\"accent\\\":\\\"#ff00ff\\\",\\\"off\\\":\\\"#102030\\\"}\",\"ps-theme\":\"dark\",\"ps-viz\":\"mirror\"}}"
+  },
+  {
+   "name": "W7 a second backup, after all restores and with a mode chosen, again carries no visualizer or color key",
+   "ok": true,
+   "detail": "{\"seckeys\":[],\"names\":[\"manifest.json\",\"data/tracks.json\",\"data/playlists.json\",\"data/kv.json\",\"data/localstorage.json\",\"blobs/000001.bin\",\"blobs/000002.bin\",\"blobs/000003.bin\"],\"hits\":{},\"ls\":{\"ps-theme\":\"dark\"},\"excluded\":{\"kv\":[\"secret:lastfm\",\"secret:listenbrainz\"],\"localStorage\":\"only these key"
+  },
+  {
+   "name": "W7: no page errors or console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network: NO request was attempted during any export or restore flow (run from the Library screen), except placeholder web-song addresses that were merely displayed",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "network: every non-local request any page made was blocked and went only to the app's own startup/search hosts or to a placeholder web-song address; none carried a visualizer or color setting (the synthetic stream address is served locally by the harness and never leaves it)",
+   "ok": true,
+   "detail": "141 blocked requests; hosts: api.audius.co, archive.org, fonts.googleapis.com; stray: []"
+  },
+  {
+   "name": "inventory: every selected scenario recorded exactly its expected number of checks (W0 13, W1 29, W2 19, W3 21, W4 20, W5 22, W6 12, W7 23) plus the 2 network checks, with no unexpected or unnamed rows",
+   "ok": true,
+   "detail": "{\"got\":{\"0\":13,\"1\":29,\"2\":19,\"3\":21,\"4\":20,\"5\":22,\"6\":12,\"7\":23},\"wrong\":[],\"extra\":[],\"other\":2}"
+  }
+ ]
+}

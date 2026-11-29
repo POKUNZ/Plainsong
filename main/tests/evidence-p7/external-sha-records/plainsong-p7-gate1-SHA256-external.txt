@@ -1,0 +1,7 @@
+# Plainsong Phase 7 gate-1 recovery/proof set (NOT a candidate, NOT promoted). Created 2026-11-14T23:47:04Z
+312957 bytes  cbb5a9c9d956b223aff2d03545c556e2558e2e4513c6a6cd0c6f5f20ed34515e  plainsong-p7-gate1-partF-frozen-inputs.zip
+84561 bytes  63e653a6b766e9925a185c397de597bcd50e182a1672092678b3952b71a09017  plainsong-p7-gate1-partR-raw-proof.zip
+Inner self-excluding manifests: partF MANIFEST.sha256 (17 files), partR MANIFEST.sha256 (22 files); verified exit 0 after fresh extract; ZIP CRC and unique safe paths verified; frozen copies and raw match the live files.
+Gate results: full P7 W0-W7 159/159, complete=true, aborted none, duplicates 0, wrapper exit 0 (2026-11-14T23:39:15Z..23:42:58Z); classifier+stub-runner controls 109/109, exit 0 (23:44:35Z..23:44:42Z); 9 frozen inputs and the whole 1,957-file tree identical BEFORE/AFTER. NOT run: unified 81-mutant run, 14-suite matrix, Phase 6 rerun.
+Frozen: index.html b4f165d7a0aa5470d036046ab6ba9d41262477b6776c595cd6e4cbb9a8a07329, style.css d20ba282a80b129505d8ab4b4124d5a1432f18e1c6639b98a35d4e00fb57b2f2, phase7.test.js c5ce3eff07325bde11c4b71a3e06a95ff4c64d0406f14a503554ba5b3dd8034b
+Retained untouched: WIP0 (04c6f5b9…, c99ce729…), WIP1 (950ff3f9…, 834b1d3e…), WIP2 (04354c0e…, 04a9b9e0…), P6 0fa8ff3da8c54ae8d6cb52c614788ae9568974cb11e21c559f148872f22895c0.

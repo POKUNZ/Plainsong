@@ -1,0 +1,20 @@
+Baseline set (tests/original 13 files + tests/fixtures 3 + tests/fixtures-wav 3 = 19 paths, 12 unique hashes). Every row equals the bytes in the promoted P6 zip (sha256 0fa8ff3d...22895c0) and must stay byte-identical. Hashes are shared where the same fixture is stored in several directories.
+f102eb7342570123a9b8cac0d8e2f1a2f5c1d9053cbe9d0e01ce0ca8e396edbf  tests/fixtures-wav/Artist A - Song One.wav
+e5313e216fd0c69c301eebf720519566ec3ca41954cbb19decf13088d5ec4516  tests/fixtures-wav/Artist B - Song Two.wav
+449f6d1d7d622084ccea3d4d757466feb9e7a44758989f5eb94d2076e9ecd51c  tests/fixtures-wav/Artist C - Song Three.wav
+101122b5c1a2eaeba50203628aac1ab5c66cae0f4a2e44be680c71624bda75d8  tests/fixtures/p1-main-backup.expected.json
+0ba5923e9de425a4e1f9a3175032816927a513ddbcafbcd57ddc07195195bdd7  tests/fixtures/p1-main-backup.zip
+a70099889105bd7aadbd2f255cc6ce44d213d2636ccf207df34416b5099488a1  tests/fixtures/p1-minimal-backup.zip
+3575ecd867f5461ed530bf7a6175ab75ee3c9c85adf77229cc19fbc5e8f254da  tests/original/p2a/extract_expected.py
+101122b5c1a2eaeba50203628aac1ab5c66cae0f4a2e44be680c71624bda75d8  tests/original/p2a/fixtures/p1-main-backup.expected.json
+0ba5923e9de425a4e1f9a3175032816927a513ddbcafbcd57ddc07195195bdd7  tests/original/p2a/fixtures/p1-main-backup.zip
+a70099889105bd7aadbd2f255cc6ce44d213d2636ccf207df34416b5099488a1  tests/original/p2a/fixtures/p1-minimal-backup.zip
+151f9871c1fa11ffe8fb1eac5addd9cb8e4ebeb44b359202a9320e376628edc1  tests/original/p2a/make_bad_archives.py
+1c22dd76b899971227bf902e3ff4c0844edf7e5625c8cca2212133c7c5ca55fe  tests/original/p2a/phase2a.test.js
+f81ff3ab8b0b221226c61563f05827991386fe643edab08aa3e1de17e1504748  tests/original/p2b/SHA256SUMS-ORIGINAL-p2b.txt
+3575ecd867f5461ed530bf7a6175ab75ee3c9c85adf77229cc19fbc5e8f254da  tests/original/p2b/extract_expected.py
+101122b5c1a2eaeba50203628aac1ab5c66cae0f4a2e44be680c71624bda75d8  tests/original/p2b/fixtures/p1-main-backup.expected.json
+0ba5923e9de425a4e1f9a3175032816927a513ddbcafbcd57ddc07195195bdd7  tests/original/p2b/fixtures/p1-main-backup.zip
+a70099889105bd7aadbd2f255cc6ce44d213d2636ccf207df34416b5099488a1  tests/original/p2b/fixtures/p1-minimal-backup.zip
+9db6a50cb46946dfc6beafa8134282c8ccca5ebe127e8f0156153fda75156a40  tests/original/p2b/make_bad_archives.adapted.py
+bdcc3a63ae4ab44d1b19efeddd7f05766bec944dc7b5a42d32f2847c60715549  tests/original/p2b/phase2b.test.js

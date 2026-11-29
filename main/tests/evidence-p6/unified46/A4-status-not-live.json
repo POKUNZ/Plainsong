@@ -1,0 +1,135 @@
+{
+ "complete": true,
+ "only": "7",
+ "scenariosSelected": [
+  7
+ ],
+ "scenariosFinished": [
+  7
+ ],
+ "scenariosAborted": [],
+ "total": 24,
+ "failed": 1,
+ "results": [
+  {
+   "name": "K7 the <dialog> ITSELF is a modal dialog named \"Colors\" through aria-labelledby (not merely its inner form)",
+   "ok": true,
+   "detail": "{\"tag\":\"DIALOG\",\"modal\":true,\"lid\":\"ccTitle\",\"name\":\"Colors\"}"
+  },
+  {
+   "name": "K7 each color picker is a native color input with exactly one visible label naming its role",
+   "ok": true,
+   "detail": "[[\"accent\",\"color\",[\"Accent\"]],[\"g\",\"color\",[\"LED low (green)\"]],[\"y\",\"color\",[\"LED middle (yellow)\"]],[\"r\",\"color\",[\"LED high (red)\"]],[\"off\",\"color\",[\"LED unlit\"]]]"
+  },
+  {
+   "name": "K7 each picker is described by its \"Default/Custom #rrggbb\" text",
+   "ok": true,
+   "detail": "[[\"cc_accent_v\",\"Default #f0b429\"],[\"cc_g_v\",\"Default #2fb67c\"],[\"cc_y_v\",\"Default #e2a417\"],[\"cc_r_v\",\"Default #e0524f\"],[\"cc_off_v\",\"Default #d2d9e3\"]]"
+  },
+  {
+   "name": "K7 each Reset is a real button (type=button) whose accessible name says which color it resets",
+   "ok": true,
+   "detail": "[\"Reset Accent to its default color\",\"Reset LED low (green) to its default color\",\"Reset LED middle (yellow) to its default color\",\"Reset LED high (red) to its default color\",\"Reset LED unlit to its default color\"]"
+  },
+  {
+   "name": "K7 results are announced through a polite status region; the color rows are a labelled group; ids in the page are unique",
+   "ok": false,
+   "detail": "{\"s\":{\"role\":null,\"live\":null},\"g\":{\"role\":\"group\",\"label\":\"Color choices\"},\"d\":[]}"
+  },
+  {
+   "name": "K7 closing the dialog removes the \"Colors\" name from the shared <dialog> (the close event is asynchronous, so allow it up to 1.5 s)",
+   "ok": true,
+   "detail": "null"
+  },
+  {
+   "name": "K7 another dialog opened through the shared element straight after Colors (read before any close event runs) does NOT inherit the name \"Colors\" or a stale aria-label",
+   "ok": true,
+   "detail": "{\"lid\":null,\"lbl\":null,\"hasForm\":false}"
+  },
+  {
+   "name": "K7 opening with the keyboard puts focus on the first picker",
+   "ok": true,
+   "detail": "cc_accent"
+  },
+  {
+   "name": "K7 Tab order with nothing customised: accent, green, yellow, red, unlit, Close (disabled Resets are skipped)",
+   "ok": true,
+   "detail": "[\"cc_accent\",\"cc_g\",\"cc_y\",\"cc_r\",\"cc_off\",\"ccClose\"]"
+  },
+  {
+   "name": "K7 every stop reached by keyboard shows a visible focus ring (matches :focus-visible, outline style not none and width not 0)",
+   "ok": true,
+   "detail": "[{\"id\":\"cc_accent\",\"outline\":\"solid 2px\",\"color\":\"rgb(138, 86, 0)\",\"fv\":true},{\"id\":\"cc_g\",\"outline\":\"solid 2px\",\"color\":\"rgb(138, 86, 0)\",\"fv\":true},{\"id\":\"cc_y\",\"outline\":\"solid 2px\",\"color\":\"rgb(138, 86, 0)\",\"fv\":true},{\"id\":\"cc_r\",\"outline\":\"solid 2px\",\"color\":\"rgb(138, 86, 0)\",\"fv\":true},{\"id\":\"cc_off\",\"outline\":\"solid 2px\",\"color\":\"rgb(138, 86, 0)\",\"fv\":true},{\"id\":\"ccClose\",\"outline\":\"solid 2px\",\"color\":\"rgb(138, 86, 0)\",\"fv\":true}]"
+  },
+  {
+   "name": "K7 Shift+Tab moves back to the unlit picker",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "K7 with the accent customised, Tab from its picker reaches its Reset button",
+   "ok": true,
+   "detail": "cc_accent_r"
+  },
+  {
+   "name": "K7 Enter on Reset resets that color, announces it, and moves focus to its picker",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "K7 Space on Reset works the same way",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "K7 Escape closes the dialog, returns focus to the Colors button and removes the dialog name",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "K7 the focus ring colour is the derived --accent-text and has at least 3:1 contrast against the page background",
+   "ok": true,
+   "detail": "{\"ring\":\"rgb(133, 106, 0)\",\"txt\":\"#856a00\",\"bg\":\"#edf0f4\",\"fv\":true}"
+  },
+  {
+   "name": "K7 the dialog's primary button shows the chosen accent as its background with ≥ 4.5:1 text, for 8 accents in both themes (real computed styles of the rendered button)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "K7 desktop: no page errors or console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "K7 390x780 light: no horizontal overflow, every control inside the dialog, every target at least 24x24 CSS px, no clipped text, the dialog fits or scrolls",
+   "ok": true,
+   "detail": "{\"docOverflow\":0,\"dlgOverflow\":0,\"outside\":[],\"small\":[],\"clipped\":[],\"dlgFits\":true}"
+  },
+  {
+   "name": "K7 390: no page errors or console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "K7 320x640 dark: no horizontal overflow, every control inside the dialog, every target at least 24x24 CSS px, no clipped text, the dialog fits or scrolls",
+   "ok": true,
+   "detail": "{\"docOverflow\":0,\"dlgOverflow\":0,\"outside\":[],\"small\":[],\"clipped\":[],\"dlgFits\":true}"
+  },
+  {
+   "name": "K7 320: no page errors or console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network: NO request was attempted during any export or restore flow (run from the Library screen), except placeholder web-song addresses that were merely displayed",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "network: every non-local request any page made was blocked and went only to the app's own startup/search hosts or to a placeholder web-song address; none carried a color setting",
+   "ok": true,
+   "detail": "9 blocked requests; hosts: api.audius.co, archive.org, fonts.googleapis.com; stray: []"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+== runner controls (classifier negative/positive controls)
+RUNNER CONTROLS: 100 / 100 pass
+== controls on the UNMUTATED app (one per scenario used by a mutant)
+control R5: OK - unmutated app passed all 108 checks; every needle of the scenario resolves to exactly one passing check
+== mutants
+R6-read-at-load-unguarded: scenario R5 exit=1 total=108 failed=10 VERDICT=DETECTED (10 check(s) failed, including EVERY intended assertion (1) and with 0 isolation check(s) still passing) | a blocked read of the color record at load is not caught
+      failed: K5 reads blocked at load: the app starts and is usable despite the storage fault
+      failed: K5 reads blocked at load: the page loads with the default colors (it cannot know a record exists) and no page error
+      failed: K5 reads blocked: the new color is applied for this visit
+      failed: K5 reads blocked: the write cannot be read back, so the status says "for this visit only" and does not claim it was saved
+      failed: K5 reads blocked at load: no page errors or console errors
+TOTAL: 1 mutants | DETECTED (valid, complete, intended check failed): 1 | SURVIVED or intended check not failed: 0 | ERROR/INCOMPLETE: 0 | control runs invalid: 0

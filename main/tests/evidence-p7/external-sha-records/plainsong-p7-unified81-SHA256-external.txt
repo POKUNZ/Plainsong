@@ -1,0 +1,7 @@
+# Plainsong Phase 7 unified ALL-81 mutation invocation: RAW PROOF, RESULT NOT CLEAN (exit 3). Not a candidate, not promoted. Created 2026-11-15T00:45:15Z
+1034977 bytes  21085b5affc211699f22d8ec4183e845b99c9ec1e11f34a5ede636d02fa36238  plainsong-p7-unified81-partU-raw-proof.zip
+6709072 bytes  3889f0bdf7b24f91f8bb49e7f591e4aa9b60a586cc102315a76b5011c7c98195  plainsong-p7-unified81-partV-variants-catalog.zip
+Inner self-excluding manifests: partU MANIFEST.sha256 (306 files), partV MANIFEST.sha256 (165 files); verified exit 0 after fresh extract; ZIP CRC and unique safe paths verified; ev/driver/variants equal the live raw; catalog equals the independent BEFORE hash list.
+Invocation: unset MUT_ONLY; bash -x tests/run_mutants_7.sh /home/claude/p7 /home/claude/p7-mut1/ev /home/claude/p7-mut1/work, 2026-11-14T23:54:35Z .. 2026-11-15T00:40:41Z, TRUE wrapper exit 3.
+Result: 8 controls valid; TOTAL 81 | DETECTED 63 | SURVIVED 10 | SURVIVED-OTHER 5 | ERROR 3. Gate FAILED. Frozen nine inputs, the whole 1,957-file tree and the variant catalog identical before/after. No fix was made; read-only diagnosis in DIAGNOSIS-READ-ONLY.md (Part U): 9 harness gaps, 6 catalog errors, 3 abort/robustness cases, no app defect found.
+Retained untouched: WIP0/WIP1/WIP2, gate1 (partF cbb5a9c9…, partR 63e653a6…), P6 0fa8ff3da8c54ae8d6cb52c614788ae9568974cb11e21c559f148872f22895c0.

@@ -1,0 +1,909 @@
+[
+ {
+  "id": "D1-load-writes-key",
+  "desc": "loading the page writes the default mode into storage",
+  "scenario": 0,
+  "must_fail": [
+   "W0 loading the page and opening Now Playing writes nothing",
+   "W0 the storage trace"
+  ],
+  "must_pass": [
+   "W0 the selector is a native fieldset with the visible legend"
+  ]
+ },
+ {
+  "id": "D2-legend-renamed",
+  "desc": "the group legend is not \"Visualizer\"",
+  "scenario": 0,
+  "must_fail": [
+   "W0 the selector is a native fieldset with the visible legend"
+  ],
+  "must_pass": [
+   "W0 by default exactly one radio is checked"
+  ]
+ },
+ {
+  "id": "D3-default-not-leds",
+  "desc": "the page starts with Waveform checked instead of LED bars",
+  "scenario": 0,
+  "must_fail": [
+   "W0 by default exactly one radio is checked"
+  ],
+  "must_pass": [
+   "W0 the selector is a native fieldset with the visible legend"
+  ]
+ },
+ {
+  "id": "D4-graph-built-at-boot",
+  "desc": "the audio graph is created at load just by showing the selector",
+  "scenario": 0,
+  "must_fail": [
+   "W0 no audio graph exists before the first local song is played"
+  ],
+  "must_pass": [
+   "W0 the selector holds exactly five native radio inputs"
+  ]
+ },
+ {
+  "id": "D5-status-not-live",
+  "desc": "the message line is no longer a polite status region",
+  "scenario": 0,
+  "must_fail": [
+   "W0 with nothing playing the state line says"
+  ],
+  "must_pass": [
+   "W0 the selector holds exactly five native radio inputs"
+  ]
+ },
+ {
+  "id": "D6-idle-text-wrong",
+  "desc": "the idle state line says something else",
+  "scenario": 0,
+  "must_fail": [
+   "W0 with nothing playing the state line says"
+  ],
+  "must_pass": [
+   "W0 the selector is a native fieldset with the visible legend"
+  ]
+ },
+ {
+  "id": "D7-extra-analyser-call-site",
+  "desc": "a second requestAnimationFrame(meterFrame) call site (a second loop) is added",
+  "scenario": 0,
+  "must_fail": [
+   "W0 the source still has exactly one analyser"
+  ],
+  "must_pass": [
+   "W0 the selector is a native fieldset with the visible legend"
+  ]
+ },
+ {
+  "id": "R1-scope-draws-levels",
+  "desc": "Waveform is drawn from the spectrum bands instead of the time-domain samples",
+  "scenario": 1,
+  "must_fail": [
+   "W1 Waveform: the accent line passes"
+  ],
+  "must_pass": [
+   "W1 Mirror outline"
+  ]
+ },
+ {
+  "id": "R2-scope-wrong-gain",
+  "desc": "Waveform amplitude gain is 0.5 instead of 1.8",
+  "scenario": 1,
+  "must_fail": [
+   "W1 Waveform: the accent line passes"
+  ],
+  "must_pass": [
+   "W1 Mirror outline"
+  ]
+ },
+ {
+  "id": "R3-scope-no-centerline",
+  "desc": "Waveform has no unlit-color centerline",
+  "scenario": 1,
+  "must_fail": [
+   "W1 Waveform: the unlit-color centerline is visible"
+  ],
+  "must_pass": [
+   "W1 Waveform: the accent line passes"
+  ]
+ },
+ {
+  "id": "R4-scope-line-green",
+  "desc": "the Waveform trace uses the LED green instead of the accent",
+  "scenario": 1,
+  "must_fail": [
+   "W1 Waveform uses only the accent and the unlit color",
+   "W1 Waveform: the accent line passes"
+  ],
+  "must_pass": [
+   "W1 Mirror outline"
+  ]
+ },
+ {
+  "id": "R5-mirror-no-outline",
+  "desc": "Mirror has no accent outline (fill only)",
+  "scenario": 1,
+  "must_fail": [
+   "W1 Mirror outline"
+  ],
+  "must_pass": [
+   "W1 Mirror: the peak ticks"
+  ]
+ },
+ {
+  "id": "R6-mirror-not-mirrored",
+  "desc": "the lower half of Mirror is drawn on the upper side (no mirror)",
+  "scenario": 1,
+  "must_fail": [
+   "W1 Mirror: for every band tall enough"
+  ],
+  "must_pass": [
+   "W1 Mirror: the peak ticks"
+  ]
+ },
+ {
+  "id": "R7-mirror-no-ticks",
+  "desc": "Mirror draws no peak ticks",
+  "scenario": 1,
+  "must_fail": [
+   "W1 Mirror: the peak ticks"
+  ],
+  "must_pass": [
+   "W1 Mirror outline"
+  ]
+ },
+ {
+  "id": "R8-mirror-fill-opaque",
+  "desc": "the Mirror fill is fully opaque instead of 35%",
+  "scenario": 1,
+  "must_fail": [
+   "W1 Mirror: for every band tall enough"
+  ],
+  "must_pass": [
+   "W1 Mirror outline"
+  ]
+ },
+ {
+  "id": "R9-spec-threshold",
+  "desc": "Spectrogram skips every cell below 50% instead of 6%",
+  "scenario": 1,
+  "must_fail": [
+   "W1 Spectrogram: 103 sampled cells"
+  ],
+  "must_pass": [
+   "W1 Spectrogram baseline"
+  ]
+ },
+ {
+  "id": "R10-spec-colors-reversed",
+  "desc": "Spectrogram maps low levels to red and high to green",
+  "scenario": 1,
+  "must_fail": [
+   "W1 Spectrogram: 103 sampled cells"
+  ],
+  "must_pass": [
+   "W1 Spectrogram baseline"
+  ]
+ },
+ {
+  "id": "R11-spec-no-baseline",
+  "desc": "Spectrogram draws no baseline in the unlit color",
+  "scenario": 1,
+  "must_fail": [
+   "W1 Spectrogram baseline"
+  ],
+  "must_pass": [
+   "W1 Spectrogram: 103 sampled cells"
+  ]
+ },
+ {
+  "id": "R12-spec-band0-on-top",
+  "desc": "Spectrogram draws band 0 at the top instead of the bottom",
+  "scenario": 1,
+  "must_fail": [
+   "W1 Spectrogram: 103 sampled cells"
+  ],
+  "must_pass": [
+   "W1 Spectrogram baseline"
+  ]
+ },
+ {
+  "id": "R13-spec-newest-left",
+  "desc": "Spectrogram puts the newest column at the left",
+  "scenario": 1,
+  "must_fail": [
+   "W1 Spectrogram: 103 sampled cells"
+  ],
+  "must_pass": [
+   "W1 Spectrogram baseline"
+  ]
+ },
+ {
+  "id": "R14-spec-opaque",
+  "desc": "Spectrogram cells ignore the level (always fully opaque)",
+  "scenario": 1,
+  "must_fail": [
+   "W1 Spectrogram: 103 sampled cells"
+  ],
+  "must_pass": [
+   "W1 Spectrogram baseline"
+  ]
+ },
+ {
+  "id": "R15-off-draws-leds",
+  "desc": "Off still draws the LED bars",
+  "scenario": 1,
+  "must_fail": [
+   "W1 Off: the canvas is completely transparent"
+  ],
+  "must_pass": [
+   "W1 Waveform: the accent line passes"
+  ]
+ },
+ {
+  "id": "R16-accent-hardcoded",
+  "desc": "the accent is a constant instead of the (custom) --accent color",
+  "scenario": 1,
+  "must_fail": [
+   "W1 choosing a custom accent through the Colors dialog",
+   "W1 the custom accent also drives Mirror"
+  ],
+  "must_pass": [
+   "W1 custom LED colors drive Spectrogram"
+  ]
+ },
+ {
+  "id": "R17-led-colors-hardcoded",
+  "desc": "Spectrogram ignores the custom LED colors",
+  "scenario": 1,
+  "must_fail": [
+   "W1 custom LED colors drive Spectrogram"
+  ],
+  "must_pass": [
+   "W1 choosing a custom accent through the Colors dialog"
+  ]
+ },
+ {
+  "id": "R18-theme-no-repaint",
+  "desc": "a theme switch does not re-read the colors or repaint",
+  "scenario": 1,
+  "must_fail": [
+   "W1 switching the theme repaints Waveform at once"
+  ],
+  "must_pass": [
+   "W1 choosing a custom accent through the Colors dialog"
+  ]
+ },
+ {
+  "id": "R19-dpr-ignored",
+  "desc": "the canvas buffer ignores the device pixel ratio",
+  "scenario": 1,
+  "must_fail": [
+   "W1 device pixel ratio 2: the canvas buffer"
+  ],
+  "must_pass": [
+   "W1 Waveform: the accent line passes"
+  ]
+ },
+ {
+  "id": "R20-leds-unchanged-broken",
+  "desc": "LED bars change: segments above 60% become red",
+  "scenario": 1,
+  "must_fail": [
+   "W1 LED bars: all 280 segment centers"
+  ],
+  "must_pass": [
+   "W1 Waveform: the accent line passes"
+  ]
+ },
+ {
+  "id": "L1-scope-reads-frequency-too",
+  "desc": "Waveform reads the frequency data as well as the time-domain data",
+  "scenario": 2,
+  "must_fail": [
+   "W2 in Waveform mode ONLY time-domain data is read"
+  ],
+  "must_pass": [
+   "W2 Waveform while really playing: the accent trace swings"
+  ]
+ },
+ {
+  "id": "L2-leds-reads-time-domain",
+  "desc": "every non-Waveform mode also reads the time-domain data",
+  "scenario": 2,
+  "must_fail": [
+   "W2 in LED bars mode only the frequency data is read"
+  ],
+  "must_pass": [
+   "W2 LED bars while really playing"
+  ]
+ },
+ {
+  "id": "L3-scope-flat",
+  "desc": "Waveform never takes the time-domain samples (stays flat while playing)",
+  "scenario": 2,
+  "must_fail": [
+   "W2 Waveform while really playing: the accent trace swings"
+  ],
+  "must_pass": [
+   "W2 prerequisite: a local song is really playing"
+  ]
+ },
+ {
+  "id": "L4-spec-uncapped",
+  "desc": "the Spectrogram history grows without the 120 column cap",
+  "scenario": 2,
+  "must_fail": [
+   "W2 Spectrogram history is capped at 120 columns"
+  ],
+  "must_pass": [
+   "W2 Mirror while really playing"
+  ]
+ },
+ {
+  "id": "L5-spec-no-history",
+  "desc": "the Spectrogram never records history",
+  "scenario": 2,
+  "must_fail": [
+   "W2 Spectrogram while really playing: history grows",
+   "W2 Spectrogram scrolls"
+  ],
+  "must_pass": [
+   "W2 Mirror while really playing"
+  ]
+ },
+ {
+  "id": "L6-off-keeps-loop",
+  "desc": "Off keeps scheduling frames",
+  "scenario": 2,
+  "must_fail": [
+   "W2 Off while really playing"
+  ],
+  "must_pass": [
+   "W2 Off analyses nothing"
+  ]
+ },
+ {
+  "id": "L7-off-analyses",
+  "desc": "Off still reads the analyser",
+  "scenario": 2,
+  "must_fail": [
+   "W2 Off analyses nothing"
+  ],
+  "must_pass": [
+   "W2 Off while really playing"
+  ]
+ },
+ {
+  "id": "L8-second-analyser",
+  "desc": "a second analyser node is created when a mode is chosen",
+  "scenario": 2,
+  "must_fail": [
+   "W2 after every mode has been chosen while playing"
+  ],
+  "must_pass": [
+   "W2 prerequisite: a local song is really playing"
+  ]
+ },
+ {
+  "id": "L9-leaving-off-no-restart",
+  "desc": "choosing a mode after Off does not restart the loop",
+  "scenario": 2,
+  "must_fail": [
+   "W2 leaving Off while playing brings the picture back"
+  ],
+  "must_pass": [
+   "W2 Off analyses nothing"
+  ]
+ },
+ {
+  "id": "L10-mirror-lopsided",
+  "desc": "Mirror draws the lower half at half height",
+  "scenario": 2,
+  "must_fail": [
+   "W2 Mirror is symmetric about the middle"
+  ],
+  "must_pass": [
+   "W2 Mirror while really playing"
+  ]
+ },
+ {
+  "id": "A1-radios-not-grouped",
+  "desc": "the radios do not share one name (no native arrow-key group)",
+  "scenario": 3,
+  "must_fail": [
+   "W3 the arrow keys move and select inside the group"
+  ],
+  "must_pass": [
+   "W3 each choice has visible text"
+  ]
+ },
+ {
+  "id": "A2-legend-hidden",
+  "desc": "the group has no visible legend (hidden)",
+  "scenario": 3,
+  "must_fail": [
+   "W3 the group legend \"Visualizer\" is really VISIBLE"
+  ],
+  "must_pass": [
+   "W3 the checked state is exposed to assistive technology"
+  ]
+ },
+ {
+  "id": "A3-radio-not-focusable",
+  "desc": "one radio is removed from the tab order and focus (tabindex -1)",
+  "scenario": 3,
+  "must_fail": [
+   "W3 the radios are really focusable controls"
+  ],
+  "must_pass": [
+   "W3 the checked state is exposed to assistive technology"
+  ]
+ },
+ {
+  "id": "A4-shortcuts-leak",
+  "desc": "global shortcuts also fire while a radio has focus",
+  "scenario": 3,
+  "must_fail": [
+   "W3 those arrow presses did not trigger the global shortcuts",
+   "W3 letter shortcuts typed while a radio has focus"
+  ],
+  "must_pass": [
+   "W3 the checked state is exposed to assistive technology",
+   "W3 each choice has visible text"
+  ]
+ },
+ {
+  "id": "A5-no-focus-ring",
+  "desc": "the focus ring of the choices is removed",
+  "scenario": 3,
+  "must_fail": [
+   "W3 keyboard focus shows a visible ring"
+  ],
+  "must_pass": [
+   "W3 each choice has visible text"
+  ]
+ },
+ {
+  "id": "A6-tiny-targets",
+  "desc": "the choices have no padding (touch target far below 24 px)",
+  "scenario": 3,
+  "must_fail": [
+   "W3 each choice has visible text and a touch/pointer target"
+  ],
+  "must_pass": [
+   "W3 the checked state is exposed to assistive technology"
+  ]
+ },
+ {
+  "id": "A7-checked-by-color-only",
+  "desc": "the checked choice is no longer inverted (looks like the others)",
+  "scenario": 3,
+  "must_fail": [
+   "W3 the checked choice is not shown by color alone"
+  ],
+  "must_pass": [
+   "W3 the checked state is exposed to assistive technology"
+  ]
+ },
+ {
+  "id": "A8-low-contrast-labels",
+  "desc": "the label text has too little contrast",
+  "scenario": 3,
+  "must_fail": [
+   "W3 label text contrast"
+  ],
+  "must_pass": [
+   "W3 each choice has visible text"
+  ]
+ },
+ {
+  "id": "A9-reduced-motion-default",
+  "desc": "reduced motion silently changes the default mode to Off",
+  "scenario": 3,
+  "must_fail": [
+   "W3 reduced motion requested: the selector has no meaningful transition"
+  ],
+  "must_pass": [
+   "W3 the arrow keys move and select inside the group"
+  ]
+ },
+ {
+  "id": "P1-saved-without-readback",
+  "desc": "the write is reported as saved without reading it back",
+  "scenario": 4,
+  "must_fail": [
+   "W4 writes are silently dropped",
+   "W4 reads back a different value"
+  ],
+  "must_pass": [
+   "W4 storage entirely denied",
+   "W4 choosing each of the five modes"
+  ]
+ },
+ {
+  "id": "P2-default-stored",
+  "desc": "choosing LED bars stores \"leds\" instead of removing the key",
+  "scenario": 4,
+  "must_fail": [
+   "W4 choosing each of the five modes through the UI (LED bars last",
+   "W4 after choosing LED bars again, a reload shows LED bars and no stored key"
+  ],
+  "must_pass": [
+   "W4 a saved mode survives a reload"
+  ]
+ },
+ {
+  "id": "P3-reader-lenient-case",
+  "desc": "the reader accepts other-case and padded values",
+  "scenario": 4,
+  "must_fail": [
+   "W4 each of 17 invalid or stale stored values"
+  ],
+  "must_pass": [
+   "W4 a stored \"leds\" is valid"
+  ]
+ },
+ {
+  "id": "P4-load-rewrites-invalid",
+  "desc": "an invalid stored value is removed at load (rewritten before the person chose)",
+  "scenario": 4,
+  "must_fail": [
+   "W4 each of 17 invalid or stale stored values"
+  ],
+  "must_pass": [
+   "W4 a stored \"leds\" is valid"
+  ]
+ },
+ {
+  "id": "P5-invalid-silent",
+  "desc": "an invalid stored value is ignored without telling the person",
+  "scenario": 4,
+  "must_fail": [
+   "W4 each of 17 invalid or stale stored values"
+  ],
+  "must_pass": [
+   "W4 a stored \"leds\" is valid"
+  ]
+ },
+ {
+  "id": "P6-no-visit-only-message",
+  "desc": "a failed write is not reported (no \"For this visit only\" message)",
+  "scenario": 4,
+  "must_fail": [
+   "W4 storage entirely denied",
+   "W4 writes throw a quota error"
+  ],
+  "must_pass": [
+   "W4 choosing each of the five modes"
+  ]
+ },
+ {
+  "id": "P7-failed-write-reverts",
+  "desc": "when the write fails the chosen mode is not applied for this visit",
+  "scenario": 4,
+  "must_fail": [
+   "W4 storage entirely denied"
+  ],
+  "must_pass": [
+   "W4 choosing each of the five modes"
+  ]
+ },
+ {
+  "id": "P8-choice-writes-theme",
+  "desc": "choosing a mode also writes the theme key",
+  "scenario": 4,
+  "must_fail": [
+   "W4 choosing modes never writes or removes ps-colors or ps-theme"
+  ],
+  "must_pass": [
+   "W4 resetting all colors and switching the theme leave ps-viz"
+  ]
+ },
+ {
+  "id": "P9-theme-switch-clears-viz",
+  "desc": "switching the theme removes the saved visualizer",
+  "scenario": 4,
+  "must_fail": [
+   "W4 resetting all colors and switching the theme leave ps-viz"
+  ],
+  "must_pass": [
+   "W4 choosing modes never writes or removes ps-colors or ps-theme"
+  ]
+ },
+ {
+  "id": "P10-blocked-read-throws",
+  "desc": "a blocked storage read crashes the page start",
+  "scenario": 4,
+  "must_fail": [
+   "W4 reads are blocked but writes work"
+  ],
+  "must_pass": [
+   "W4 choosing each of the five modes"
+  ]
+ },
+ {
+  "id": "P11-choice-not-applied-until-reload",
+  "desc": "the radios and canvas are only updated on the next load",
+  "scenario": 4,
+  "must_fail": [
+   "W4 choosing each of the five modes through the UI (LED bars last"
+  ],
+  "must_pass": [
+   "W4 a saved mode survives a reload"
+  ]
+ },
+ {
+  "id": "Q1-loop-never-stops",
+  "desc": "the loop keeps running forever (also over silence, streamed audio and pause)",
+  "scenario": 5,
+  "must_fail": [
+   "W5 streamed audio: the loop is not kept running",
+   "W5 nothing playing: no animation loop"
+  ],
+  "must_pass": [
+   "W5 streamed audio keeps playing"
+  ]
+ },
+ {
+  "id": "Q2-stream-text-wrong",
+  "desc": "the streamed-audio state line is wrong",
+  "scenario": 5,
+  "must_fail": [
+   "W5 streamed audio: in every mode"
+  ],
+  "must_pass": [
+   "W5 streamed audio keeps playing"
+  ]
+ },
+ {
+  "id": "Q3-no-audio-text-wrong",
+  "desc": "with no Web Audio the state line still claims it is reacting",
+  "scenario": 5,
+  "must_fail": [
+   "W5 no Web Audio: no audio graph exists"
+  ],
+  "must_pass": [
+   "W5 prerequisite: with Web Audio unavailable"
+  ]
+ },
+ {
+  "id": "Q4-pause-keeps-wave",
+  "desc": "a paused Waveform never settles to the middle",
+  "scenario": 5,
+  "must_fail": [
+   "W5 pausing a local song settles Waveform"
+  ],
+  "must_pass": [
+   "W5 Waveform while playing swings away from the middle"
+  ]
+ },
+ {
+  "id": "Q5-idle-text-wrong",
+  "desc": "the idle state line is wrong",
+  "scenario": 5,
+  "must_fail": [
+   "W5 nothing playing: each mode shows its idle picture"
+  ],
+  "must_pass": [
+   "W5 nothing playing: no animation loop"
+  ]
+ },
+ {
+  "id": "Q6-spec-records-while-paused",
+  "desc": "the Spectrogram keeps recording columns while paused",
+  "scenario": 5,
+  "must_fail": [
+   "W5 pausing Spectrogram freezes it"
+  ],
+  "must_pass": [
+   "W5 pausing a local song settles Waveform"
+  ]
+ },
+ {
+  "id": "Q7-stream-reads-analyser",
+  "desc": "a streamed song is analysed through the local graph",
+  "scenario": 5,
+  "must_fail": [
+   "W5 a STREAMED song played AFTER a local song has built the audio graph is still not analysed"
+  ],
+  "must_pass": [
+   "W5 streamed audio keeps playing"
+  ]
+ },
+ {
+  "id": "Q8-paused-text-wrong",
+  "desc": "the paused state line is wrong",
+  "scenario": 5,
+  "must_fail": [
+   "W5 pausing a local song settles Waveform"
+  ],
+  "must_pass": [
+   "W5 Waveform while playing swings away from the middle"
+  ]
+ },
+ {
+  "id": "Y1-loop-guard-removed",
+  "desc": "the loop starter no longer checks for a pending frame (several loops)",
+  "scenario": 6,
+  "must_fail": [
+   "W6 through 2 full cycles of all five modes"
+  ],
+  "must_pass": [
+   "W6 the song was never interrupted"
+  ]
+ },
+ {
+  "id": "Y2-doubled-frame-request",
+  "desc": "each frame requests two next frames (the loop doubles)",
+  "scenario": 6,
+  "must_fail": [
+   "W6 through 2 full cycles of all five modes"
+  ],
+  "must_pass": [
+   "W6 the song was never interrupted"
+  ]
+ },
+ {
+  "id": "Y3-mode-change-seeks",
+  "desc": "choosing a mode restarts the song",
+  "scenario": 6,
+  "must_fail": [
+   "W6 the song was never interrupted"
+  ],
+  "must_pass": [
+   "W6 no second graph or connection was ever made"
+  ]
+ },
+ {
+  "id": "Y4-mode-change-resets-speed",
+  "desc": "choosing a mode resets the playback speed",
+  "scenario": 6,
+  "must_fail": [
+   "W6 playback state is unchanged"
+  ],
+  "must_pass": [
+   "W6 no second graph or connection was ever made"
+  ]
+ },
+ {
+  "id": "Y5-mode-change-builds-node",
+  "desc": "choosing a mode builds an extra audio node",
+  "scenario": 6,
+  "must_fail": [
+   "W6 no second graph or connection was ever made"
+  ],
+  "must_pass": [
+   "W6 the song was never interrupted"
+  ]
+ },
+ {
+  "id": "Y6-loop-never-reschedules-live",
+  "desc": "the loop draws one frame and never schedules the next (a dead loop)",
+  "scenario": 6,
+  "must_fail": [
+   "W6 every scheduled meterFrame ran",
+   "W6 while the song really plays, every non-Off mode dwell"
+  ],
+  "must_pass": [
+   "W6 the song was never interrupted"
+  ]
+ },
+ {
+  "id": "Y7-off-not-restartable",
+  "desc": "back from Off the loop never restarts",
+  "scenario": 6,
+  "must_fail": [
+   "W6 back to LED bars while still playing"
+  ],
+  "must_pass": [
+   "W6 Off while playing"
+  ]
+ },
+ {
+  "id": "Y8-off-keeps-analysing",
+  "desc": "Off keeps reading the analyser while the song plays",
+  "scenario": 6,
+  "must_fail": [
+   "W6 Off while playing"
+  ],
+  "must_pass": [
+   "W6 the song was never interrupted"
+  ]
+ },
+ {
+  "id": "Y9-mode-change-counts-play",
+  "desc": "choosing a mode counts as a play",
+  "scenario": 6,
+  "must_fail": [
+   "W6 play-count statistics are untouched by the visualizer"
+  ],
+  "must_pass": [
+   "W6 no second graph or connection was ever made"
+  ]
+ },
+ {
+  "id": "B1-viz-in-backup-allowlist",
+  "desc": "the backup allow-list also exports ps-viz",
+  "scenario": 7,
+  "must_fail": [
+   "W7 the backup boundary is unchanged",
+   "W7 a backup made while Waveform is chosen"
+  ],
+  "must_pass": [
+   "W7 the export dialog text does not mention the visualizer"
+  ]
+ },
+ {
+  "id": "B2-restore-accepts-unknown-ls-key",
+  "desc": "a restore no longer refuses a backup whose browser-storage section carries a key outside the allow-list (so a hostile ps-viz entry is read)",
+  "scenario": 7,
+  "must_fail": [
+   "W7 hostile bad-psviz-with-theme",
+   "W7 hostile bad-psviz-only"
+  ],
+  "must_pass": [
+   "W7 control ok-theme-only-regenerated",
+   "W7 the independent generator wrote"
+  ]
+ },
+ {
+  "id": "B3-restore-removes-viz",
+  "desc": "a restore removes the browser-local visualizer choice",
+  "scenario": 7,
+  "must_fail": [
+   "W7 restoring that backup completes"
+  ],
+  "must_pass": [
+   "W7 the backup boundary is unchanged"
+  ]
+ },
+ {
+  "id": "B4-restore-loads-viz",
+  "desc": "a restore re-applies the default visualizer on screen (the id is kept; the stored choice is untouched)",
+  "scenario": 7,
+  "must_fail": [
+   "W7 after the restore the radios and the canvas still show Mirror"
+  ],
+  "must_pass": [
+   "W7 the backup boundary is unchanged",
+   "W7 restoring that backup completes"
+  ]
+ },
+ {
+  "id": "B5-export-includes-credentials",
+  "desc": "the export no longer skips secret: keys",
+  "scenario": 7,
+  "must_fail": [
+   "W7 credentials stay out of the backup"
+  ],
+  "must_pass": [
+   "W7 the backup boundary is unchanged"
+  ]
+ },
+ {
+  "id": "B6-restore-wipes-credentials",
+  "desc": "a restore removes this browser's own saved credentials",
+  "scenario": 7,
+  "must_fail": [
+   "W7 after the restore this browser"
+  ],
+  "must_pass": [
+   "W7 restoring that backup completes"
+  ]
+ },
+ {
+  "id": "B7-export-text-mentions-viz",
+  "desc": "the export dialog text mentions the visualizer",
+  "scenario": 7,
+  "must_fail": [
+   "W7 the export dialog text does not mention the visualizer"
+  ],
+  "must_pass": [
+   "W7 the backup boundary is unchanged"
+  ]
+ }
+]

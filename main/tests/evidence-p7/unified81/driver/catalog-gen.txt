@@ -1,0 +1,2 @@
+81 mutants written
+catalog-gen exit=0

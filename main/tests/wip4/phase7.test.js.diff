@@ -1,0 +1,20 @@
+--- /home/claude/p7-wip4-before/frozen/tests/phase7.test.js	2026-11-15 11:37:01.763743834 +0700
++++ phase7.test.js	2026-11-15 20:46:57.020299190 +0700
+@@ -421,13 +421,12 @@
+     const pb = await playTrack(page); rec('W3 prerequisite: a local song is really playing so a stray global shortcut would be visible (currentTime advanced, volume 55%)', pb.ok, J(pb));
+     const gated = fn => pb.ok ? fn() : withMissing('local playback did not start', fn); let w3reopened = false;
+     await gated(async () => {
+-      const t0 = await page.evaluate(() => A.currentTime), w0 = Date.now();
++      const kpl = () => page.evaluate(() => ({ t: A.currentTime, w: performance.now() / 1000, vol: S.vol, muted: S.muted, paused: A.paused }));   // WIP4: one reading of REAL playback state (currentTime, page clock, volume, mute, paused)
+       await page.click('#viz label:has-text("LED bars")'); await sleep(100);
+-      const seq = [['ArrowRight', 'scope'], ['ArrowDown', 'spec'], ['ArrowRight', 'mirror'], ['ArrowLeft', 'spec'], ['ArrowUp', 'scope'], ['ArrowLeft', 'leds']], bad = [];
+-      for (const [k, want] of seq) { await page.keyboard.press(k); await sleep(120); const m = await modeNow(page), ls = (await lsOf(page))['ps-viz'], cvs = await analyze(page); const exp = want === 'leds' ? undefined : want; if (m.checked !== want || m.dv !== want || ls !== exp) bad.push({ k, want, m, ls }); }
++      const seq = [['ArrowRight', 'scope'], ['ArrowDown', 'spec'], ['ArrowRight', 'mirror'], ['ArrowLeft', 'spec'], ['ArrowUp', 'scope'], ['ArrowLeft', 'leds']], bad = [], steps = [];
++      for (const [k, want] of seq) { const pre = await kpl(); await page.keyboard.press(k); await sleep(120); const post = await kpl(); steps.push({ k, dtPlay: +(post.t - pre.t).toFixed(3), dtWall: +(post.w - pre.w).toFixed(3), volBefore: pre.vol, volAfter: post.vol, muted: post.muted, paused: post.paused }); const m = await modeNow(page), ls = (await lsOf(page))['ps-viz'], cvs = await analyze(page); const exp = want === 'leds' ? undefined : want; if (m.checked !== want || m.dv !== want || ls !== exp) bad.push({ k, want, m, ls }); }
+       rec('W3 the arrow keys move and select inside the group (Right/Down next, Left/Up previous): six presses give scope, spec, mirror, spec, scope, leds, and each choice is applied to the canvas mode and stored (LED bars removes the key)', bad.length === 0, J(bad));
+-      const t1 = await page.evaluate(() => A.currentTime), v1 = await page.evaluate(() => ({ vol: S.vol, muted: S.muted, paused: A.paused })), el = (Date.now() - w0) / 1000;
+-      rec('W3 those arrow presses did not trigger the global shortcuts: no 5 s seek (currentTime advanced by about the elapsed time only), the volume is still 55%, not muted and still playing', Math.abs((t1 - t0) - el) < 3.2 && v1.vol === .55 && !v1.muted && !v1.paused, J({ dt: t1 - t0, el, v1 }));
++      rec('W3 those arrow presses did not trigger the global shortcuts: measured at EACH of the six presses separately (WIP4: so opposing keys cannot cancel each other) playback advanced by about the elapsed time (no 5 s seek in either direction: within 1 s), the volume did not change at that press (and was 55% at the start), it stayed not muted and still playing', steps.length === 6 && steps[0].volBefore === .55 && steps.every(x => Math.abs(x.dtPlay - x.dtWall) < 1 && x.volAfter === x.volBefore && x.muted === false && x.paused === false), J(steps));
+       await page.keyboard.press('q'); await page.keyboard.press('m'); await page.keyboard.press('s'); await sleep(150);
+       const g2 = await page.evaluate(() => ({ np: document.body.classList.contains('np-open'), muted: S.muted, shuffle: S.shuffle }));
+       rec('W3 letter shortcuts typed while a radio has focus (q, m, s) do nothing: the panel stays open, not muted, shuffle unchanged', g2.np && !g2.muted && g2.shuffle === false, J(g2));

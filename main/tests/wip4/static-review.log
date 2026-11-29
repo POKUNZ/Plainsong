@@ -1,0 +1,14 @@
+node --check phase7.test.js: 0
+ast.parse mutants_7.py ok
+ast.parse mutant_verdict_7.py ok
+ast.parse test_mutant_verdict_7.py ok
+ast.parse make_viz_archives.py ok
+bash -n run_mutants_7.sh 0
+bash -n run_matrix.sh 0
+harness rec() literal names before/after: 133 133
+  REMOVED/CHANGED: W3 those arrow presses did not trigger the global shortcuts: no 5 s seek (currentTime advanced by about the elapsed time only), the volume is still 55%, not muted and still playing
+  ADDED/CHANGED: W3 those arrow presses did not trigger the global shortcuts: measured at EACH of the six presses separately (WIP4: so opposing keys cannot cancel each other) playback advanced by about the elapsed time (no 5 s seek in either direction: within 1 s), the volume did not change at that press (and was 55% at the start), it stayed not muted and still playing
+expected check names (run1 control names, minus renamed, plus renamed): 162 -> 162 unique 162 {'W0': 13, 'W1': 29, 'W2': 19, 'W3': 21, 'W4': 20, 'W5': 22, 'W6': 12, 'W7': 23, 'inventory': 1, 'network': 2}
+mutants 81 needles checked: 178 unresolved or ambiguous: 0
+81 ids, same order; definitions changed: ['A4-shortcuts-leak'] ; every variant index/style sha identical to WIP3: True
+catalog mutants.json sha256: WIP3 155afade91c680ea582da3bbc62fdd20c39259eab5368408f4e8ed579b4e7517 WIP4 ccc19c0acbc2db698561cba1d710ee21fcaccc9c343fa5bf9b8b50485de6cc3a
