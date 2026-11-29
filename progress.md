@@ -19,4 +19,7 @@
 **Done and promoted (November 11, 2026).** Create rule-based smart playlists from presets or configurable matching and sorting rules. Membership updates live as library activity or song details change, and smart playlists are included in backup and restore.
 
 ## Phase 6 — Custom accent and LED colors
-**Planned — not released.** Custom accent and LED colors, with a reset option, remain queued; no verified Phase 6 implementation or promotion is present on main.
+**Done and promoted.** Customize accent and LED colors, with a reset option; color settings stay local to the browser and are excluded from backups.
+
+## Phase 7 — Extra visualizers and selector
+**Checkpoint promoted; separate successor verification remains incomplete.** Add Waveform, Spectrogram, Mirror, and Off alongside the existing LED bars, with a visualizer selector. The selected mode is stored in this browser only and excluded from backups. The original 14-suite matrix recorded 4,008/4,011 checks, including three documented legacy failures.
