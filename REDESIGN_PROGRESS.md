@@ -80,7 +80,9 @@
 - [x] Verify malformed parser inputs return an empty metadata object without throwing.
 - [x] Add a browser decode check before saving imported files; reject zero-byte and unreadable inputs with a skipped-file count (BUG-05 remediation implemented).
 - [ ] Verify the import guard against all 11 corrupt fixtures and re-import the seven valid real-file fixtures.
-- [x] Complete a static source audit of the legacy ID3 reader and FLAC/Ogg/MP4 metadata parser; record confirmed TXXX/USLT lyrics gap and additional edge-case coverage needs in `METADATA_AUDIT.md`.\n- [ ] Add ID3 TXXX/USLT regression fixtures and support for lyrics stored in TXXX descriptions.\n- [x] Add M4A genre (`©gen`), release date (`©day`), composer (`©wrt`), and disc (`disk`) atom extraction; preserve these fields in imported track records.
+- [x] Complete a static source audit of the legacy ID3 reader and FLAC/Ogg/MP4 metadata parser; record confirmed TXXX/USLT lyrics gap and additional edge-case coverage needs in `METADATA_AUDIT.md`.
+- [x] Add ID3 TXXX/USLT lyrics decoding for `USLT`/`LYRICS` descriptions, with UTF-8 and UTF-16 fixture coverage (browser run pending).
+- [x] Add M4A genre (`©gen`), release date (`©day`), composer (`©wrt`), and disc (`disk`) atom extraction; preserve these fields in imported track records.
 - [x] Extend the generated M4A fixture with expectations for genre, date, composer, and disc.
 - [ ] Run the expanded metadata smoke page in Chromium and verify the new fields survive import/backup.
 - [ ] Review parser edge cases (large artwork, fragmented Ogg packets, MP4 atom placement, malformed tags) beyond the cases already exercised.
