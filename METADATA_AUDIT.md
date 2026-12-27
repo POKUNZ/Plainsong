@@ -13,15 +13,13 @@
 
 ## Findings
 
-### AUDIT-META-01 — MP3 TXXX-described USLT lyrics are not supported
+### AUDIT-META-01 — MP3 TXXX-described USLT lyrics
 
-**Status:** Confirmed by source inspection; matches the first QA report.
+**Status:** Implemented in source; browser verification pending.
 
-The ID3 parser handles `USLT` / `ULT` frames but has no `TXXX` branch. Some encoders place a lyrics payload in a user-defined text frame (`TXXX`) whose description is `USLT`. Such files will not populate `out.lyrics` even though ordinary `USLT` frames work.
+The ID3v2 reader now delegates TXXX frame decoding to a bounded helper that accepts only `USLT` or `LYRICS` descriptions, respects the frame's text encoding and terminator width, and ignores unrelated user-defined text. Ordinary `USLT` / `ULT` frame handling remains unchanged.
 
-**Recommended fix:** parse TXXX's encoded description and value using the frame's text encoding and null-terminator width; when the description (case-insensitive) is `USLT` or `LYRICS`, use its value as lyrics. Do not treat arbitrary TXXX values as lyrics.
-
-**Required test:** synthetic ID3v2 fixtures for UTF-8 and UTF-16 descriptions, plus an ordinary USLT control fixture. Verify the lyrics survive import and display in the Now Playing Lyrics panel.
+**Fixture coverage added:** UTF-8 TXXX lyrics, UTF-16 TXXX lyrics, and a negative unrelated-description fixture. The fixtures are in `main/tests/metadata-reader.test.html`; they have not yet been run in Chromium. The Now Playing Lyrics panel still needs end-to-end verification.
 
 ### AUDIT-META-02 — MP4/M4A atom coverage is intentionally narrow
 
