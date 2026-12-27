@@ -3034,6 +3034,7 @@
       const t = e.target;
       if (t.id === 'libSort') { S.view.sort = t.value; fillSongs(); }
       else if (t.id === 'groupSort') { S.view.groupSort = t.value; fillGroups(); }
+      else if (t.id === 'groupAlbumRemove') { const b = $('[data-act="removeAlbumSelected"]'); if (b) b.disabled = !t.value; }
       else if (t.id === 'libRate') { S.view.rate = t.value; fillSongs(); }
       else if (t.classList && t.classList.contains('spd-pitch')) { S.pitch = t.checked; applyRate(); syncSpeed(); saveSession(); }
       else if (t.id === 'eqPreset' && EQ_PRESETS[t.value]) {
