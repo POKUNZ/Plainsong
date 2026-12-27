@@ -28,27 +28,25 @@ Feature availability depends on the current source version and browser support.
 
 ## Screenshots
 
-The screenshots below show the **current redesigned Plainsong interface (M1–M6)**. This is the interface before the next round of UI/UX redesign and refinement planned for **M10 — UI/UX Polish, Responsive Design & Accessibility**.
-
-The screenshots are provided as a reference to the current state and should not be considered the final M10 interface.
-
-> Album artwork and titles remain the property of their respective rights holders and are displayed solely for interface demonstration purposes. The full screenshot gallery is stored on the [**M7 redesign branch**](https://github.com/POKUNZ/Plainsong/tree/redesign/milestone-7-playlist-integration), but the screenshots there still show the pre-M10 interface; they do not represent the upcoming M10 redesign.
+The screenshots show the redesigned interface from **M1–M6**, as currently developed on the [M7 redesign branch](https://github.com/POKUNZ/Plainsong/tree/redesign/milestone-7-playlist-integration). They represent the current pre-M10 interface, not the planned M10 refinements.
 
 | Library — Songs | Library — Albums |
 |:---:|:---:|
 | ![Library songs](https://raw.githubusercontent.com/POKUNZ/Plainsong/redesign/milestone-7-playlist-integration/screenshots/library-songs.webp) | ![Library albums](https://raw.githubusercontent.com/POKUNZ/Plainsong/redesign/milestone-7-playlist-integration/screenshots/library-albums.webp) |
 
-![Now Playing](https://raw.githubusercontent.com/POKUNZ/Plainsong/redesign/milestone-7-playlist-integration/screenshots/now-playing.webp)
+![Library — Songs (Active Playback)](https://raw.githubusercontent.com/POKUNZ/Plainsong/redesign/milestone-7-playlist-integration/screenshots/now-playing.webp)
+
+> Album artwork and titles remain the property of their respective rights holders and are displayed solely for interface demonstration purposes.
 
 ## Run locally
 
-You can serve the app with any static HTTP server. With Python:
+To run the redesigned version shown in the screenshots, clone the active M7 redesign branch:
 
-1. Clone this repository:
+1. Clone the repository and switch to the redesign branch:
 
    ```bash
-   git clone https://github.com/POKUNZ/Plainsong.git
-   cd Plainsong/main
+   git clone -b redesign/milestone-7-playlist-integration https://github.com/POKUNZ/Plainsong.git
+   cd Plainsong
    ```
 
 2. Start a local server:
