@@ -145,3 +145,7 @@ No `LICENSE` file is being added until the applicable licensing terms and rights
 ## Status
 
 The redesign is being implemented in isolated milestone branches. M1 establishes the visual system, M2 refreshes the application shell, and M3 improves local album and artist browsing with live filtering and sorting. Browser-based visual and interaction verification is still pending; these changes should be treated as implemented but not yet fully verified.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on bug reports, testing, documentation, and proposed changes.
