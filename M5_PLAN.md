@@ -18,6 +18,13 @@ These existing paths should be audited and tested before they are rewritten.
 
 ## M5 work packages
 
+### M5.0 — Settings information architecture
+- [x] Add a dedicated Settings entry in the desktop header.
+- [x] Remove the Sound tab from Now Playing; retain Up next and Lyrics.
+- [x] Move equalizer controls and playback speed, A–B loop, and sleep timer into Settings, grouped into Audio & Sound and Playback.
+- [ ] Browser-verify the Settings dialog and all moved controls at laptop/desktop sizes; perform a basic iPad/tablet check.
+- [ ] Review whether visualizer mode selection belongs in Settings or should remain in Now Playing.
+
 ### M5.1 — Audit and harden existing editors
 - [ ] Trace Edit info from menu entry through validation, persistence, refresh, and backup/restore.
 - [ ] Trace Edit cover and verify image validation, size limits, persistence, and revert behaviour.
