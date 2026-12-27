@@ -1,0 +1,129 @@
+# Plainsong
+
+**A local-first music library and player.**
+
+Plainsong is a browser-based music player built around your own collection. Import audio from your computer, organize your library, build playlists, and listen through a persistent player — with optional discovery from Audius and the Internet Archive.
+
+This repository is an **independent development fork** of [Schmovement/Plainsong](https://github.com/Schmovement/Plainsong). It is not the original upstream project and is not affiliated with its original author.
+
+> **Project direction:** this fork is being prepared for a redesign inspired by the clarity and minimalism of modern music clients such as Monochrome. The goal is to keep Plainsong local-first: your music collection remains the centre of the experience. Monochrome is a design reference, not a codebase or backend dependency.
+
+---
+
+## At a glance
+
+- **Local-first playback** — import audio files or folders from your device.
+- **Library management** — browse, search, sort, and filter your collection.
+- **Playlists** — create playlists, like tracks, and build rule-based smart playlists.
+- **Track details** — edit saved track information and customize cover artwork.
+- **Listening controls** — queue, shuffle, repeat, playback speed, volume, and A–B looping.
+- **Sound tools** — equalizer presets and selectable audio visualizers.
+- **Library safety** — export and restore library backups.
+- **Music discovery** — search supported Audius and Internet Archive catalogues.
+- **Lyrics** — retrieve available lyrics through LRCLIB.
+
+Feature availability can vary by browser and by the source of a track. See the project progress notes before relying on a feature as release-ready.
+
+## Screenshots
+
+Screenshots will be added after the redesign has a stable, representative interface.
+
+## Current architecture
+
+The current application is intentionally lightweight:
+
+- Vanilla HTML, CSS, and JavaScript.
+- A single-page interface in `main/index.html`, with styling in `main/style.css`.
+- No Node.js build pipeline or package installation is required by the current source.
+- IndexedDB is used for persistent library data and locally imported audio; browser local storage is used for small preferences.
+- Audius, the Internet Archive, and LRCLIB are accessed through their public web endpoints.
+
+The current source includes local metadata reading and editing. **Automatic metadata matching through MusicBrainz and automatic cover lookup through the Cover Art Archive are planned ideas, not implemented features in this fork yet.**
+
+## Run locally
+
+You can serve the app with any static HTTP server. Python is one simple option.
+
+1. Clone this repository:
+
+   ```bash
+   git clone https://github.com/POKUNZ/Plainsong.git
+   cd Plainsong/main
+   ```
+
+2. Start a local server:
+
+   ```bash
+   python -m http.server 8000
+   ```
+
+3. Open [http://localhost:8000](http://localhost:8000) in a modern browser.
+
+No build or dependency-install step is needed for the current source.
+
+### Browser notes
+
+A current Chromium-based browser (such as Chrome or Edge) is a sensible starting point for local testing. Persistent library storage depends on IndexedDB being available. Folder import uses the browser's directory-upload input, so support and behaviour can differ between browsers.
+
+If IndexedDB is unavailable or blocked, the app may still open, but imported library data will not persist after the current visit. Keep a backup before clearing browser site data or changing browser profiles.
+
+## Using your local library
+
+1. Open Plainsong through the local server.
+2. Choose **Import music** to select audio files, or **Import folder** to select a music folder.
+3. Browse your imported collection from the Library view.
+4. Use the player controls to play tracks and manage the queue.
+5. Create playlists, rate or like tracks, and customize track details as needed.
+6. Use **Back up library** regularly to export a copy of your collection data and supported local audio.
+
+Plainsong does not automatically gain access to every folder on your computer. You choose the files or folder through the browser's file picker.
+
+## Project roadmap
+
+The redesign will be developed in milestones so the existing player and library are not discarded without review.
+
+| Milestone | Focus |
+| --- | --- |
+| 0 | Source audit, baseline verification, project documentation, and README |
+| 1 | Visual identity and reusable design system |
+| 2 | Main interface and navigation redesign |
+| 3 | Local library experience |
+| 4 | Metadata intelligence and external metadata lookup |
+| 5 | Metadata editor and library management |
+| 6 | Playback experience |
+| 7 | Regression testing, optimization, and release preparation |
+
+The roadmap describes intended work, not a promise that every item is already available.
+
+## Project structure
+
+```text
+.
+├── README.md
+├── progress.md
+└── main/
+    ├── index.html
+    ├── style.css
+    ├── BACKUP_FORMAT.md
+    ├── PLAINSONG_LEDGER.md
+    ├── progress.md
+    └── tests/
+```
+
+The root `progress.md` is the concise feature/phase summary. The detailed implementation ledger and test material live under `main/`.
+
+## Attribution
+
+Plainsong began as a project by [Schmovement](https://github.com/Schmovement). This repository is an independent fork for continued development, testing, and experimentation. Original work remains attributable to its respective author(s).
+
+This fork's redesign direction and future changes should not be confused with official upstream releases.
+
+## License and permissions
+
+No license file was present in the inspected upstream repository or this fork when this README was prepared. **Do not assume that the source is available for unrestricted reuse, redistribution, or relicensing.** The fork's licensing and redistribution status needs to be clarified with the original rights holder before publishing releases or distributing modified copies.
+
+Third-party services and their content remain subject to their own terms and policies.
+
+## Status
+
+The redesign is at the preparation and audit stage. Existing features are being reviewed before the interface or application architecture is changed. Documentation and feature claims will be updated as implementation and verification progress.
