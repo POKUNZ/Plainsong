@@ -93,8 +93,8 @@ The active fork redesign checklist and current blockers are tracked in [REDESIGN
 
 The redesign will be developed in milestones so the existing player and library are not discarded without review.
 
-| Milestone | Focus |
-| --- | --- |
+| Milestone | Focus | Status |
+| --- | --- | --- |
 | 0 | Source audit, baseline verification, project documentation, and README | **Completed** |
 | 1 | Visual identity and reusable design system | **Completed** |
 | 2 | Main interface and navigation redesign | **Completed** |
