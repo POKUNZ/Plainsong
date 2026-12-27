@@ -26,7 +26,7 @@ The Now Playing panel currently displays artwork, track metadata, the audio mete
 
 ### Browser acceptance checklist
 - [ ] Up next still shows artwork, metadata, visualizer, and queue as before.
-- [ ] Lyrics hides/collapses artwork, metadata, meter, and visualizer controls.
+- [x] Lyrics hides/collapses artwork, metadata, meter, and visualizer controls (basic local-browser check confirmed by the user).
 - [ ] Lyrics receives the freed vertical space and remains scrollable.
 - [ ] Switching tabs repeatedly does not interrupt audio or mutate the queue/current track.
 - [ ] Returning to Up next restores the original layout.
@@ -34,6 +34,10 @@ The Now Playing panel currently displays artwork, track metadata, the audio mete
 - [ ] Check laptop/desktop, including 1920×1080.
 - [ ] Perform a basic iPad/tablet-sized viewport check.
 - [ ] Check empty lyrics, long lyrics, timed/scrolling lyrics, and track changes while Lyrics is selected.
+
+### Current implementation note — 27 December 2026
+
+M6.0's tab-specific layout is implemented and the user confirmed that the Lyrics panel displays correctly in the local browser after the JavaScript syntax error was fixed. The Settings header icon was also changed to a sliders-style SVG without changing its action. Only the basic Lyrics-panel display is counted as verified; the remaining acceptance items below are still open unless explicitly checked.
 
 ## M6.1 — Playback behaviour regression (after M6.0)
 - [ ] Verify play/pause, seek, volume, mute, and playback speed.
