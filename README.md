@@ -101,9 +101,11 @@ The roadmap describes intended work, not a promise that every item is already av
 
 This fork's initial static audit found a substantial existing test harness under `main/tests/`, including browser suites for player behaviour, backup/restore, metadata, cover art, ratings, smart playlists, colours, and visualizers.
 
-The detailed project ledger identifies Phase 7 as a release candidate whose exact fresh-extract fourteen-suite matrix is pending, and Phase 8 as queued. The root phase summary previously described Phase 8 as complete; that conflicts with the detailed ledger and inspected application source. See [AUDIT.md](AUDIT.md) for the reconciliation.
+Upstream later published a P7 promotion receipt dated 2026-11-16. It records a canonical checkpoint SHA-256, a fresh-extract fourteen-suite matrix result of 4,008/4,011 checks, and exactly three documented obsolete legacy failures. The receipt supersedes the pre-promotion wording retained in the in-archive ledger and progress notes. The exact 29,166,161-byte checkpoint ZIP is not present in the upstream Git tree or its Releases list, so this fork has not independently hashed or extracted that archive.
 
-The test harness is development-only. Its documented requirements include Node.js, Playwright, Chrome/Chromium, Python 3, curl, and GNU timeout. The documented matrix runner is `main/tests/run_matrix.sh`. The initial audit did not execute the matrix, so no fresh test pass is claimed here.
+Phase 8 remains disputed: the upstream root `progress.md` describes Document Picture-in-Picture as complete, but the detailed ledger and P7 promotion receipt say no Phase 8 work was done, and the current `main/index.html` search found no Document Picture-in-Picture implementation. This fork therefore treats Phase 8 as **NOT VERIFIED** until the source and evidence are reconciled.
+
+The test harness is development-only. Its documented requirements include Node.js, Playwright, Chrome/Chromium, Python 3, curl, and GNU timeout. The documented matrix runner is `main/tests/run_matrix.sh`. The upstream matrix result is recorded as upstream evidence; this fork has not rerun it locally. See [AUDIT.md](AUDIT.md) for the evidence boundaries.
 
 ## Project structure
 
