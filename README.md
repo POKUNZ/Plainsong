@@ -132,9 +132,13 @@ The redesign will be developed in milestones so the existing player and library 
 
 The roadmap describes intended work, not a promise that every item is already available.
 
-### Completed milestones — M1–M6
+### Development contributions and completed milestones — M1–M6
 
-M1–M4 were completed during one concentrated day of development. M5–M6 were completed during the same overall development period, with assistance from Schmovement and QA support from OpenCode. M6 includes the tab-specific Lyrics / Up next layout, playback experience checks, bulk track removal, and album removal. The detailed playback scope is retained in [M6_PLAN.md](M6_PLAN.md).
+- **M1–M3 — UI/UX redesign:** POKUNZ redesigned the visual identity, design system, main interface, navigation, and local-library experience on top of Schmovement's existing codebase.
+- **M4–M5 — Feature development:** POKUNZ carried out the implementation work, using feature clarifications from Schmovement together with requirements and ideas defined independently by POKUNZ.
+- **M5–M7 — QA support:** OpenCode assisted with QA and testing. OpenCode's testing assistance is not presented as authorship of the implementation.
+
+M6 includes the tab-specific Lyrics / Up next layout, playback experience checks, bulk track removal, and album removal. The detailed playback scope is retained in [M6_PLAN.md](M6_PLAN.md).
 
 ### Current milestone — M7 Playlist Import
 
@@ -279,7 +283,7 @@ No `LICENSE` file is being added until the applicable licensing terms and rights
 
 ## Status
 
-**M0–M6 are completed. M7 is in progress.** M1–M4 were completed during one concentrated day of development. M5–M6 were completed during the same overall development period, with assistance from Schmovement and QA support from OpenCode.
+**M0–M6 are completed. M7 is in progress.** M1–M3 were UI/UX redesign work by POKUNZ on top of Schmovement's codebase. M4–M5 implementation was carried out by POKUNZ, guided by Schmovement's feature clarifications and POKUNZ's own requirements and ideas. OpenCode provided QA and testing assistance during M5–M7.
 
 M7 has a working standalone M3U/M3U8 parser with 19/19 browser tests passing, plus the initial Library interface entry and dedicated playlist file input. The end-to-end import flow is not complete: file reading, matching against local Library tracks, ambiguity and missing-track handling, preview, confirmation, persistence, and integration QA remain.
 
