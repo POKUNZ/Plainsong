@@ -49,15 +49,17 @@ The MusicBrainz and Cover Art Archive ideas belong in a future milestone. They m
 
 ## Phase and verification reconciliation
 
-The root `progress.md` previously described Phase 8 as completed. However:
+The upstream root `progress.md` describes Phase 8 (Document Picture-in-Picture) as completed. However, the detailed ledger still contains pre-promotion Phase 7 wording and says Phase 8 was not started; the P7 promotion receipt explicitly records `not_done_by_this_step: no ... Phase 8`; and a code search of the current upstream `main` branch found no `documentPictureInPicture` or `requestWindow` implementation identifier. The Phase 8 claim is therefore contradictory and is **not accepted as verified** by this fork. The fork's root `progress.md` remains corrected to mark Phase 8 as NOT IMPLEMENTED / NOT VERIFIED pending direct source and evidence reconciliation.
 
-- The detailed `main/PLAINSONG_LEDGER.md` says Phase 7 is a release candidate, not promoted, and Phase 8 is queued.
-- `main/tests/evidence-p7/README.txt` explicitly says the fresh-extract fourteen-suite matrix for the exact Phase 7 candidate is pending.
-- The inspected `main/index.html` contains no Document Picture-in-Picture implementation.
+### P7 promotion evidence discovered after the initial audit
 
-For this fork's working status, the detailed ledger and source inspection take precedence over the contradictory short summary. The fork's root `progress.md` was corrected to mark Phase 8 as not implemented / not verified. Earlier summary claims remain historical and were not independently reproduced in this audit.
+Upstream published `main/tests/evidence-p7-post-promotion/P7-PROMOTION-RECEIPT.json` and an external SHA-256 record. The receipt states that `plainsong-checkpoint-p7.zip` is a byte-for-byte copy of `plainsong-checkpoint-p7-c1.zip`, with SHA-256 `165d32ceaaddb605b119443667c4d404df49ebdae08f82da27dd766a26a91b6e` and size 29,166,161 bytes. It records the fresh-extract fourteen-suite matrix as 4,008/4,011 checks, with exactly three obsolete historical failures and wrapper exit code 0. It also records the earlier P7 gates (full suite 162/162, classifier 109/109, unified mutation 81/81).
 
-The test documentation records three known obsolete failures in original legacy suites: original Phase 2B (188/189), original Phase 1 (224/225), and original Phase 2A (215/216). Adapted suites exist for the changed behaviour. These legacy results must remain explicitly documented; do not weaken or silently rewrite the original tests.
+The receipt supersedes the pre-promotion wording in the archived candidate's ledger/progress/README. Its caveats must travel with the result: the packaged matrix2 validator returned `validation_rc=1` and was externally adjudicated as a timing/name bookkeeping false alarm; an earlier matrix invocation was aborted by VM restart and was not counted; and the three legacy failures are intentionally retained. The fork did not run these tests and must describe them as **upstream-reported evidence**, not its own verification.
+
+The exact 29,166,161-byte checkpoint ZIP is not present in the upstream Git tree's evidence directory, and the repository Releases endpoint returned no release assets. The evidence records are present, but the binary checkpoint itself has not been obtained in this audit. The upstream and fork `main/` directory tree SHA is identical (`fc102e3c8dac109584a8c4641ff9462164844590`), which establishes that the tracked application directory contents currently match; it does not substitute for independently validating the external ZIP.
+
+The test documentation records three known obsolete failures in original legacy suites: original Phase 2B, original Phase 1, and original Phase 2A. The P7 receipt describes their exact observed outcomes and they must remain explicitly documented; do not weaken or silently rewrite the original tests.
 
 ## Test harness and required release gate
 
