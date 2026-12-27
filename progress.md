@@ -33,7 +33,7 @@
 ## Phase 7 — Extra Visualizers and Selector
 - **New visualizer modes:** Add Waveform, Spectrogram, Mirror, and Off alongside the existing LED bars.
 - **Mode selector:** Switch visualizers and keep the selected mode in the current browser; it is excluded from backups.
-- **Compatibility report:** The original 14-suite matrix recorded 4,008/4,011 checks, including three documented legacy failures. Separate successor verification remains incomplete.
+- **Compatibility report:** Upstream's later P7 promotion receipt records a fresh-extract 14-suite matrix of 4,008/4,011 checks, with exactly three documented obsolete legacy failures. This is upstream-reported evidence, not an independent test run by this fork.
 
 ## Phase 8 — Document Picture-in-Picture and Fallback
 - **Status correction during fork audit:** The detailed `main/PLAINSONG_LEDGER.md` records Phase 8 as queued, and the inspected `main/index.html` contains no Document Picture-in-Picture implementation. Treat Phase 8 as **NOT IMPLEMENTED / NOT VERIFIED** in this fork until the discrepancy is resolved.
