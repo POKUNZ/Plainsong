@@ -102,13 +102,28 @@ The redesign will be developed in milestones so the existing player and library 
 | 4 | Metadata intelligence (embedded tags) | **Completed** |
 | 5 | Metadata editor and library management | **Completed** |
 | 6 | Playback experience | **Completed** |
-| 7 | External playlist integration (starting with YouTube Music URL import) | **In progress — planning** |\n| 8 | Final regression QA, optimization, and release preparation | Not started |
+| 7 | M3U/M3U8 playlist import and local library matching | **In Progress** |\n| 8 | Final regression QA, optimization, and release preparation | Not started |
 
 The roadmap describes intended work, not a promise that every item is already available.
 
-### Completed milestone — M6 Playback Experience
+### Completed milestones — M1–M6
 
-M6 is complete following the user's confirmation that implementation and browser acceptance testing are finished. The milestone includes the tab-specific Lyrics / Up next layout, playback experience checks, bulk track removal, and album removal. The detailed plan is retained in [M6_PLAN.md](M6_PLAN.md).
+M1–M4 were completed during one concentrated day of development. M5–M6 were completed during the same overall development period, with assistance from Schmovement and QA support from OpenCode. M6 includes the tab-specific Lyrics / Up next layout, playback experience checks, bulk track removal, and album removal. The detailed plan is retained in [M6_PLAN.md](M6_PLAN.md).
+
+### Current milestone — M7 Playlist Import
+
+M7 introduces local M3U/M3U8 playlist import. The standalone playlist parser has been implemented and passed **19/19 browser-based tests**, covering basic parsing, metadata, edge cases, and parser security boundaries. The Library interface now includes an Import Playlist entry and a dedicated M3U/M3U8 file input. The end-to-end import workflow is still in progress and is not yet complete.
+
+Next steps:
+
+1. Read and parse a user-selected M3U/M3U8 file.
+2. Match playlist references against tracks already present in the local Library.
+3. Identify matched, ambiguous, and missing tracks without arbitrarily selecting duplicates.
+4. Present an import preview before making changes.
+5. Let the user confirm the playlist name and save the resulting playlist.
+6. Verify cancellation, persistence, storage failures, and backup/restore interaction in the browser.
+
+The planned workflow uses existing local Library tracks; it does not download external audio references.
 
 ## Verification status
 
@@ -177,12 +192,14 @@ The test harness is development-only. Its documented requirements include Node.j
 └── main/
     ├── index.html
     ├── metadata-reader.js
+    ├── playlist-import.js
     ├── style.css
     ├── BACKUP_FORMAT.md
     ├── PLAINSONG_LEDGER.md
     ├── progress.md
     └── tests/
-        └── metadata-reader.test.html
+        ├── metadata-reader.test.html
+        └── playlist-import-test.html
 ```
 
 The root `progress.md` is the concise feature/phase summary. The detailed implementation ledger and test material live under `main/`.
@@ -204,7 +221,7 @@ No `LICENSE` file is being added until the applicable licensing terms and rights
 
 ## Status
 
-M0–M6 are completed. M0 accepted the upstream P7 baseline based on a verified checkpoint archive and its published test receipt; the fourteen-suite matrix was not rerun independently. M1–M3 passed their original tested Chromium scenarios, with remaining regression coverage tracked separately for M8. Follow-up user-run checks visually passed the desktop BUG-01/02 cases shown and confirmed BUG-05 rejects four corrupt files. M4's embedded metadata reader is complete: MP3, FLAC, OGG, Opus, and M4A support passed 4/4 smoke tests and was exercised with seven real music files; unusually malformed tags can be corrected with an external tag editor such as Mp3tag. M5 is complete following user-run browser verification of Settings open/close, playback speed, A–B loop, removal of the legacy Sound button, Edit Info, Edit Cover, Remove from Library, backup/restore, and the 1920×1080 laptop layout. EQ persistence across reload was considered non-essential and was not a completion blocker. Sleep Timer was removed from the application. M6 — Playback Experience is complete following user-confirmed browser acceptance of the tab-specific Lyrics layout, playback behaviour, responsive checks, bulk track removal, and album removal. M7 — External Playlist Integration is now the active planning milestone, beginning with YouTube Music playlist URL import. M8 is reserved for final regression QA, optimization, and release preparation. Phone-specific responsive refinement remains a separate future enhancement and is not part of M7. The visual direction is Catppuccin Mocha, with Catppuccin Latte as the light-mode counterpart. See [REDESIGN_PROGRESS.md](REDESIGN_PROGRESS.md), [M5_PLAN.md](M5_PLAN.md), and [M6_PLAN.md](M6_PLAN.md).
+M0–M6 are completed. M0 accepted the upstream P7 baseline based on a verified checkpoint archive and its published test receipt; the fourteen-suite matrix was not rerun independently. M1–M3 passed their original tested Chromium scenarios, with remaining regression coverage tracked separately for M8. Follow-up user-run checks visually passed the desktop BUG-01/02 cases shown and confirmed BUG-05 rejects four corrupt files. M4's embedded metadata reader is complete: MP3, FLAC, OGG, Opus, and M4A support passed 4/4 smoke tests and was exercised with seven real music files; unusually malformed tags can be corrected with an external tag editor such as Mp3tag. M5 is complete following user-run browser verification of Settings open/close, playback speed, A–B loop, removal of the legacy Sound button, Edit Info, Edit Cover, Remove from Library, backup/restore, and the 1920×1080 laptop layout. EQ persistence across reload was considered non-essential and was not a completion blocker. Sleep Timer was removed from the application. M6 — Playback Experience is complete following user-confirmed browser acceptance of the tab-specific Lyrics layout, playback behaviour, responsive checks, bulk track removal, and album removal. M1–M4 were completed during one concentrated day of development; M5–M6 were completed during the same overall development period with assistance from Schmovement and QA support from OpenCode. M7 — Playlist Import is the active milestone: the M3U/M3U8 parser and initial Library UI entry are in place, and the parser passed 19/19 browser tests. End-to-end file reading, local-track matching, import preview, confirmation, persistence, and integration QA remain to be completed. M8 is reserved for final regression QA, optimization, and release preparation. Phone-specific responsive refinement remains a separate future enhancement and is not part of M7. The visual direction is Catppuccin Mocha, with Catppuccin Latte as the light-mode counterpart. See [REDESIGN_PROGRESS.md](REDESIGN_PROGRESS.md), [M5_PLAN.md](M5_PLAN.md), and [M6_PLAN.md](M6_PLAN.md).
 
 ## Contributing
 
