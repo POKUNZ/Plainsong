@@ -46,7 +46,7 @@ To run the redesigned version shown in the screenshots, clone the active M7 rede
 
    ```bash
    git clone -b redesign/milestone-7-playlist-integration https://github.com/POKUNZ/Plainsong.git
-   cd Plainsong
+   cd Plainsong/main
    ```
 
 2. Start a local server:
