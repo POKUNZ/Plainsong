@@ -52,6 +52,33 @@ M6.0's tab-specific layout is implemented and the user confirmed that the Lyrics
 - [ ] Perform a basic iPad/tablet layout and touch-interaction check.
 - [ ] Respect reduced-motion preferences for visualizer and lyric transitions.
 
+
+## M6.3 — Bulk remove tracks from Library (user-requested)
+
+### Problem
+Removing tracks one at a time is slow when the user wants to clean up several songs from the Library.
+
+### Intended behaviour
+- [ ] Add a clear multi-select mode or selection controls to the Library.
+- [ ] Allow selecting individual tracks and provide a Select All action for the current visible result set.
+- [ ] Show how many tracks are selected and provide a clear way to clear the selection.
+- [ ] Offer one bulk Remove from Library action for the selected tracks.
+- [ ] Show a confirmation that states the number of tracks to be removed before committing.
+- [ ] Reuse the existing safe removal path and preserve its IndexedDB/blob/playlist cleanup guarantees; do not create a separate deletion implementation.
+- [ ] Keep selection state predictable when searching, filtering, sorting, changing pages/views, or when a selected track is no longer visible.
+- [ ] Ensure cancellation leaves the library unchanged and successful removal updates the UI and persisted library consistently.
+
+### Acceptance checklist
+- [ ] Select and remove multiple tracks in one operation.
+- [ ] Select All applies to the intended visible set and is clearly communicated.
+- [ ] Cancel confirmation; verify no tracks are removed.
+- [ ] Confirm removal; verify all selected tracks disappear after reload.
+- [ ] Verify unrelated tracks, metadata, playlists, and audio playback remain intact.
+- [ ] Verify failure handling does not leave the in-memory library inconsistent with IndexedDB.
+- [ ] Check keyboard accessibility and laptop/desktop layout.
+
+This is a user-requested Library workflow improvement added to M6's scope. Although it is adjacent to M5 library management, it is tracked here as a focused usability follow-up rather than silently changing the accepted M5 completion status.
+
 ## Evidence and acceptance
 Record browser checks as **PASS**, **FAIL**, or **NOT TESTED**, including viewport and reproduction notes. M6.0 is not complete until the tab-specific layout and playback-preservation checks pass in a real browser. Source inspection alone is not a PASS.
 
