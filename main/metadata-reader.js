@@ -5,7 +5,7 @@
   const text = bytes => new TextDecoder('utf-8').decode(bytes).replace(/\0+$/g, '').trim();
   const atomText = (bytes, kind) => {
     try {
-      if (kind === 2) return new TextDecoder('utf-16be').decode(bytes).replace(/\\0+$/g, '').trim();
+      if (kind === 2) return new TextDecoder('utf-16be').decode(bytes).replace(/\0+$/g, '').trim();
       return text(bytes);
     } catch (_) { return text(bytes); }
   };
