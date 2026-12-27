@@ -4,7 +4,7 @@
 
 Plainsong is a browser-based music player built around your own collection. Import audio from your computer, organize your library, build playlists, and listen through a persistent player — with optional discovery from Audius and the Internet Archive.
 
-This repository is an **independent development fork** of [Schmovement/Plainsong](https://github.com/Schmovement). It is not the original upstream project and is not affiliated with its original author.
+This repository is an **independently maintained fork** of [Schmovement/Plainsong](https://github.com/Schmovement). It is not the official upstream project. The original author has granted permission for this fork to be independently developed, modified, and published.
 
 > **Project direction:** this fork is being prepared for a redesign inspired by the clarity and minimalism of modern music clients such as Monochrome. The goal is to keep Plainsong local-first: your music collection remains the centre of the experience. Monochrome is a design reference, not a codebase or backend dependency.
 
@@ -127,17 +127,20 @@ The test harness is development-only. Its documented requirements include Node.j
 
 The root `progress.md` is the concise feature/phase summary. The detailed implementation ledger and test material live under `main/`.
 
-## Attribution
+## Original project, attribution, and permission
 
-Plainsong began as a project by [Schmovement](https://github.com/Schmovement). This repository is an independent fork for continued development, testing, and experimentation. Original work remains attributable to its respective author(s).
+Plainsong originated in the project created by [Schmovement](https://github.com/Schmovement/Plainsong). This repository is an independent fork maintained by POKUNZ for continued development, testing, and experimentation.
 
-This fork's redesign direction and future changes should not be confused with official upstream releases.
+The original author has granted permission for this fork to be independently developed, modified, and published. The original project and its contributors retain attribution for their respective work. This repository is not the official upstream project, and changes made here should not be mistaken for official upstream releases.
 
-## License and permissions
 
-No license file was present in the inspected upstream repository or this fork when this README was prepared. **Do not assume that the source is available for unrestricted reuse, redistribution, or relicensing.** The fork's licensing and redistribution status needs to be clarified with the original rights holder before publishing releases or distributing modified copies.
+## Licensing
 
-Third-party services and their content remain subject to their own terms and policies.
+Permission from the original author to develop, modify, and publish this independent fork is **not the same as an open-source license** such as MIT or GPL.
+
+No general open-source license is declared for the inherited upstream code in this repository. This README does not relicense the original project or grant blanket permission to unrelated third parties to reuse, redistribute, or create derivative works from it. Anyone seeking rights beyond the permission granted specifically for this fork should contact the relevant copyright holder(s).
+
+No `LICENSE` file is being added until the applicable licensing terms and rights for the original code and fork contributions are explicitly settled. Third-party services and their content remain subject to their own terms and policies.
 
 ## Status
 
