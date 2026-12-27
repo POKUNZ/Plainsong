@@ -368,7 +368,7 @@
       queue: [], orig: [], qi: -1, cur: null, shuffle: false, repeat: 0,
       vol: .8, muted: false, rate: 1, pitch: true, ab: { a: null, b: null }, eq: Array(10).fill(0), eqPreset: 'Flat',
       view: { name: 'home' }, stack: [], lists: [], vtok: 0, npTab: 'queue',
-      sleep: null, counted: false, seeking: false, loadTok: 0, errCount: 0, lastSave: 0, resume: null, objUrl: null,
+      counted: false, seeking: false, loadTok: 0, errCount: 0, lastSave: 0, resume: null, objUrl: null,
       lyr: { id: null, lines: [], idx: -1 }, archTracks: []
     };
     const T = id => S.tracks.get(id) || S.cache.get(id);
@@ -689,7 +689,6 @@
       else toast('Several tracks failed to load. Check your connection.');
     }
     function onEnded() {
-      if (S.sleep && S.sleep.end) { S.sleep = null; toast('Sleep timer: playback stopped'); refreshSettings(); return; }
       if (abActive()) { A.currentTime = S.ab.a; A.play().catch(() => { }); return; }
       advance(1, true);
     }
@@ -711,23 +710,6 @@
       el.addEventListener('playing', () => { ok(); if (el === A) S.errCount = 0; });
       el.addEventListener('error', () => { if (el === A && el.getAttribute('src')) onError(); });
     });
-
-    function setSleep(v) {
-      S.sleep = null;
-      if (v === 'end') S.sleep = { end: true };
-      else if (v > 0) S.sleep = { at: Date.now() + v * 60000, min: v };
-      toast(v ? (v === 'end' ? 'Stopping after this song' : `Stopping in ${v} minutes`) : 'Sleep timer off', 1800); renderNPIf('sound');
-    }
-    setInterval(async () => {
-      if (!S.sleep || !S.sleep.at) return;
-      const left = S.sleep.at - Date.now();
-      const el = $('#sleepLeft'); if (el) el.textContent = left > 0 ? `Stops in ${fmt(left / 1000)}` : '';
-      if (left <= 0) {
-        S.sleep = null; const el2 = A, ep = S.epoch; for (let i = 10; i >= 0; i--) { if (ep !== S.epoch) { applyVol(); return; } el2.volume = Math.max(0, (S.muted ? 0 : Math.pow(S.vol, 1.6)) * i / 10); if (G && el2 === aL) G.gain.gain.value = el2.volume; await wait(220); }
-        if (ep !== S.epoch) { applyVol(); return; }
-        el2.pause(); applyVol(); toast('Sleep timer: good night'); renderNPIf('sound');
-      }
-    }, 1000);
 
     function sessionData() {
       const webs = [...new Set(S.queue)].map(T).filter(t => t && t.kind === 'web' && !S.tracks.has(t.id)).map(strip);
@@ -932,7 +914,6 @@
       const els = $$('#lyr .ll'); els.forEach((e, i) => e.classList.toggle('on', i === idx));
       const cur = els[idx]; if (cur) cur.scrollIntoView({ block: 'center', behavior: force ? 'auto' : 'smooth' });
     }
-    const sleepOn = v => v === 0 ? !S.sleep : v === 'end' ? !!(S.sleep && S.sleep.end) : !!(S.sleep && S.sleep.min === v);
     function settingsContent() {
       const names = Object.keys(EQ_PRESETS).concat(S.eqPreset === 'Custom' ? ['Custom'] : []);
       return `<div class="settings-sections">
@@ -948,9 +929,6 @@
           ${speedUI()}
           <h5>A–B loop</h5>
           ${abUI()}
-          <h5>Sleep timer</h5>
-          <div class="chips">${[['Off', 0], ['15 min', 15], ['30 min', 30], ['60 min', 60], ['End of song', 'end']].map(([l, v]) => `<button class="chip${sleepOn(v) ? ' on' : ''}" data-act="sleep" data-v="${v}">${l}</button>`).join('')}</div>
-          <p class="mono dim" id="sleepLeft" style="margin-top:10px"></p>
         </section>
       </div>`;
     }
@@ -2800,7 +2778,6 @@
       return kept ? `Theme set to ${v}. (Saved separately from the library: browsers can’t include it in the database commit.)` : `The browser wouldn’t save the theme setting, so ${v} applies for this visit only. Your library itself was restored.`;
     }
     async function rsRebuild() {
-      S.loadTok++; S.epoch = (S.epoch || 0) + 1; S.sleep = null; // a sleep timer set before the restore must not stop the restored session later
       for (const a of [aL, aW]) { try { a.pause(); a.removeAttribute('src'); a.load(); } catch (e) { } }
       A = aL; if (S.objUrl) { try { URL.revokeObjectURL(S.objUrl); } catch (e) { } S.objUrl = null; }
       S.tracks.clear(); S.cache.clear(); S.mem.clear(); S.archTracks = []; S.playlists = []; S.hist = [];
@@ -2906,7 +2883,6 @@
         case 'abSet': abSet(d.w); break;
         case 'abClear': abReset(); break;
         case 'abNudge': abNudge(d.w, +d.dt); break;
-        case 'sleep': setSleep(d.v === 'end' ? 'end' : +d.v); break;
       }
     }
     async function newPlaylistNamed(def, ids) {
