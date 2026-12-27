@@ -3,6 +3,12 @@
 (function (root) {
   'use strict';
   const text = bytes => new TextDecoder('utf-8').decode(bytes).replace(/\0+$/g, '').trim();
+  const atomText = (bytes, kind) => {
+    try {
+      if (kind === 2) return new TextDecoder('utf-16be').decode(bytes).replace(/\\0+$/g, '').trim();
+      return text(bytes);
+    } catch (_) { return text(bytes); }
+  };
   const u32be = (b, p) => ((b[p] * 0x1000000) + (b[p+1] << 16) + (b[p+2] << 8) + b[p+3]) >>> 0;
   const u32le = (b, p) => (b[p] | (b[p+1] << 8) | (b[p+2] << 16) | (b[p+3] << 24)) >>> 0;
   const eq = (b, p, s) => p + s.length <= b.length && s.split('').every((c,i)=>b[p+i]===c.charCodeAt(0));
@@ -89,13 +95,13 @@
           if(dn<16||q+dn>z) break;
           if(dt==='data'){
             const kind=u32be(b,q+8)&0xffffff, payload=b.subarray(q+16,q+dn);
-            if(type==='©nam'&&!out.title) out.title=text(payload);
-            else if((type==='©ART'||type==='aART')&&!out.artist) out.artist=text(payload);
-            else if(type==='©alb'&&!out.album) out.album=text(payload);
-            else if(type==='©lyr'&&!out.lyrics) out.lyrics=text(payload);
-            else if(type==='©gen'&&!out.genre) out.genre=text(payload);
-            else if(type==='©day'&&!out.date) out.date=text(payload);
-            else if(type==='©wrt'&&!out.composer) out.composer=text(payload);
+            if(type==='©nam'&&!out.title) out.title=atomText(payload,kind);
+            else if((type==='©ART'||type==='aART')&&!out.artist) out.artist=atomText(payload,kind);
+            else if(type==='©alb'&&!out.album) out.album=atomText(payload,kind);
+            else if(type==='©lyr'&&!out.lyrics) out.lyrics=atomText(payload,kind);
+            else if(type==='©gen'&&!out.genre) out.genre=atomText(payload,kind);
+            else if(type==='©day'&&!out.date) out.date=atomText(payload,kind);
+            else if(type==='©wrt'&&!out.composer) out.composer=atomText(payload,kind);
             else if(type==='disk'&&payload.length>=6) out.disc=(payload[2]<<8)|payload[3];
             else if(type==='trkn'&&payload.length>=6) out.track=(payload[2]<<8)|payload[3];
             else if(type==='covr'&&!out.coverBlob&&payload.length>100) out.coverBlob=new Blob([payload],{type:kind===14?'image/png':'image/jpeg'});
