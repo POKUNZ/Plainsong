@@ -80,6 +80,8 @@ Plainsong does not automatically gain access to every folder on your computer. Y
 
 ## Project roadmap
 
+The active fork redesign checklist and current blockers are tracked in [REDESIGN_PROGRESS.md](REDESIGN_PROGRESS.md). The initial source and verification findings are documented in [AUDIT.md](AUDIT.md).
+
 The redesign will be developed in milestones so the existing player and library are not discarded without review.
 
 | Milestone | Focus |
