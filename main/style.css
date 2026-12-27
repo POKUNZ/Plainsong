@@ -2624,7 +2624,13 @@ body {
 }
 .btn.danger {
   color: var(--led-r);
-  border-color: color-mix(in srgb, var(--led-r) 38%, var(--line));
+  background: color-mix(in srgb, var(--led-r) 12%, var(--raise));
+  border-color: color-mix(in srgb, var(--led-r) 42%, var(--line));
+}
+.btn.danger:hover {
+  background: color-mix(in srgb, var(--led-r) 20%, var(--raise));
+  border-color: var(--led-r);
+  filter: none;
 }
 .btn:disabled {
   opacity: .45;
