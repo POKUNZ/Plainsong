@@ -1,41 +1,56 @@
 # M6 — Playback Experience
 
-**Branch:** `redesign/milestone-5-metadata-editor`  
-**Primary targets:** laptop and desktop monitor; iPad/tablet as a secondary responsive check. Phone-specific refinement remains deferred unless a playback regression makes it necessary.
+**Branch:** `redesign/milestone-6-playback-experience`  
+**Base:** `redesign/milestone-5-metadata-editor`  
+**Primary targets:** laptop and desktop monitor (including 1920×1080); iPad/tablet as a secondary check. Phone-specific refinement remains deferred unless a playback regression requires it.
 
-## M6.0 — Now Playing panel and tab-specific layout
+## M6.0 — Tab-specific Now Playing layout
 
-- [ ] Keep the **Up next** tab's current listening context: Now Playing artwork/track details, live visualizer, and queue.
-- [ ] When **Lyrics** is active, hide or collapse the Now Playing artwork/details and visualizer section so lyrics receive the available panel height.
-- [ ] Ensure lyrics are not obscured, clipped, or pushed below an inaccessible scroll region by the visualizer/Now Playing section.
-- [ ] Keep lyric scrolling usable and independent from the Up next queue.
-- [ ] Switching between Up next and Lyrics must not break playback, queue state, or the selected track.
-- [ ] Verify the panel at laptop/desktop sizes and a basic iPad/tablet viewport.
+### Problem
+The Now Playing panel currently displays artwork, track metadata, the audio meter, and visualizer controls above the tab content for both **Up next** and **Lyrics**. When Lyrics is selected, this content takes up vertical space that should be available for reading lyrics.
+
+### Intended behaviour
+- **Up next:** preserve the current artwork, track metadata, visualizer, and queue composition.
+- **Lyrics:** hide/collapse the artwork, track metadata, audio meter, and visualizer controls so the lyrics panel receives the available height.
+- Lyrics must remain readable and independently scrollable; no unrelated panel content should cover or displace them.
+- Switching tabs must not pause/restart playback, seek, change the current track, or mutate the queue.
+- Returning to Up next restores its existing composition.
+- The selected tab and matching layout remain consistent after session restoration/reload.
+
+### Implementation direction
+- Prefer a small tab-state class on `body` and CSS scoped to the Now Playing panel.
+- Keep the current DOM and queue/lyrics renderers unless browser evidence shows a structural change is necessary.
+- Preserve `#npBody` flex sizing and internal scrolling when the upper section is collapsed.
+- Do not change IndexedDB, audio records, playback state, or audio-context lifecycle for this presentation-only fix.
+- Keep accessible tab state (`aria-selected`) and existing keyboard behaviour in sync.
+
+### Browser acceptance checklist
+- [ ] Up next still shows artwork, metadata, visualizer, and queue as before.
+- [ ] Lyrics hides/collapses artwork, metadata, meter, and visualizer controls.
+- [ ] Lyrics receives the freed vertical space and remains scrollable.
+- [ ] Switching tabs repeatedly does not interrupt audio or mutate the queue/current track.
+- [ ] Returning to Up next restores the original layout.
+- [ ] Reload/session restoration selects the correct tab and matching layout.
+- [ ] Check laptop/desktop, including 1920×1080.
+- [ ] Perform a basic iPad/tablet-sized viewport check.
 - [ ] Check empty lyrics, long lyrics, timed/scrolling lyrics, and track changes while Lyrics is selected.
 
-## M6.1 — Playback behaviour regression
-
+## M6.1 — Playback behaviour regression (after M6.0)
 - [ ] Verify play/pause, seek, volume, mute, and playback speed.
 - [ ] Verify previous/next, queue ordering, remove-from-queue, shuffle, and repeat.
 - [ ] Verify A–B loop and sleep timer after their move into Settings.
-- [ ] Verify visualizer modes (LED bars, Waveform, Spectrogram, Mirror, Off) and confirm they remain available in Up next.
-- [ ] Verify keyboard shortcuts and ensure lyric-panel interactions do not trigger unintended playback shortcuts.
-- [ ] Verify playback continues correctly when switching tabs, closing/reopening Now Playing, and changing tracks.
+- [ ] Verify visualizer modes remain available in Up next.
+- [ ] Verify keyboard shortcuts and ensure lyric interactions do not trigger unintended playback shortcuts.
+- [ ] Verify playback across tab switches and closing/reopening Now Playing.
 
 ## M6.2 — Responsive and accessibility checks
-
-- [ ] Check panel sizing, internal scrolling, and player controls at laptop and 1920×1080 desktop layouts.
+- [ ] Check panel sizing, internal scrolling, keyboard focus, and Escape/close behaviour.
 - [ ] Perform a basic iPad/tablet layout and touch-interaction check.
-- [ ] Check keyboard focus and Escape/close behaviour for the panel and tabs.
 - [ ] Respect reduced-motion preferences for visualizer and lyric transitions.
 
 ## Evidence and acceptance
-
-Record each browser check as **PASS**, **FAIL**, or **NOT TESTED**, with viewport and reproduction notes.
-
-M6 is complete when the Now Playing panel presents the correct content for each tab, lyrics remain readable and scrollable without being displaced by unrelated content, and the core playback/queue controls continue to work across tab changes and supported target layouts. Source inspection alone is not a PASS.
+Record browser checks as **PASS**, **FAIL**, or **NOT TESTED**, including viewport and reproduction notes. M6.0 is not complete until the tab-specific layout and playback-preservation checks pass in a real browser. Source inspection alone is not a PASS.
 
 ## Out of scope
-
-- Phone-specific layout polish, unless required to fix a playback regression.
+- Phone-specific layout polish unless required to fix a playback regression.
 - New streaming providers or changes to the local-first playback architecture.
