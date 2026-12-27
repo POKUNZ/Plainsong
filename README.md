@@ -63,7 +63,7 @@ No build or dependency installation is required by the current source.
 
 - **M1–M3 — UI/UX redesign:** the visual identity, design system, main interface, navigation, and local-library experience were redesigned by POKUNZ on top of Schmovement's existing codebase.
 - **M4–M6 — Feature development:** implementation work was carried out by POKUNZ, guided by feature clarifications from Schmovement and additional requirements and ideas defined by POKUNZ.
-- **M5–M7 — QA support:** OpenCode assisted with testing and QA. This describes the testing support, not authorship of the implementation.
+- **M5–M7 — QA:** testing and bug finding by POKUNZ, with browser-based testing support from OpenCode and ego lite. This describes testing support, not authorship of the implementation.
 
 The project builds on Schmovement's original work; this contribution summary distinguishes the inherited foundation, POKUNZ's redesign and feature work, and external QA assistance.
 
