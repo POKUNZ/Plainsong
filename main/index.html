@@ -3111,10 +3111,9 @@
       d.querySelector('#ccForm').addEventListener('submit', e => e.preventDefault());
       ccSync();
     }
-    const isDark = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
+    const isDark = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : true; };
     function themeIcon() { $('#themeBtn').innerHTML = ico(isDark() ? 'sun' : 'moon'); ccApply(); readLeds(); paintMeter(); }
     $('#themeBtn').onclick = () => { const n = isDark() ? 'light' : 'dark'; document.documentElement.dataset.theme = n; store.set('ps-theme', n); themeIcon(); };
-    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', themeIcon);
     new ResizeObserver(() => document.documentElement.style.setProperty('--bar-h', $('#bar').offsetHeight + 'px')).observe($('#bar'));
 
     function restore(ss) {
