@@ -179,3 +179,7 @@ No `LICENSE` file is being added until the applicable licensing terms and rights
 ## Status
 
 M1, M2, and M3 have passed the documented Chromium browser QA scenarios, with responsive defects BUG-01 through BUG-04 still open. M4's embedded metadata reader passed its preliminary smoke tests and real-file checks, while import validation defect BUG-05 remains open. This is an implementation and QA checkpoint, not a release sign-off; see the QA findings and outstanding test scope above.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on bug reports, testing, documentation, and proposed changes.
