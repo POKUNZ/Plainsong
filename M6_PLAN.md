@@ -4,6 +4,10 @@
 **Base:** `redesign/milestone-5-metadata-editor`  
 **Primary targets:** laptop and desktop monitor (including 1920×1080); iPad/tablet as a secondary check. Phone-specific refinement remains deferred unless a playback regression requires it.
 
+## Contribution note
+
+M6 implementation and feature decisions were led by POKUNZ as part of the independent fork's development. The milestone builds on the existing Plainsong codebase and includes user-directed playback and Library workflow improvements. OpenCode provided QA/testing assistance during the M5–M7 development period; this is credited as testing support, not implementation authorship.
+
 ## M6.0 — Tab-specific Now Playing layout
 
 ### Problem
