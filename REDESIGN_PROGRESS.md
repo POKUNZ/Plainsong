@@ -15,9 +15,13 @@
 | M3 | Local library experience | Implemented; real FLAC/M4A imports and album grouping observed working; full persistence and backup/restore integrity remain open |
 | M4 | Metadata intelligence (embedded tags, MusicBrainz / Cover Art Archive) | Embedded metadata foundation implemented; real FLAC and AAC-in-M4A samples imported with metadata and artwork; expanded fixtures and lyrics remain pending; external matching not started |
 | M5 | Metadata editor and library management | **In progress — metadata editor expanded; Audio & Sound / Playback controls moved into a dedicated Settings dialog (browser verification pending)** |
-| M6 | Playback experience | Not started |
+| M6 | Playback experience | **Planned — first focus: tab-specific Now Playing layout so Lyrics gets full panel space while Up next retains its visualizer and queue context** |
 | M7 | Regression, optimization and release preparation | Not started |
 
+
+## M6 initial scope — 27 December 2026
+
+The first M6 issue is the Now Playing side panel showing the artwork/details/visualizer section while the **Lyrics** tab is selected. This pushes lyric content down and reduces the usable reading area. Intended behaviour: preserve the current Now Playing/visualizer/queue composition in **Up next**, but hide or collapse the artwork/details/visualizer section in **Lyrics** so lyrics occupy the available panel space. Track implementation and browser acceptance in [`M6_PLAN.md`](M6_PLAN.md). No fix is claimed yet.
 
 ## M5 user-run browser checkpoint — 27 December 2026
 
