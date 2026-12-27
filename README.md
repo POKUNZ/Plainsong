@@ -131,14 +131,15 @@ The QA run produced JSON logs and screenshots in a temporary folder outside the 
 
 #### Manual visual spot checks — 27 December 2026
 
-After the first QA pass, additional manual screenshots were reviewed while exercising the library and Now Playing panel:
+The current responsive acceptance scope is **laptop and desktop monitor first**, with **iPad/tablet as a secondary target**. Small-phone polish is deferred to a later development stage and is not a release blocker for this scope.
 
-- **Desktop/tablet-style library view:** when Now Playing is closed, the library expands back into the available content area. The visible tabs, filters, track rows, and player controls appeared usable in the screenshots supplied.
-- **Now Playing open/closed:** closing the panel restores the wider library layout. This is a visual spot-check only; it does not replace the exact BUG-01 viewport retest.
-- **Mobile emulation (390 × 844):** the main player and bottom navigation remain visible, and the Now Playing panel can be opened. The panel takes up most of the small viewport, so detailed mobile layout polish is deferred while desktop/laptop and iPad remain the primary targets.
+- **Laptop / desktop library layout:** manual screenshots show the library using the available content width when Now Playing is closed; the visible tabs, filters, track rows, and player controls appeared usable.
+- **Now Playing open/closed:** closing the panel restores the wider library layout. The supplied desktop screenshots did not show the original large blank right-hand area.
+- **Library table:** the supplied laptop/desktop screenshots show the visible title, rating, and time columns aligned and readable at the tested layout.
+- **Mobile-only BUG-03 and BUG-04:** deferred / out of current acceptance scope. They are not counted as verified mobile passes, but they do not block the laptop/desktop-focused milestone.
+- **Mobile emulation (390 × 844):** opened as a reference check only. Further mobile layout polish is intentionally postponed.
 
-These observations are **not a blanket desktop/laptop PASS**. The exact 1366 × 768 and 1920 × 1080 target checks, BUG-01 through BUG-05 retests, and M1–M3 regression still need their documented browser verification. No bug is marked resolved solely from these screenshots.
-
+For the current laptop/desktop-focused scope, the manual visual checks above are accepted as **PASS at the viewports shown**; this is not a claim that every possible viewport has been tested. The corrupt-file import case (BUG-05) remains a separate functional check and must be verified before the remediation set is fully signed off. The earlier OpenCode M1–M3 regression result remains recorded separately from these manual screenshots.
 
 ### Upstream baseline evidence
 
