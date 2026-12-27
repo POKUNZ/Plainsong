@@ -15,7 +15,9 @@ The fork's intended direction is a local-first redesign with a cleaner, album-fo
 | Path | Role |
 | --- | --- |
 | `README.md` | Fork overview, setup, roadmap, attribution and licensing caveat |
-| `progress.md` | Short project phase summary |
+| `AUDIT.md` | Initial static audit and verification reconciliation |
+| `progress.md` | Short legacy project phase summary |
+| `REDESIGN_PROGRESS.md` | Status of the new fork redesign milestones |
 | `main/index.html` | Current application markup and JavaScript |
 | `main/style.css` | Current application styling and responsive layout |
 | `main/BACKUP_FORMAT.md` | Backup archive format and compatibility rules |
@@ -47,17 +49,17 @@ The MusicBrainz and Cover Art Archive ideas belong in a future milestone. They m
 
 ## Phase and verification reconciliation
 
-The root `progress.md` describes Phase 8 as completed. However:
+The root `progress.md` previously described Phase 8 as completed. However:
 
 - The detailed `main/PLAINSONG_LEDGER.md` says Phase 7 is a release candidate, not promoted, and Phase 8 is queued.
 - `main/tests/evidence-p7/README.txt` explicitly says the fresh-extract fourteen-suite matrix for the exact Phase 7 candidate is pending.
 - The inspected `main/index.html` contains no Document Picture-in-Picture implementation.
 
-For this fork's working status, the detailed ledger and source inspection take precedence over the contradictory short summary. Phase 8 must be treated as **not verified / queued** until the implementation and its tests are located or completed. This audit does not alter historical evidence or claim that earlier reported tests were rerun.
+For this fork's working status, the detailed ledger and source inspection take precedence over the contradictory short summary. The fork's root `progress.md` was corrected to mark Phase 8 as not implemented / not verified. Earlier summary claims remain historical and were not independently reproduced in this audit.
 
 The test documentation records three known obsolete failures in original legacy suites: original Phase 2B (188/189), original Phase 1 (224/225), and original Phase 2A (215/216). Adapted suites exist for the changed behaviour. These legacy results must remain explicitly documented; do not weaken or silently rewrite the original tests.
 
-## Test harness and coverage
+## Test harness and required release gate
 
 The test tree includes suites for:
 
@@ -70,9 +72,11 @@ The test tree includes suites for:
 - visualizer modes and lifecycle invariants;
 - mutation runners and classifier controls for selected phases.
 
-The documented matrix is run with `main/tests/run_matrix.sh`. The test README describes requirements including Node.js, Playwright, Chrome/Chromium, Python 3, curl, GNU timeout and unzip (optional).
+The documented matrix is `main/tests/run_matrix.sh`. It runs fourteen suites sequentially, with each suite having a 3,000-second timeout. It can generate substantial temporary data (the test README notes up to roughly 900 MB per suite). It requires Node.js, Playwright, Chrome/Chromium, Python 3, curl, GNU timeout and optionally unzip.
 
-**Important limitation:** this remote repository audit only inspected source and test documentation. The suites were not executed in a fresh local checkout in this audit session. Existing evidence records are historical evidence for their stated candidate bytes, not proof that the current branch was freshly tested here.
+**The next required verification is not a generic run against whatever happens to be on the branch.** The project ledger and Phase 7 evidence instructions require one fresh extraction of the exact, preserved `plainsong-checkpoint-p7-c1.zip` candidate, followed by the default fourteen-suite matrix. No repackaging or edits may occur after that candidate is preserved. The three expected original-suite failures must remain exact, with no unexpected failures. The Phase 7 evidence README says that candidate archive and its external packaging identity are not included in this repository evidence directory; the archive must first be made available and its identity verified.
+
+This GitHub-connected audit session can inspect repository text, but it does not provide a local checkout, a shell environment with the required test dependencies, or the missing external candidate archive. **The matrix has not been run here.** Existing evidence records are historical evidence for their stated candidate bytes, not proof that the current branch was freshly tested.
 
 ## Data and compatibility constraints
 
@@ -97,10 +101,11 @@ No license file was found at the inspected repository root or in the inspected u
 - [x] Identify persistence, local audio, discovery and metadata paths.
 - [x] Inspect the backup format and detailed project ledger.
 - [x] Locate test suites and their documented run requirements.
-- [x] Record the Phase 7 / Phase 8 status conflict.
-- [ ] Run the documented test matrix from a fresh local checkout and preserve the results.
-- [ ] Reconcile the exact Phase 7 candidate and its pending fresh-extract verification with the project owner.
+- [x] Record the Phase 7 / Phase 8 status conflict and correct the fork's short summary.
+- [ ] Obtain and verify the exact preserved Phase 7 candidate archive and its external identity record.
+- [ ] Run the default fourteen-suite matrix from a fresh extract of that exact candidate; preserve all raw evidence.
+- [ ] Reconcile the Phase 7 candidate with the project owner before any promotion.
 - [ ] Clarify licensing/redistribution permission before release planning.
 - [ ] Decide whether to preserve the single-page architecture or modularize it during redesign.
 
-**Conclusion:** initial static audit complete; Milestone 0 remains open pending runtime baseline verification and project-owner decisions.
+**Conclusion:** initial static audit complete. Milestone 0 remains open pending the exact Phase 7 archive and fresh-extract runtime verification, plus the project-owner decisions above.
