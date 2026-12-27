@@ -1565,7 +1565,7 @@ dialog input {
   }
 
   .row.has-rate {
-    grid-template-columns: 44px minmax(0, 1fr) auto auto 70px;
+    grid-template-columns: 44px minmax(0, 1fr) 105px 32px 70px;
     gap: 10px
   }
 
@@ -1594,7 +1594,7 @@ dialog input {
   }
 
   .np {
-    bottom: calc(var(--bar-h) + 56px)
+    bottom: calc(var(--bar-h) + 80px)
   }
 }
 
@@ -2305,7 +2305,7 @@ dialog { border-radius: var(--radius-lg); }
    M2 — application shell and navigation
    ========================================================== */
 body {
-  grid-template-columns: var(--side-w) minmax(0, 1fr) var(--np-w);
+  grid-template-columns: var(--side-w) minmax(0, 1fr) auto;
   grid-template-rows: minmax(0, 1fr) auto;
   grid-template-areas: "side main np" "bar bar bar";
 }
@@ -2485,6 +2485,10 @@ body {
   .top-divider { margin-inline: 2px; height: 18px; }
 }
 @media (max-width: 560px) {
+  .top { flex-wrap: wrap; }
+  .top .spacer { display: none; }
+  .search { order: 1; flex: 1 1 100%; max-width: none; }
+  .top-actions { order: 2; margin-left: auto; }
   .top-actions .icon-btn { width: 30px; }
   .top-divider { display: none; }
 }
