@@ -30,7 +30,7 @@
     return out;
   }
   async function flac(file) {
-    const b=new Uint8Array(await file.arrayBuffer()); if(!eq(b,0,'fLaC')) return {};
+    const b=new Uint8Array(await file.slice(0, Math.min(file.size, 16*1024*1024)).arrayBuffer()); if(!eq(b,0,'fLaC')) return {};
     let p=4, out={};
     while(p+4<=b.length){
       const h=b[p], type=h&0x7f, n=(b[p+1]<<16)|(b[p+2]<<8)|b[p+3], start=p+4, end=start+n;
@@ -49,7 +49,7 @@
     return out;
   }
   async function ogg(file) {
-    const b=new Uint8Array(await file.arrayBuffer()); if(!eq(b,0,'OggS')) return {};
+    const b=new Uint8Array(await file.slice(0, Math.min(file.size, 4*1024*1024)).arrayBuffer()); if(!eq(b,0,'OggS')) return {};
     let p=0, packet=[], out={};
     while(p+27<=b.length){
       if(!eq(b,p,'OggS')) { p++; continue; }
@@ -102,8 +102,14 @@
     }
   }
   async function mp4(file) {
-    const b=new Uint8Array(await file.arrayBuffer()), out={};
-    atoms(b,0,b.length,0,out); return out;
+    const out={};
+    const head=new Uint8Array(await file.slice(0,Math.min(file.size,2*1024*1024)).arrayBuffer());
+    atoms(head,0,head.length,0,out);
+    if(!(out.title||out.artist||out.album||out.coverBlob) && file.size>2*1024*1024){
+      const start=Math.max(0,file.size-8*1024*1024), tail=new Uint8Array(await file.slice(start).arrayBuffer());
+      atoms(tail,0,tail.length,0,out);
+    }
+    return out;
   }
   async function read(file) {
     try {
