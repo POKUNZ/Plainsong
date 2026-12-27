@@ -80,7 +80,7 @@ Plainsong does not automatically gain access to every folder on your computer. Y
 
 ## Project roadmap
 
-The active fork redesign checklist and current blockers are tracked in [REDESIGN_PROGRESS.md](REDESIGN_PROGRESS.md). The visual direction and token contract are documented in [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md). The source and verification findings are documented in [AUDIT.md](AUDIT.md), with the metadata parser review in [METADATA_AUDIT.md](METADATA_AUDIT.md).
+The active fork redesign checklist and current blockers are tracked in [REDESIGN_PROGRESS.md](REDESIGN_PROGRESS.md). The visual direction and token contract are documented in [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md). The source and verification findings are documented in [AUDIT.md](AUDIT.md), with the metadata parser review in [METADATA_AUDIT.md](METADATA_AUDIT.md). The embedded reader currently extracts common M4A genre, date, composer, and disc fields alongside its previously supported tags.
 
 The redesign will be developed in milestones so the existing player and library are not discarded without review.
 
