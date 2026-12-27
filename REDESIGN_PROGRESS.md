@@ -14,13 +14,13 @@
 | M2 | Main interface and navigation redesign | Implemented; core desktop flows previously passed; post-remediation regression remains open |
 | M3 | Local library experience | Implemented; real FLAC/M4A imports and album grouping observed working; full persistence and backup/restore integrity remain open |
 | M4 | Metadata intelligence (embedded tags, MusicBrainz / Cover Art Archive) | Embedded metadata foundation implemented; real FLAC and AAC-in-M4A samples imported with metadata and artwork; expanded fixtures and lyrics remain pending; external matching not started |
-| M5 | Metadata editor and library management | **Started — source audit and work plan recorded in `M5_PLAN.md`** |
+| M5 | Metadata editor and library management | **In progress — audit complete; editor expanded with date, composer, track and disc fields; browser verification pending** |
 | M6 | Playback experience | Not started |
 | M7 | Regression, optimization and release preparation | Not started |
 
 ## M5 starting audit
 
-The current application already includes Edit info (title, artist, album, genre), Edit cover, and Remove from library. M5 will audit and extend these existing paths rather than recreate them. M4 also imports date, composer, track number, and disc number, which are candidates for the expanded metadata editor. See [`M5_PLAN.md`](M5_PLAN.md).
+The current application already includes Edit info, Edit cover, and Remove from library. M5 is extending these existing paths rather than recreating them. The Edit info dialog now exposes title, artist, album, genre, release date, composer, track number, and disc number. Original snapshots and the strict backup reader were extended additively; legacy four-field `origMeta` snapshots remain accepted. This is source implementation only until the browser edit/revert and backup/restore checks pass. See [`M5_PLAN.md`](M5_PLAN.md).
 
 ## QA checkpoint — 27 December 2026
 
@@ -45,7 +45,7 @@ BUG-03 (mobile Now Playing overlap) and BUG-04 (mobile search width) are deferre
 
 | ID | Issue | Current status |
 | --- | --- | --- |
-| BUG-01 | Closed Now Playing panel reserves a desktop grid column | <span>Manual desktop PASS (observed)</span>; exact viewport matrix pending |
+| BUG-01 | Closed Now Playing panel reserves a desktop grid column | Manual desktop PASS (observed); exact viewport matrix pending |
 | BUG-02 | Rating/time headers misalign at narrow widths | Manual visual PASS in observed layout; exact 620/700/760 matrix pending |
 | BUG-03 | Mobile Now Playing overlaps player | Deferred; not verified |
 | BUG-04 | Mobile search clips placeholder | Deferred; not verified |
