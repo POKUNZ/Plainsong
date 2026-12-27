@@ -409,7 +409,7 @@
         const dur = await probeDuration(blob);
         if (!Number.isFinite(dur) || dur <= 0) { invalid++; continue; }
         const tags = await readTags(f), nm = fromName(f.name);
-        const t = { id: uid(), kind: 'local', key, title: tags.title || nm.title || f.name, artist: tags.artist || nm.artist || 'Unknown artist', album: tags.album || 'Unknown album', track: tags.track || 0, duration: dur, cover: tags.coverBlob ? await makeCover(tags.coverBlob) : '', lyrics: tags.lyrics || '', size: f.size, added: Date.now(), plays: 0, liked: false };
+        const t = { id: uid(), kind: 'local', key, title: tags.title || nm.title || f.name, artist: tags.artist || nm.artist || 'Unknown artist', album: tags.album || 'Unknown album', track: tags.track || 0, genre: tags.genre || '', date: tags.date || '', composer: tags.composer || '', disc: tags.disc || 0, duration: dur, cover: tags.coverBlob ? await makeCover(tags.coverBlob) : '', lyrics: tags.lyrics || '', size: f.size, added: Date.now(), plays: 0, liked: false };
         try {
           if (DB.ok) { await DB.put('blobs', blob, t.id); await DB.put('tracks', t); } else S.mem.set(t.id, blob);
         } catch (e) { failed++; try { await DB.del('blobs', t.id); } catch (_) { } continue; }
