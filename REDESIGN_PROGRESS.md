@@ -10,7 +10,7 @@
 | Milestone | Scope | Status |
 | --- | --- | --- |
 | M0 | Source audit, baseline verification, project documentation and README | In progress |
-| M1 | Visual identity and reusable design system | Not started |
+| M1 | Visual identity and reusable design system | In progress |
 | M2 | Main interface and navigation redesign | Not started |
 | M3 | Local library experience | Not started |
 | M4 | Metadata intelligence (MusicBrainz / Cover Art Archive) | Not started |
@@ -32,6 +32,15 @@
 - [ ] Obtain the external P7 ZIP if available and independently verify its identity.
 - [ ] Run a fork-specific fresh-extract regression matrix in a suitable local environment.
 - [ ] Reconcile the contradictory Phase 8 claim and licensing/redistribution status.
+
+## M1 checklist
+
+- [x] Create an isolated M1 branch from the reconciled M0 documentation branch.
+- [x] Write `DESIGN_SYSTEM.md` with visual principles, token contract, and implementation guardrails.
+- [x] Inspect existing theme variables, custom-color JavaScript consumers, fonts, and responsive breakpoints.
+- [ ] Implement the neutral visual token layer in `main/style.css` while preserving existing semantic property names.
+- [ ] Apply the new tokens to shared UI primitives.
+- [ ] Verify custom accent/LED colors, theme switching, focus states, and responsive layouts.
 
 ## Current blockers
 
