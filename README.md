@@ -61,6 +61,10 @@ No general open-source license is declared for the inherited upstream code in th
 
 No `LICENSE` file is being added until the applicable licensing terms and rights for the original code and fork contributions are explicitly settled. Third-party services and their content remain subject to their own terms and policies.
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on bug reports, testing, documentation, and proposed changes.
+
 ## Credits
 
 - Original project: [Schmovement/Plainsong](https://github.com/Schmovement/Plainsong)
