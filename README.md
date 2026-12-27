@@ -80,7 +80,7 @@ Plainsong does not automatically gain access to every folder on your computer. Y
 
 ## Project roadmap
 
-The active fork redesign checklist and current blockers are tracked in [REDESIGN_PROGRESS.md](REDESIGN_PROGRESS.md). The visual direction and token contract are documented in [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md). The source and verification findings are documented in [AUDIT.md](AUDIT.md), with the metadata parser review in [METADATA_AUDIT.md](METADATA_AUDIT.md). The embedded reader currently extracts common M4A genre, date, composer, and disc fields alongside its previously supported tags.
+The active fork redesign checklist and current blockers are tracked in [REDESIGN_PROGRESS.md](REDESIGN_PROGRESS.md), with the current metadata-editor scope in [M5_PLAN.md](M5_PLAN.md). The visual direction and token contract are documented in [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md). The source and verification findings are documented in [AUDIT.md](AUDIT.md), with the metadata parser review in [METADATA_AUDIT.md](METADATA_AUDIT.md). The embedded reader currently extracts common M4A genre, date, composer, and disc fields alongside its previously supported tags.
 
 The redesign will be developed in milestones so the existing player and library are not discarded without review.
 
@@ -127,7 +127,7 @@ The following were not tested in this pass: WAV import, drag-and-drop and folder
 
 The QA run produced JSON logs and screenshots in a temporary folder outside the repository. The full detailed report records test steps, evidence, viewport measurements, and reproduction notes. The QA session ended with the app's IndexedDB populated with nine tagged MP3 fixtures and confirmed that the repository's pre-existing working-tree state was unchanged.
 
-**Remediation checkpoint:** first-pass code changes for BUG-01 through BUG-05 are committed on the dedicated `redesign/qa-fixes` branch. These are implementation changes only; browser re-verification is still pending. Re-run ego-browser at the reported viewports and with the corrupt-file fixtures before marking any bug resolved. Do not treat the original QA pass or these unverified fixes as a release sign-off.
+**Remediation checkpoint:** first-pass code changes for BUG-01 through BUG-05 are committed on `redesign/qa-fixes`. Subsequent user-run browser checks on the laptop/desktop-focused scope visually passed BUG-01 and BUG-02 at the supplied layouts, and BUG-05 rejected four deliberately invalid files with the UI reporting `Added 0 songs, 4 unreadable or invalid files skipped`. The exact original viewport matrix, all eleven corrupt fixtures, and full M1–M3 regression remain outstanding. BUG-03 and BUG-04 are deferred with phone-specific layout work; they are not counted as mobile passes.
 
 #### Manual visual spot checks — 27 December 2026
 
@@ -139,7 +139,7 @@ The current responsive acceptance scope is **laptop and desktop monitor first**,
 - **Mobile-only BUG-03 and BUG-04:** deferred / out of current acceptance scope. They are not counted as verified mobile passes, but they do not block the laptop/desktop-focused milestone.
 - **Mobile emulation (390 × 844):** opened as a reference check only. Further mobile layout polish is intentionally postponed.
 
-For the current laptop/desktop-focused scope, the manual visual checks above are accepted as **PASS at the viewports shown**; this is not a claim that every possible viewport has been tested. The corrupt-file import case (BUG-05) remains a separate functional check and must be verified before the remediation set is fully signed off. The earlier OpenCode M1–M3 regression result remains recorded separately from these manual screenshots.
+For the current laptop/desktop-focused scope, the manual visual checks above are accepted as **PASS at the viewports shown**; this is not a claim that every possible viewport has been tested. BUG-05 also passed a four-file corrupt-import check; the full eleven-fixture matrix and valid-file regression remain open. The earlier OpenCode M1–M3 regression result remains recorded separately from these manual screenshots.
 
 ### Upstream baseline evidence
 
@@ -159,6 +159,7 @@ The test harness is development-only. Its documented requirements include Node.j
 ├── AUDIT.md
 ├── DESIGN_SYSTEM.md
 ├── REDESIGN_PROGRESS.md
+├── M5_PLAN.md
 ├── progress.md
 └── main/
     ├── index.html
@@ -190,7 +191,7 @@ No `LICENSE` file is being added until the applicable licensing terms and rights
 
 ## Status
 
-M1, M2, and M3 have passed the documented Chromium browser QA scenarios, with responsive defects BUG-01 through BUG-04 still open. M4's embedded metadata reader passed its preliminary smoke tests and real-file checks, while import validation defect BUG-05 remains open. This is an implementation and QA checkpoint, not a release sign-off; see the QA findings and outstanding test scope above.
+M1–M3 passed their original tested Chromium scenarios. Follow-up user-run checks visually passed the desktop BUG-01/02 cases shown and confirmed BUG-05 rejects four corrupt files. Real FLAC and AAC-in-M4A samples imported with metadata, artwork, and durations visible. M4's expanded ten-fixture browser suite, full corrupt-file matrix, and backup/restore metadata checks remain open. M5 has started: the Edit info dialog now exposes release date, composer, track number, and disc number in addition to title, artist, album, and genre; the backup validator accepts the expanded snapshot while retaining legacy compatibility. These M5 source changes are not browser-verified yet. This is not a release sign-off; see [REDESIGN_PROGRESS.md](REDESIGN_PROGRESS.md) and [M5_PLAN.md](M5_PLAN.md).
 
 ## Contributing
 
