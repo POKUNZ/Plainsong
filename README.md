@@ -53,9 +53,9 @@ The following screenshots show the **redesigned Plainsong library and player int
 
 ### Light theme and playback
 
-| Light theme — active track | Now Playing — dark theme |
+| Light theme — active track | Library — Songs (Active Playback) |
 | --- | --- |
-| ![Light theme with active playback](screenshots/light-theme-playback.webp) | ![Now Playing with active track](screenshots/now-playing.webp) |
+| ![Light theme with active playback](screenshots/light-theme-playback.webp) | ![Library Songs view with active playback](screenshots/now-playing.webp) |
 
 ## Current architecture
 
@@ -219,7 +219,7 @@ The current responsive acceptance scope is **laptop and desktop monitor first**,
 
 - **Laptop / desktop library layout:** manual screenshots show the library using the available content width when Now Playing is closed; the visible tabs, filters, track rows, and player controls appeared usable.
 - **Now Playing open/closed:** closing the panel restores the wider library layout. The supplied desktop screenshots did not show the original large blank right-hand area.
-- **Library table:** the supplied laptop/desktop screenshots show the visible title, rating, and time columns aligned and readable at the tested layout.
+- **Library table:** the latest screenshot review shows a possible header-to-row alignment shift. The earlier visual PASS is therefore provisional for this detail and must be rechecked in the browser before alignment is marked verified.
 - **Mobile-only BUG-03 and BUG-04:** deferred / out of current acceptance scope. They are not counted as verified mobile passes, but they do not block the laptop/desktop-focused milestone.
 - **Mobile emulation (390 × 844):** opened as a reference check only. Further mobile layout polish is intentionally postponed.
 
