@@ -121,6 +121,27 @@
     }
     return out;
   }
+  function readTXXXLyrics(body) {
+    if (!body || body.length < 3) return '';
+    const encoding = body[0];
+    if (encoding > 3) return '';
+    const wide = encoding === 1 || encoding === 2;
+    let end = 1;
+    if (wide) {
+      while (end + 1 < body.length && !(body[end] === 0 && body[end + 1] === 0)) end += 2;
+      if (end + 1 >= body.length) return '';
+    } else {
+      while (end < body.length && body[end] !== 0) end++;
+      if (end >= body.length) return '';
+    }
+    const decoder = encoding === 1 ? 'utf-16' : encoding === 2 ? 'utf-16be' : encoding === 3 ? 'utf-8' : 'iso-8859-1';
+    try {
+      const description = new TextDecoder(decoder).decode(body.subarray(1, end)).replace(/^\\uFEFF/, '').trim().toUpperCase();
+      if (description !== 'USLT' && description !== 'LYRICS') return '';
+      const valueStart = end + (wide ? 2 : 1);
+      return new TextDecoder(decoder).decode(body.subarray(valueStart)).replace(/\\0+$/g, '').trim();
+    } catch (_) { return ''; }
+  }
   async function read(file) {
     try {
       const head=new Uint8Array(await file.slice(0,12).arrayBuffer());
@@ -130,5 +151,5 @@
     } catch(e) { /* malformed or unsupported metadata should not block audio import */ }
     return {};
   }
-  root.PlainsongMetadataReader={read};
+  root.PlainsongMetadataReader={read,readTXXXLyrics};
 })(window);
