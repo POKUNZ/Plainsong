@@ -2,22 +2,37 @@
 
 **Repository:** [POKUNZ/Plainsong](https://github.com/POKUNZ/Plainsong)  
 **Current development branch:** `redesign/milestone-6-playback-experience` (branched from `redesign/milestone-5-metadata-editor`)  
-**Direction:** local-first music library and player; modern, minimal, album-focused interface inspired by Monochrome.  
+**Direction:** local-first, album-focused music library and player with a Catppuccin Mocha visual identity and a coordinated Latte light theme.  
 **Primary responsive targets:** laptop and desktop monitor (including 1920×1080); iPad/tablet as secondary. Phone-specific refinement is deferred.
 
 ## Milestones
 
 | Milestone | Scope | Status |
 | --- | --- | --- |
-| M0 | Source audit, baseline verification, project documentation and README | Documentation baseline recorded; independent upstream checkpoint verification remains open |
-| M1 | Visual identity and reusable design system | Implemented; desktop visual checks pass for the observed layouts; full regression remains open |
-| M2 | Main interface and navigation redesign | Implemented; core desktop flows previously passed; post-remediation regression remains open |
-| M3 | Local library experience | Implemented; real FLAC/M4A imports and album grouping observed working; full persistence and backup/restore integrity remain open |
+| M0 | Source audit, baseline verification, project documentation and README | **Completed — canonical P7 archive hash and ZIP integrity verified; upstream test receipt accepted, matrix not rerun independently.** |
+| M1 | Visual identity and reusable design system | **Completed** — visual system and desktop checks accepted; regression coverage tracked separately for M7. |
+| M2 | Main interface and navigation redesign | **Completed** — core interface and navigation work accepted; regression coverage tracked separately for M7. |
+| M3 | Local library experience | **Completed** — local library, real FLAC/M4A imports, and album grouping accepted; broader regression tracked separately for M7. |
 | M4 | Metadata intelligence (embedded tags) | **Completed — MP3, FLAC, OGG, Opus, and M4A reader; 4/4 smoke tests and seven real music files verified. Broader malformed-tag cleanup can be handled externally with Mp3tag; MusicBrainz / Cover Art Archive remain future scope. |
 | M5 | Metadata editor and library management | **Completed — user verified Settings, playback speed, A–B loop, editors, removal, backup/restore, and 1920×1080 layout; Sleep Timer removed.** |
 | M6 | Playback experience | **In progress — M6.0 implemented; basic Lyrics-panel layout confirmed in the local browser; remaining acceptance checks open** |
 | M7 | Regression, optimization and release preparation | Not started |
 
+
+## M0 baseline verification — 27 December 2026
+
+- [x] Source audit and documentation baseline completed.
+- [x] Canonical P7 checkpoint archive received and matched to the upstream receipt.
+- [x] SHA-256 verified: 165d32ceaaddb605b119443667c4d404df49ebdae08f82da27dd766a26a91b6e.
+- [x] Archive size verified: 29,166,161 bytes; ZIP integrity check passed.
+- [x] Upstream P7 test receipt accepted as baseline evidence: 4,008/4,011 checks, including three documented obsolete legacy failures.
+- [x] Independent fourteen-suite rerun intentionally not performed; the upstream result remains attributed to upstream.
+
+M0 is **Completed**. Verification scope is recorded explicitly so archive verification is not confused with independently reproducing the upstream test matrix.
+
+## Visual direction update — Catppuccin
+
+The redesign's visual identity is now **Catppuccin Mocha**. The application uses Mocha as its dark palette and Catppuccin Latte as the coordinated light-mode counterpart. Existing semantic CSS variables remain stable so theme changes do not alter player, library, metadata, IndexedDB, or backup behaviour. User-customized accent and LED colors remain supported.
 
 ## M6 initial scope — 27 December 2026
 
@@ -100,6 +115,7 @@ BUG-03 (mobile Now Playing overlap) and BUG-04 (mobile search width) are deferre
 - Keep local files as the primary music source. No SoundCloud/TIDAL/Qobuz streaming backend is planned.
 - Treat Monochrome as a visual/interaction reference, not a code or backend dependency.
 - Keep MusicBrainz and Cover Art Archive integration as future M4 work.
+- Use Catppuccin Mocha as the default dark visual identity and Catppuccin Latte for light mode; preserve the existing semantic CSS token names and custom color controls.
 - Preserve the existing IndexedDB schema and backup format unless compatibility testing demonstrates a necessary change.
 - M5 will first audit existing Edit info, Edit cover, and Remove from library flows before adding capabilities.
 - Do not touch `main` or merge milestone branches without explicit authorization.
