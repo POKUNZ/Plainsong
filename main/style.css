@@ -1,65 +1,92 @@
 :root {
-  --bg: #edf0f4;
-  --panel: #f6f8fb;
-  --raise: #ffffff;
-  --line: #d3d9e2;
-  --fg: #151a22;
-  --dim: #586272;
-  --accent: #f0b429;
-  --accent-text: #8a5600;
-  --on-accent: #1d1500;
-  --hover: rgba(21, 26, 34, .06);
-  --sel: rgba(240, 180, 41, .2);
-  --led-g: #2fb67c;
-  --led-y: #e2a417;
-  --led-r: #e0524f;
-  --led-off: #d2d9e3;
-  --shadow: 0 10px 30px rgba(20, 30, 50, .16);
+  /* Catppuccin Mocha — default dark palette */
+  --bg: #1e1e2e;
+  --panel: #181825;
+  --raise: #313244;
+  --line: #45475a;
+  --fg: #cdd6f4;
+  --dim: #a6adc8;
+  --accent: #cba6f7;
+  --accent-text: #cba6f7;
+  --on-accent: #1e1e2e;
+  --hover: rgba(205, 214, 244, .07);
+  --sel: rgba(203, 166, 247, .16);
+  --led-g: #a6e3a1;
+  --led-y: #f9e2af;
+  --led-r: #f38ba8;
+  --led-off: #45475a;
+  --shadow: 0 12px 34px rgba(17, 17, 27, .48);
   --f-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --f-body: "Instrument Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
   --f-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --side-w: 236px;
   --np-w: 372px;
   --bar-h: 92px;
-  color-scheme: light;
+  color-scheme: dark;
 }
 
-@media (prefers-color-scheme:dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0e1116;
-    --panel: #141921;
-    --raise: #1b222c;
-    --line: #29313c;
-    --fg: #e9edf2;
-    --dim: #93a0b1;
-    --accent-text: #f4c24a;
-    --hover: rgba(233, 237, 242, .07);
-    --sel: rgba(240, 180, 41, .16);
-    --led-g: #3ecf8e;
-    --led-y: #f0b429;
-    --led-r: #ef5b5b;
-    --led-off: #262e39;
-    --shadow: 0 12px 34px rgba(0, 0, 0, .55);
-    color-scheme: dark;
+/* Follow the OS preference until the user chooses a theme explicitly. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]):not([data-theme="light"]) {
+    /* Catppuccin Latte */
+    --bg: #eff1f5;
+    --panel: #e6e9ef;
+    --raise: #dce0e8;
+    --line: #bcc0cc;
+    --fg: #4c4f69;
+    --dim: #6c6f85;
+    --accent: #8839ef;
+    --accent-text: #8839ef;
+    --on-accent: #eff1f5;
+    --hover: rgba(76, 79, 105, .06);
+    --sel: rgba(136, 57, 239, .12);
+    --led-g: #40a02b;
+    --led-y: #df8e1d;
+    --led-r: #d20f39;
+    --led-off: #bcc0cc;
+    --shadow: 0 10px 30px rgba(76, 79, 105, .14);
+    color-scheme: light;
   }
 }
 
 :root[data-theme="dark"] {
-  --bg: #0e1116;
-  --panel: #141921;
-  --raise: #1b222c;
-  --line: #29313c;
-  --fg: #e9edf2;
-  --dim: #93a0b1;
-  --accent-text: #f4c24a;
-  --hover: rgba(233, 237, 242, .07);
-  --sel: rgba(240, 180, 41, .16);
-  --led-g: #3ecf8e;
-  --led-y: #f0b429;
-  --led-r: #ef5b5b;
-  --led-off: #262e39;
-  --shadow: 0 12px 34px rgba(0, 0, 0, .55);
+  --bg: #1e1e2e;
+  --panel: #181825;
+  --raise: #313244;
+  --line: #45475a;
+  --fg: #cdd6f4;
+  --dim: #a6adc8;
+  --accent: #cba6f7;
+  --accent-text: #cba6f7;
+  --on-accent: #1e1e2e;
+  --hover: rgba(205, 214, 244, .07);
+  --sel: rgba(203, 166, 247, .16);
+  --led-g: #a6e3a1;
+  --led-y: #f9e2af;
+  --led-r: #f38ba8;
+  --led-off: #45475a;
+  --shadow: 0 12px 34px rgba(17, 17, 27, .48);
   color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #eff1f5;
+  --panel: #e6e9ef;
+  --raise: #dce0e8;
+  --line: #bcc0cc;
+  --fg: #4c4f69;
+  --dim: #6c6f85;
+  --accent: #8839ef;
+  --accent-text: #8839ef;
+  --on-accent: #eff1f5;
+  --hover: rgba(76, 79, 105, .06);
+  --sel: rgba(136, 57, 239, .12);
+  --led-g: #40a02b;
+  --led-y: #df8e1d;
+  --led-r: #d20f39;
+  --led-off: #bcc0cc;
+  --shadow: 0 10px 30px rgba(76, 79, 105, .14);
+  color-scheme: light;
 }
 
 * {
