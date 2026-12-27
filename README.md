@@ -28,7 +28,9 @@ Feature availability depends on the current source version and browser support.
 
 ## Screenshots
 
-A preview of the current Plainsong interface. The full screenshot gallery is available in the [redesign branch](https://github.com/POKUNZ/Plainsong/tree/redesign/milestone-7-playlist-integration/screenshots).
+The screenshots below show the **existing interface before the ongoing UI redesign**. They are provided as a reference to the current baseline and do not represent the planned redesigned interface.
+
+The redesigned UI is being developed separately on the [active redesign branch](https://github.com/POKUNZ/Plainsong/tree/redesign/milestone-7-playlist-integration). The full screenshot gallery is available there as well.
 
 | Library — Songs | Library — Albums |
 |:---:|:---:|
