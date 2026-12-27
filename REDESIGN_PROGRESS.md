@@ -73,6 +73,11 @@ These are limited user-run observations, not full M6 acceptance or release sign-
 
 The user reported that removing several songs currently requires deleting them one by one, which is too time-consuming. Add a bulk-removal workflow to M6: multi-select tracks, Select All for the clearly defined visible set, selected-count feedback, and one confirmed Remove from Library action. Reuse the existing safe M5 removal implementation rather than introducing a second deletion path. Browser acceptance must cover cancellation, successful multi-track removal after reload, unaffected metadata/playlists/tracks, and failure consistency. See `M6_PLAN.md`.
 
+
+### M6.4 — Album-level removal
+
+Added a Remove album control to each album card in Library → Albums. It confirms the album name and track count, then reuses the existing `removeTrack` path for each track so the existing storage and playlist cleanup behaviour is retained. Browser QA remains pending.
+
 ## M5 completion checkpoint — 27 December 2026
 
 The user confirmed M5 complete after the following local-browser checks:
