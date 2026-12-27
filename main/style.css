@@ -2680,35 +2680,25 @@ body {
 }
 
 
-/* M6 — album-level removal control */
-.album-remove {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  color: var(--led-r);
-  background: color-mix(in srgb, var(--base) 88%, transparent);
-  opacity: 0;
-  transform: translateY(-3px);
-  cursor: pointer;
-  transition: opacity var(--motion-fast) ease, transform var(--motion-fast) ease, background-color var(--motion-fast) ease;
+
+
+
+/* M6 — clear album removal controls in the Albums toolbar */
+.group-toolbar #groupAlbumRemove {
+  min-width: 220px;
+  max-width: 320px;
+  flex: 0 1 280px;
 }
-#groupGrid .card:hover .album-remove,
-#groupGrid .card:focus-within .album-remove,
-#groupGrid .card:focus-visible .album-remove {
-  opacity: 1;
-  transform: none;
+.group-toolbar .album-remove-action {
+  flex: 0 0 auto;
+  min-height: 42px;
+  white-space: nowrap;
 }
-.album-remove:hover {
-  background: color-mix(in srgb, var(--led-r) 18%, var(--base));
-  border-color: var(--led-r);
-}
-@media (hover: none) {
-  .album-remove { opacity: 1; transform: none; }
+@media (max-width: 760px) {
+  .group-toolbar #groupAlbumRemove,
+  .group-toolbar .album-remove-action {
+    width: 100%;
+    max-width: none;
+    flex: 1 1 100%;
+  }
 }
