@@ -76,7 +76,7 @@ The user reported that removing several songs currently requires deleting them o
 
 ### M6.4 — Album-level removal
 
-Added a Remove album control to each album card in Library → Albums. It confirms the album name and track count, then reuses the existing `removeTrack` path for each track so the existing storage and playlist cleanup behaviour is retained. Browser QA remains pending.
+Added album removal to Library → Albums.- UI refinement: moved album removal out of the low-visibility cover hover action into an explicit album selector and Remove album button beside the sort control in Library → Albums. The action remains disabled until an album is chosen. It confirms the album name and track count, then reuses the existing `removeTrack` path for each track so the existing storage and playlist cleanup behaviour is retained. Browser QA remains pending.
 
 ## M5 completion checkpoint — 27 December 2026
 
