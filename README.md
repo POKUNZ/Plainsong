@@ -84,20 +84,20 @@ The active fork redesign checklist and current blockers are tracked in [REDESIGN
 
 The roadmap below reflects the project's current status across all milestone branches.
 
-| Milestone | Focus | Status |
+| Milestone | What it covers | Status |
 | --- | --- | --- |
-| 0 | Project audit, baseline verification, and documentation | **Completed** |
-| 1 | Visual identity and reusable design system | **Completed** |
-| 2 | Main interface and navigation redesign | **Completed** |
-| 3 | Local library experience | **Completed** |
-| 4 | Embedded metadata reader | **Completed** |
-| 5 | Metadata editor and library management | **Completed** |
-| 6 | Playback experience | **Completed** |
-| 7 | M3U/M3U8 playlist import and local library matching | **In Progress** |
-| 8 | External playlist integration | Planned |
-| 9 | Library reliability and data integrity | Planned |
-| 10 | UI/UX polish, responsive design, and accessibility | Planned |
-| 11 | Final regression QA, optimization, and release preparation | Planned |
+| 0 | Review the inherited codebase, check its existing features and tests, and document the starting point. | **Completed** |
+| 1 | Define Plainsong's visual direction, design tokens, typography, themes, and reusable interface components. | **Completed** |
+| 2 | Reshape the app shell, page structure, navigation, and the way users move between key areas. | **Completed** |
+| 3 | Improve how users browse and organize their local tracks, albums, and artists, including library discovery tools. | **Completed** |
+| 4 | Read embedded tags from supported audio files and use them to populate track details and available artwork. | **Completed** |
+| 5 | Let users correct track information and cover art, manage library items, and preserve changes across sessions and backups. | **Completed** |
+| 6 | Refine the listening experience with Now Playing, queue and lyrics views, playback controls, and practical library actions. | **Completed** |
+| 7 | Import M3U/M3U8 playlists and connect their entries to tracks already stored in the local library. | **In Progress** |
+| 8 | Explore connections to external playlist services, beginning with supported YouTube Music workflows. | Planned |
+| 9 | Strengthen storage, backup, restore, and library consistency so user data remains dependable. | Planned |
+| 10 | Refine the interface across screen sizes and improve accessibility and interaction details. | Planned |
+| 11 | Run final regression checks, address release-blocking issues, optimize, and prepare the project for release. | Planned |
 
 M0–M6 are complete. M7 is currently in progress, while M8–M11 remain planned; these future milestones are not completed features.
 
