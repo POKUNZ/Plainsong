@@ -1,7 +1,7 @@
 # Plainsong redesign progress
 
 **Repository:** [POKUNZ/Plainsong](https://github.com/POKUNZ/Plainsong)  
-**Working branch:** `redesign/milestone-1-design-system`  
+**Working branch:** `redesign/milestone-2-main-interface`  
 **Direction:** local-first music library and player; modern, minimal, album-focused interface inspired by Monochrome.  
 **Rule:** do not modify the application implementation until the legacy baseline and compatibility constraints are understood.
 
