@@ -1339,13 +1339,16 @@
       if (tab === 'songs') {
         body = n ? `<div class="toolbar"><input id="libFilter" type="search" placeholder="Filter songs" value="${esc(v.filter || '')}" aria-label="Filter songs"><select id="libSort" aria-label="Sort songs">${[['added', 'Recently added'], ['title', 'Title'], ['artist', 'Artist'], ['album', 'Album'], ['plays', 'Most played'], ['duration', 'Longest'], ['ratingHigh', 'Rating: high to low'], ['ratingLow', 'Rating: low to high']].map(([k, l]) => `<option value="${k}"${(v.sort || 'added') === k ? ' selected' : ''}>${l}</option>`).join('')}</select><select id="libRate" aria-label="Filter by rating">${RATE_FILTERS.map(([k, l]) => `<option value="${k}"${(v.rate || 'any') === k ? ' selected' : ''}>${l}</option>`).join('')}</select></div><p class="sub mono" id="libCount" role="status" aria-live="polite"></p><div id="songList"></div>` : emptyLib();
       } else if (tab === 'albums' || tab === 'artists') {
-        const isA = tab === 'albums', m = groupBy(isA ? albumKey : artistKey);
-        const items = [...m.entries()].sort((a, b) => a[0].localeCompare(b[0]));
-        body = items.length ? `<div class="cards grid">${items.map(([k, ts]) => {
-          const t0 = ts.find(t => t.cover) || ts[0], label = isA ? t0.album : t0.artist;
-          const sub = isA ? (uniq(ts.map(t => t.artist)).length > 1 ? 'Various artists' : t0.artist) : `${ts.length} song${ts.length === 1 ? '' : 's'}`;
-          return `<div class="card" tabindex="0" data-act="${isA ? 'openAlbum' : 'openArtist'}" data-key="${esc(k)}"><div class="card-art">${cov({ ...t0, title: label }, isA ? '' : 'round')}<span class="card-play">${ico('play', 18)}</span></div><div class="card-t">${esc(label)}</div><div class="card-s">${esc(sub)}</div></div>`;
-        }).join('')}</div>` : emptyLib();
+        const isA = tab === 'albums';
+        body = `<div class="toolbar group-toolbar">
+          <input id="groupFilter" type="search" placeholder="Filter ${isA ? 'albums' : 'artists'}" value="${esc(v.groupFilter || '')}" aria-label="Filter ${isA ? 'albums' : 'artists'}">
+          <select id="groupSort" aria-label="Sort ${isA ? 'albums' : 'artists'}">
+            <option value="nameAsc"${(v.groupSort || 'nameAsc') === 'nameAsc' ? ' selected' : ''}>Name: A to Z</option>
+            <option value="nameDesc"${v.groupSort === 'nameDesc' ? ' selected' : ''}>Name: Z to A</option>
+            <option value="count"${v.groupSort === 'count' ? ' selected' : ''}>Most songs</option>
+            <option value="recent"${v.groupSort === 'recent' ? ' selected' : ''}>Recently added</option>
+          </select>
+        </div><p class="sub mono group-count" id="groupCount" role="status" aria-live="polite"></p><div id="groupGrid"></div>`;
       } else if (tab === 'playlists') {
         v.psig = smartTabSig();
         body = `<div class="cards grid">${S.playlists.map(p => { const sm = isSmart(p), inf = sm ? smartInfo(p) : null, ts = sm ? inf.tracks : p.ids.map(T).filter(Boolean); return `<div class="card" tabindex="0" data-act="openPlaylist" data-id="${esc(p.id)}"><div class="card-art">${cov(ts.find(t => t.cover) || { title: p.name, album: p.name })}<span class="card-play">${ico('play', 18)}</span></div><div class="card-t">${esc(p.name)}</div><div class="card-s">${sm ? (inf.damaged ? 'Smart · damaged rule' : `Smart · ${ts.length} song${ts.length === 1 ? '' : 's'}`) : `${ts.length} song${ts.length === 1 ? '' : 's'}`}</div></div>`; }).join('')}
@@ -1362,7 +1365,34 @@
     <div class="chips">${tabs.map(([k, l]) => `<button class="chip${k === tab ? ' on' : ''}" data-act="libTab" data-tab="${k}">${l}</button>`).join('')}</div>
     <div class="blk-body">${body}</div>`;
       if (tab === 'songs' && n) fillSongs();
+      if (tab === 'albums' || tab === 'artists') fillGroups();
     };
+    function fillGroups() {
+      const v = S.view, isA = (v.tab || 'songs') === 'albums', grid = $('#groupGrid');
+      if (!grid) return;
+      const groups = [...groupBy(isA ? albumKey : artistKey).entries()];
+      const q = String(v.groupFilter || '').trim().toLocaleLowerCase();
+      const filtered = groups.filter(([key, ts]) => {
+        const t = ts[0], label = isA ? t.album : t.artist;
+        const artistNames = isA ? uniq(ts.map(x => x.artist)).join(' ') : '';
+        return !q || label.toLocaleLowerCase().includes(q) || artistNames.toLocaleLowerCase().includes(q);
+      });
+      const mode = v.groupSort || 'nameAsc';
+      filtered.sort((a, b) => {
+        const ta = a[1], tb = b[1], na = (isA ? ta[0].album : ta[0].artist).toLocaleLowerCase(), nb = (isA ? tb[0].album : tb[0].artist).toLocaleLowerCase();
+        if (mode === 'nameDesc') return nb.localeCompare(na);
+        if (mode === 'count') return tb.length - ta.length || na.localeCompare(nb);
+        if (mode === 'recent') return Math.max(...tb.map(t => t.added || 0)) - Math.max(...ta.map(t => t.added || 0)) || na.localeCompare(nb);
+        return na.localeCompare(nb);
+      });
+      const count = $('#groupCount');
+      if (count) count.textContent = `${filtered.length} of ${groups.length} ${isA ? 'albums' : 'artists'}`;
+      grid.innerHTML = filtered.length ? `<div class="cards grid">${filtered.map(([key, ts]) => {
+        const t0 = ts.find(t => t.cover) || ts[0], label = isA ? t0.album : t0.artist;
+        const sub = isA ? (uniq(ts.map(t => t.artist)).length > 1 ? 'Various artists' : t0.artist) : `${ts.length} song${ts.length === 1 ? '' : 's'}`;
+        return `<div class="card" tabindex="0" data-act="${isA ? 'openAlbum' : 'openArtist'}" data-key="${esc(key)}"><div class="card-art">${cov({ ...t0, title: label }, isA ? '' : 'round')}<span class="card-play">${ico('play', 18)}</span></div><div class="card-t">${esc(label)}</div><div class="card-s">${esc(sub)}</div></div>`;
+      }).join('')}</div>` : (q ? '<div class="empty">No matching groups. Try a different search.</div>' : emptyLib());
+    }
     function fillSongs() {
       const v = S.view, el = $('#songList'); if (!el) return;
       const tk = tokens(v.filter || ''), rf = v.rate || 'any', all = S.tracks.size;
@@ -2889,6 +2919,7 @@
     document.addEventListener('input', e => {
       const t = e.target;
       if (t.id === 'libFilter') { S.view.filter = t.value; fillSongs(); }
+      else if (t.id === 'groupFilter') { S.view.groupFilter = t.value; fillGroups(); }
       else if (t.classList && t.classList.contains('spd-slider')) { setRate(+t.value); }
       else if (t.dataset && t.dataset.eq !== undefined) {
         const i = +t.dataset.eq; S.eq[i] = +t.value; if (G) G.bands[i].gain.value = S.eq[i];
@@ -2900,6 +2931,7 @@
     document.addEventListener('change', e => {
       const t = e.target;
       if (t.id === 'libSort') { S.view.sort = t.value; fillSongs(); }
+      else if (t.id === 'groupSort') { S.view.groupSort = t.value; fillGroups(); }
       else if (t.id === 'libRate') { S.view.rate = t.value; fillSongs(); }
       else if (t.classList && t.classList.contains('spd-pitch')) { S.pitch = t.checked; applyRate(); syncSpeed(); saveSession(); }
       else if (t.id === 'eqPreset' && EQ_PRESETS[t.value]) {
