@@ -35,7 +35,7 @@
     while(p+4<=b.length){
       const h=b[p], type=h&0x7f, n=(b[p+1]<<16)|(b[p+2]<<8)|b[p+3], start=p+4, end=start+n;
       if(end>b.length) break;
-      if(type===4) out={...out,...comments(b.subarray(start,end),0,false)};
+      if(type===4) out={...out,...comments(b.subarray(start,end),0,true)};
       if(type===6 && !out.coverBlob){
         try{
           let q=start+4; const mimeN=u32be(b,q); q+=4+mimeN;
