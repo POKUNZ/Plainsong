@@ -45,6 +45,8 @@ Feature availability can vary by browser and by the source of a track. The curre
 
 The following screenshots show the **redesigned Plainsong library and player interface implemented during M1–M6**. They were captured from the local browser build and represent the current state of the redesign before the planned M10 UI/UX polish, responsive design, and accessibility improvements. These screenshots are a reference to the current implementation, not the final M10 interface.
 
+> Album artwork and titles remain the property of their respective rights holders and are displayed solely for interface demonstration purposes.
+
 ### Dark theme
 
 | Library — Songs | Library — Albums |
