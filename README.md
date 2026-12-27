@@ -26,6 +26,16 @@ The application is local-first and includes functionality for:
 
 Feature availability depends on the current source version and browser support.
 
+## Screenshots
+
+A preview of the current Plainsong interface. The full screenshot gallery is available in the [redesign branch](https://github.com/POKUNZ/Plainsong/tree/redesign/milestone-7-playlist-integration/screenshots).
+
+| Library — Songs | Library — Albums |
+|:---:|:---:|
+| ![Library songs](https://raw.githubusercontent.com/POKUNZ/Plainsong/redesign/milestone-7-playlist-integration/screenshots/library-songs.webp) | ![Library albums](https://raw.githubusercontent.com/POKUNZ/Plainsong/redesign/milestone-7-playlist-integration/screenshots/library-albums.webp) |
+
+![Now Playing](https://raw.githubusercontent.com/POKUNZ/Plainsong/redesign/milestone-7-playlist-integration/screenshots/now-playing.webp)
+
 ## Run locally
 
 You can serve the app with any static HTTP server. With Python:
