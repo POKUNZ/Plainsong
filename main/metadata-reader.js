@@ -38,10 +38,11 @@
       if(type===4) out={...out,...comments(b.subarray(start,end),0,true)};
       if(type===6 && !out.coverBlob){
         try{
-          let q=start+4; const mimeN=u32be(b,q); q+=4+mimeN;
+          let q=start+4; const mimeN=u32be(b,q); q+=4;
+          const mime=text(b.subarray(q,q+mimeN)) || 'image/jpeg'; q+=mimeN;
           const descN=u32be(b,q); q+=4+descN+16;
           const imageN=u32be(b,q); q+=4;
-          if(imageN>100 && q+imageN<=end) out.coverBlob=new Blob([b.slice(q,q+imageN)],{type:'image/jpeg'});
+          if(imageN>100 && q+imageN<=end) out.coverBlob=new Blob([b.slice(q,q+imageN)],{type:mime});
         }catch(_){}
       }
       p=end; if(h&0x80) break;
