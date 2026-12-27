@@ -5,6 +5,16 @@
 **Direction:** local-first, album-focused music library and player with a Catppuccin Mocha visual identity and a coordinated Latte light theme.  
 **Primary responsive targets:** laptop and desktop monitor (including 1920×1080); iPad/tablet as secondary. Phone-specific refinement is deferred.
 
+## Development contributions
+
+- **M1–M3 — UI/UX redesign:** POKUNZ led the visual identity, design system, main interface/navigation, and local-library redesign, building on Schmovement's existing application codebase. These milestones represent redesign and interface work, not a claim that the underlying application was written from scratch.
+- **M4 — Metadata intelligence:** POKUNZ implemented the expanded embedded-metadata reader and related integration work on top of the inherited application, with the scope shaped by the fork's development goals.
+- **M5 — Metadata editor and library management:** POKUNZ led the feature implementation and decisions, informed by feature clarifications from Schmovement and additional requirements defined by POKUNZ.
+- **M6 — Playback experience:** POKUNZ led the playback and library-workflow implementation, including user-requested bulk track and album removal.
+- **M5–M7 — QA support:** OpenCode assisted with testing and QA. This assistance is credited as verification support, not as authorship of the implemented features.
+
+The original application foundation remains credited to Schmovement. This summary distinguishes inherited code, POKUNZ's redesign and feature-development work, and OpenCode's QA contribution.
+
 ## Milestones
 
 | Milestone | Scope | Status |
