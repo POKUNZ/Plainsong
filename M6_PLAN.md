@@ -37,7 +37,7 @@ The Now Playing panel currently displays artwork, track metadata, the audio mete
 
 ### Current implementation note — 27 December 2026
 
-M6.0's tab-specific layout is implemented and the user confirmed that the Lyrics panel displays correctly in the local browser after the JavaScript syntax error was fixed. The Settings header icon was also changed to a sliders-style SVG without changing its action. Only the basic Lyrics-panel display is counted as verified; the remaining acceptance items below are still open unless explicitly checked.
+M6.0's tab-specific layout and the Settings header icon change were implemented. The user subsequently confirmed that all M6 implementation and browser acceptance testing is complete. The checklists below record the accepted implementation and user-reported verification; remaining cross-milestone regression belongs to M8.
 
 ## M6.1 — Playback behaviour regression (after M6.0)
 - [x] Verify play/pause, seek, volume, mute, and playback speed.
@@ -66,7 +66,7 @@ Removing tracks one at a time is slow when the user wants to clean up several so
 - [x] Show a confirmation that states the number of tracks to be removed before committing.
 - [x] Reuse the existing single-track removal path, including IndexedDB track deletion, blob cleanup, playlist cleanup, and rollback when the track record delete fails.
 - [x] Selection is retained across song filtering/sorting; Select all visible applies only to the current rendered list. Selection is cleared when leaving selection mode.
-- [x] Confirmation cancellation leaves the library unchanged; successful batch completion refreshes the Library once. Browser verification remains pending.
+- [x] Confirmation cancellation leaves the library unchanged; successful batch completion refreshes the Library once. User confirmed the bulk-removal workflow was tested successfully.
 
 ### Acceptance checklist
 - [x] Select and remove multiple tracks in one operation — user browser-tested successfully.
@@ -89,7 +89,7 @@ This is a user-requested Library workflow improvement added to M6's scope. Altho
 - [x] Record detailed checks for cancellation, reload persistence, unrelated albums/playlists, current playback, and failure handling if not already covered.
 
 ## Evidence and acceptance
-Record browser checks as **PASS**, **FAIL**, or **NOT TESTED**, including viewport and reproduction notes. M6.0 is not complete until the tab-specific layout and playback-preservation checks pass in a real browser. Source inspection alone is not a PASS.
+Record browser checks as **PASS**, **FAIL**, or **NOT TESTED**, including viewport and reproduction notes. M6 is marked complete based on the user's explicit confirmation that implementation and browser acceptance testing are complete. This is distinct from the broader M8 release regression pass.
 
 ## Out of scope
 - Phone-specific layout polish unless required to fix a playback regression.
