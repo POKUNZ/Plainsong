@@ -79,6 +79,14 @@ Removing tracks one at a time is slow when the user wants to clean up several so
 
 This is a user-requested Library workflow improvement added to M6's scope. Although it is adjacent to M5 library management, it is tracked here as a focused usability follow-up rather than silently changing the accepted M5 completion status.
 
+
+## M6.4 — Remove an album from Library (user-requested)
+
+- [x] Add a per-album Remove control to album cards in Library → Albums.
+- [x] Confirm the album name and number of songs before removal.
+- [x] Reuse the existing safe per-track removal path for audio/blob and playlist cleanup.
+- [ ] Browser QA: cancel leaves every track intact; confirm removes all album tracks; reload persistence; unrelated albums and playlists remain correct; current playback remains stable; failure handling is consistent.
+
 ## Evidence and acceptance
 Record browser checks as **PASS**, **FAIL**, or **NOT TESTED**, including viewport and reproduction notes. M6.0 is not complete until the tab-specific layout and playback-preservation checks pass in a real browser. Source inspection alone is not a PASS.
 
