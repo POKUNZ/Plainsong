@@ -14,13 +14,21 @@
 | M2 | Main interface and navigation redesign | Implemented; core desktop flows previously passed; post-remediation regression remains open |
 | M3 | Local library experience | Implemented; real FLAC/M4A imports and album grouping observed working; full persistence and backup/restore integrity remain open |
 | M4 | Metadata intelligence (embedded tags, MusicBrainz / Cover Art Archive) | Embedded metadata foundation implemented; real FLAC and AAC-in-M4A samples imported with metadata and artwork; expanded fixtures and lyrics remain pending; external matching not started |
-| M5 | Metadata editor and library management | **In progress — audit complete; editor expanded with date, composer, track and disc fields; browser verification pending** |
+| M5 | Metadata editor and library management | **In progress — metadata editor expanded; Audio & Sound / Playback controls moved into a dedicated Settings dialog (browser verification pending)** |
 | M6 | Playback experience | Not started |
 | M7 | Regression, optimization and release preparation | Not started |
 
 ## M5 starting audit
 
-The current application already includes Edit info, Edit cover, and Remove from library. M5 is extending these existing paths rather than recreating them. The Edit info dialog now exposes title, artist, album, genre, release date, composer, track number, and disc number. Original snapshots and the strict backup reader were extended additively; legacy four-field `origMeta` snapshots remain accepted. This is source implementation only until the browser edit/revert and backup/restore checks pass. See [`M5_PLAN.md`](M5_PLAN.md).
+The current application already includes Edit info, Edit cover, and Remove from library. M5 is extending these existing paths rather than recreating them. The Sound tab has also been removed from Now Playing; Equalizer and playback controls now live in a dedicated Settings dialog. The Edit info dialog now exposes title, artist, album, genre, release date, composer, track number, and disc number. Original snapshots and the strict backup reader were extended additively; legacy four-field `origMeta` snapshots remain accepted. This is source implementation only until the browser edit/revert and backup/restore checks pass. See [`M5_PLAN.md`](M5_PLAN.md).
+
+## M5 Settings information architecture update
+
+- [x] Add a dedicated Settings entry in the desktop header.
+- [x] Remove Sound from the Now Playing tabs; keep Up next and Lyrics focused on listening context.
+- [x] Move Equalizer presets/bands and playback controls (speed, A–B loop, sleep timer) into Settings, grouped as Audio & Sound and Playback.
+- [ ] Browser-check Settings dialog, equalizer preset/custom controls, playback controls, focus return, and desktop/iPad layouts.
+- [ ] Decide whether the visualizer selector should also move into Settings after usability review; the live visualizer remains in Now Playing for now.
 
 ## QA checkpoint — 27 December 2026
 
