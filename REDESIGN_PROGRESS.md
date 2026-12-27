@@ -1,7 +1,7 @@
 # Plainsong redesign progress
 
 **Repository:** [POKUNZ/Plainsong](https://github.com/POKUNZ/Plainsong)  
-**Current development branch:** `redesign/milestone-5-metadata-editor` (branched from `redesign/qa-fixes`)  
+**Current development branch:** `redesign/milestone-6-playback-experience` (branched from `redesign/milestone-5-metadata-editor`)  
 **Direction:** local-first music library and player; modern, minimal, album-focused interface inspired by Monochrome.  
 **Primary responsive targets:** laptop and desktop monitor (including 1920×1080); iPad/tablet as secondary. Phone-specific refinement is deferred.
 
@@ -15,7 +15,7 @@
 | M3 | Local library experience | Implemented; real FLAC/M4A imports and album grouping observed working; full persistence and backup/restore integrity remain open |
 | M4 | Metadata intelligence (embedded tags, MusicBrainz / Cover Art Archive) | Embedded metadata foundation implemented; real FLAC and AAC-in-M4A samples imported with metadata and artwork; expanded fixtures and lyrics remain pending; external matching not started |
 | M5 | Metadata editor and library management | **In progress — metadata editor expanded; Audio & Sound / Playback controls moved into a dedicated Settings dialog (browser verification pending)** |
-| M6 | Playback experience | **Planned — first focus: tab-specific Now Playing layout so Lyrics gets full panel space while Up next retains its visualizer and queue context** |
+| M6 | Playback experience | **In progress — M6.0: tab-specific Now Playing layout; implementation and browser verification pending** |
 | M7 | Regression, optimization and release preparation | Not started |
 
 
