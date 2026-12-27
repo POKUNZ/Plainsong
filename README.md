@@ -73,6 +73,17 @@ The project builds on Schmovement's original work; this contribution summary dis
 
 This `main` branch is the baseline branch of the fork. Redesign implementation and milestone-specific work are developed on separate `redesign/*` branches so experimental changes can be reviewed before any integration into `main`.
 
+### Development Roadmap
+
+The ongoing roadmap continues beyond M7, with the following milestones currently planned:
+
+- **M8 — External Playlist Integration:** expand playlist support through external integrations.
+- **M9 — Library Reliability & Data Integrity:** improve library consistency, reliability, and data handling.
+- **M10 — UI/UX Polish, Responsive Design & Accessibility:** refine the interface and improve usability across screen sizes and accessibility needs.
+- **M11 — Final Regression QA, Optimization & Release:** complete regression testing, optimize the application, and prepare the release.
+
+These are planned milestones, not completed features. Their scope and implementation status may evolve during development.
+
 For the active redesign roadmap, implementation notes, and verification status, see the [current redesign branch](https://github.com/POKUNZ/Plainsong/tree/redesign/milestone-7-playlist-integration) and its [README](https://github.com/POKUNZ/Plainsong/blob/redesign/milestone-7-playlist-integration/README.md).
 
 ## Licensing
