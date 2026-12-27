@@ -34,6 +34,15 @@ M0 is **Completed**. Verification scope is recorded explicitly so archive verifi
 
 The redesign's visual identity is now **Catppuccin Mocha**. The application uses Mocha as its dark palette and Catppuccin Latte as the coordinated light-mode counterpart. Existing semantic CSS variables remain stable so theme changes do not alter player, library, metadata, IndexedDB, or backup behaviour. User-customized accent and LED colors remain supported.
 
+
+### Catppuccin UI implementation checkpoint — 27 December 2026
+
+- [x] Confirmed the application already uses Catppuccin Mocha semantic tokens by default and Catppuccin Latte tokens for light mode in `main/style.css`.
+- [x] Added a visual consistency pass so primary/selected controls use the Catppuccin Mauve accent instead of the older foreground-colored treatment.
+- [x] Added theme-aware soft selection, focus-border, and overlay tokens; kept artwork-generated cover colors untouched.
+- [x] Added reduced-motion handling for users who request it.
+- [ ] User browser verification is still required for dark/light switching, dialogs, player controls, library selection, and responsive layout. Do not mark the visual pass fully accepted until checked locally.
+
 ## M6 initial scope — 27 December 2026
 
 The first M6 issue was the Now Playing side panel showing the artwork/details/visualizer section while the **Lyrics** tab was selected. M6.0 has now been implemented: **Up next** retains its existing composition, while **Lyrics** hides the artwork, metadata, meter, and visualizer area. The user confirmed that the Lyrics panel displays correctly in the local browser after the JavaScript selector issue was corrected. The Settings header icon was also changed to a sliders-style SVG; Settings functionality was left unchanged. Playback preservation, session restoration, full responsive coverage, tablet checks, and the remaining M6 acceptance items have not yet been verified. See [`M6_PLAN.md`](M6_PLAN.md).
