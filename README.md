@@ -43,7 +43,19 @@ Feature availability can vary by browser and by the source of a track. The curre
 
 ## Screenshots
 
-Screenshots will be added after the redesign has a stable, representative interface.
+The following screenshots show the redesigned library and player interface. They are captured from the local browser build.
+
+### Dark theme
+
+| Library — Songs | Library — Albums |
+| --- | --- |
+| ![Library Songs view](screenshots/library-songs.webp) | ![Library Albums view](screenshots/library-albums.webp) |
+
+### Light theme and playback
+
+| Light theme — active track | Now Playing — dark theme |
+| --- | --- |
+| ![Light theme with active playback](screenshots/light-theme-playback.webp) | ![Now Playing with active track](screenshots/now-playing.webp) |
 
 ## Current architecture
 
