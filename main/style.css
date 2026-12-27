@@ -2488,3 +2488,49 @@ body {
   .top-actions .icon-btn { width: 30px; }
   .top-divider { display: none; }
 }
+
+
+/* ==========================================================
+   M3 — local library browsing
+   ========================================================== */
+.group-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 760px;
+  margin: 22px 0 10px;
+}
+.group-toolbar input {
+  flex: 1 1 280px;
+  min-width: 0;
+  height: 42px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+  color: var(--fg);
+  font: 14px var(--f-body);
+}
+.group-toolbar select {
+  flex: 0 0 190px;
+  min-width: 0;
+  height: 42px;
+  padding: 0 34px 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+  color: var(--fg);
+  font: 13px var(--f-body);
+}
+.group-count {
+  margin: 0 0 18px;
+  font-size: 11px;
+  letter-spacing: .02em;
+}
+#groupGrid .cards.grid { margin-top: 0; }
+#groupGrid .card { min-width: 0; }
+#groupGrid .card-t { overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .group-toolbar { align-items: stretch; flex-direction: column; gap: 8px; }
+  .group-toolbar input, .group-toolbar select { width: 100%; flex-basis: auto; }
+}
