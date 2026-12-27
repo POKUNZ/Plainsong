@@ -108,6 +108,15 @@
     if(!(out.title||out.artist||out.album||out.coverBlob) && file.size>2*1024*1024){
       const start=Math.max(0,file.size-8*1024*1024), tail=new Uint8Array(await file.slice(start).arrayBuffer());
       atoms(tail,0,tail.length,0,out);
+      if(!(out.title||out.artist||out.album||out.coverBlob)){
+        for(let i=4;i+4<=tail.length;i++){
+          if(eq(tail,i,'moov')){
+            const atomStart=i-4, atomSize=u32be(tail,atomStart);
+            if(atomSize>=8 && atomStart+atomSize<=tail.length) atoms(tail,atomStart,atomStart+atomSize,0,out);
+            break;
+          }
+        }
+      }
     }
     return out;
   }
