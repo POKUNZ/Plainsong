@@ -26,15 +26,18 @@
       </svg>
       <span>Plainsong</span>
     </div>
-    <nav class="nav" id="nav" aria-label="Main">
-      <button data-nav="home"><span data-ico="home"></span>Home</button>
-      <button data-nav="explore"><span data-ico="compass"></span>Explore</button>
-      <button data-nav="library"><span data-ico="library"></span>Library</button>
-    </nav>
+    <div class="side-group">
+      <div class="side-caption">Discover</div>
+      <nav class="nav" id="nav" aria-label="Main navigation">
+        <button data-nav="home"><span data-ico="home"></span><span class="nav-label">Home</span></button>
+        <button data-nav="explore"><span data-ico="compass"></span><span class="nav-label">Explore</span></button>
+        <button data-nav="library"><span data-ico="library"></span><span class="nav-label">Your library</span></button>
+      </nav>
+    </div>
     <div class="side-sec">
       <div class="side-h"><span>Playlists</span><span class="side-btns"><button class="icon-btn" data-act="newSmart"
-          aria-label="New smart playlist"><span data-ico="spark" data-s="16"></span></button><button class="icon-btn" data-act="newPlaylist"
-          aria-label="New playlist"><span data-ico="plus" data-s="16"></span></button></span></div>
+          aria-label="New smart playlist" title="New smart playlist"><span data-ico="spark" data-s="16"></span></button><button class="icon-btn" data-act="newPlaylist"
+          aria-label="New playlist" title="New playlist"><span data-ico="plus" data-s="16"></span></button></span></div>
       <div id="sidePl"></div>
     </div>
     <div class="side-foot">
@@ -51,20 +54,19 @@
       <button class="icon-btn" id="backBtn" aria-label="Back" hidden><span data-ico="back"></span></button>
       <form class="search" id="searchForm" role="search">
         <span data-ico="search" data-s="18"></span>
-        <input id="q" type="search" placeholder="Search your library, Audius and the Internet Archive"
+        <input id="q" type="search" placeholder="Search your music, Audius and the Internet Archive"
           aria-label="Search" autocomplete="off">
       </form>
       <span class="spacer"></span>
-      <button class="icon-btn" data-act="import" aria-label="Import music" title="Import music"><span
-          data-ico="upload"></span></button>
-      <button class="icon-btn" data-act="backup" aria-label="Back up library" title="Back up library"><span
-          data-ico="download"></span></button>
-      <button class="icon-btn" data-act="restore" aria-label="Restore from backup" title="Restore from backup"><span
-          data-ico="restore"></span></button>
-      <button class="icon-btn" data-act="help" aria-label="Keyboard shortcuts" title="Keyboard shortcuts"><span
-          style="font:600 15px var(--f-mono)">?</span></button>
-      <button class="icon-btn" data-act="colors" aria-label="Colors" title="Colors"><span data-ico="palette"></span></button>
-      <button class="icon-btn" id="themeBtn" aria-label="Switch theme" title="Switch theme"></button>
+      <div class="top-actions" aria-label="Library tools">
+        <button class="icon-btn" data-act="import" aria-label="Import music" title="Import music"><span data-ico="upload"></span></button>
+        <button class="icon-btn" data-act="backup" aria-label="Back up library" title="Back up library"><span data-ico="download"></span></button>
+        <button class="icon-btn" data-act="restore" aria-label="Restore from backup" title="Restore from backup"><span data-ico="restore"></span></button>
+        <span class="top-divider" aria-hidden="true"></span>
+        <button class="icon-btn" data-act="help" aria-label="Keyboard shortcuts" title="Keyboard shortcuts"><span style="font:600 15px var(--f-mono)">?</span></button>
+        <button class="icon-btn" data-act="colors" aria-label="Colors" title="Colors"><span data-ico="palette"></span></button>
+        <button class="icon-btn" id="themeBtn" aria-label="Switch theme" title="Switch theme"></button>
+      </div>
     </header>
     <div class="view" id="view" tabindex="-1"></div>
   </main>
