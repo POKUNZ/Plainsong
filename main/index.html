@@ -1768,7 +1768,7 @@
       track: Number.isInteger(t.track) && t.track > 0 ? String(t.track) : '',
       disc: Number.isInteger(t.disc) && t.disc > 0 ? String(t.disc) : ''
     });
-    const metaEdited = t => !!(t.origMeta && META.fields.some(f => metaOf(t)[f] !== t.origMeta[f]));
+    const metaEdited = t => !!(t.origMeta && META.fields.some(f => metaOf(t)[f] !== String(t.origMeta[f] ?? '')));
     const metaWell = s => s.replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, '\uFFFD');
     // control and invisible direction characters become spaces, runs of spaces collapse, ends are trimmed; too long is REFUSED, never silently cut
     const metaClean = v => metaWell(String(v == null ? '' : v)).replace(/[\u0000-\u001F\u007F-\u009F\u2028\u2029\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -1782,7 +1782,7 @@
       for (const f of META.fields) {
         next[f] = metaClean(vals[f]);
         if (next[f].length > META.max[f]) return { ok: false, field: f, msg: `${META.label[f]} is too long (at most ${META.max[f]} characters). Nothing was saved.` };
-        if (META.numeric.includes(f) && next[f] && (!/^[1-9]\\d*$/.test(next[f]) || !Number.isSafeInteger(Number(next[f])))) {
+        if (META.numeric.includes(f) && next[f] && (!/^[1-9]\d*$/.test(next[f]) || !Number.isSafeInteger(Number(next[f])))) {
           return { ok: false, field: f, msg: `${META.label[f]} must be a positive whole number. Nothing was saved.` };
         }
       }
@@ -2464,10 +2464,19 @@
       if (t.cover !== undefined && !(typeof t.cover === 'string' && (t.cover === '' || RS_COVER_RE.test(t.cover) || isHttpUrl(t.cover)))) add('cover must be empty, an embedded png/jpeg/gif/webp image, or an http(s) address');
       if (t.link !== undefined && !(typeof t.link === 'string' && (t.link === '' || isHttpUrl(t.link)))) add('link must be empty or an http(s) address');
       if (t.kind === 'web' && !(typeof t.url === 'string' && isHttpUrl(t.url))) add('a web song needs an http(s) url');
-      if (t.genre !== undefined && typeof t.genre !== 'string') add('genre must be text');
-      if (t.origMeta !== undefined) {   // Phase 3A snapshot of the values before the first edit: exactly these four text fields
+      for (const k of ['genre', 'date', 'composer']) if (t[k] !== undefined && typeof t[k] !== 'string') add(`${k} must be text`);
+      if (t.disc !== undefined && !(isNum(t.disc) && t.disc >= 0)) add('disc must be a non-negative number');
+      if (t.origMeta !== undefined) {   // Original metadata snapshot; legacy four-field snapshots remain valid.
+        const textFields = ['title', 'artist', 'album', 'genre', 'date', 'composer'];
+        const numberFields = ['track', 'disc'];
+        const knownFields = [...textFields, ...numberFields];
         if (!isObj(t.origMeta)) add('origMeta must be an object');
-        else { for (const k of ['title', 'artist', 'album', 'genre']) if (typeof t.origMeta[k] !== 'string') add(`origMeta.${k} must be text`); for (const k of Object.keys(t.origMeta)) if (!['title', 'artist', 'album', 'genre'].includes(k)) add(`origMeta.${k} is not a known field`); }
+        else {
+          for (const k of ['title', 'artist', 'album', 'genre']) if (typeof t.origMeta[k] !== 'string') add(`origMeta.${k} must be text`);
+          for (const k of textFields.slice(4)) if (t.origMeta[k] !== undefined && typeof t.origMeta[k] !== 'string') add(`origMeta.${k} must be text`);
+          for (const k of numberFields) if (t.origMeta[k] !== undefined && typeof t.origMeta[k] !== 'string') add(`origMeta.${k} must be text`);
+          for (const k of Object.keys(t.origMeta)) if (!knownFields.includes(k)) add(`origMeta.${k} is not a known field`);
+        }
       }
       // Phase 3B: the cover as it was before the first custom-cover edit; the same rule as `cover` itself
       if (t.origCover !== undefined && !(typeof t.origCover === 'string' && (t.origCover === '' || RS_COVER_RE.test(t.origCover) || isHttpUrl(t.origCover)))) add('origCover must be empty, an embedded png/jpeg/gif/webp image, or an http(s) address');
