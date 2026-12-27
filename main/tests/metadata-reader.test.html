@@ -13,7 +13,7 @@
   const join=(...parts)=>{const n=parts.reduce((a,b)=>a+b.length,0),r=new Uint8Array(n);let p=0;for(const b of parts){r.set(b,p);p+=b.length;}return r;};
   const be=n=>new Uint8Array([(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255]);
   const le=n=>new Uint8Array([n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255]);
-  const atom=(type,payload)=>join(be(payload.length+8),enc(type),payload);
+  const typeBytes=type=>type.startsWith('©')?new Uint8Array([0xa9,...[...type.slice(1)].map(c=>c.charCodeAt(0))]):enc(type);\n  const atom=(type,payload)=>join(be(payload.length+8),typeBytes(type),payload);
   const dataAtom=value=>atom('data',join(be(1),be(0),enc(value)));
   const item=(type,value)=>atom(type,dataAtom(value));
   const commentBlock=(entries)=>{const vendor=enc('Plainsong test');return join(le(vendor.length),vendor,le(entries.length),...entries.map(x=>{const b=enc(x);return join(le(b.length),b);}));};
