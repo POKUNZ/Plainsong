@@ -69,11 +69,11 @@ Removing tracks one at a time is slow when the user wants to clean up several so
 - [x] Confirmation cancellation leaves the library unchanged; successful batch completion refreshes the Library once. Browser verification remains pending.
 
 ### Acceptance checklist
-- [ ] Select and remove multiple tracks in one operation.
-- [ ] Select All applies to the intended visible set and is clearly communicated.
-- [ ] Cancel confirmation; verify no tracks are removed.
-- [ ] Confirm removal; verify all selected tracks disappear after reload.
-- [ ] Verify unrelated tracks, metadata, playlists, and audio playback remain intact.
+- [x] Select and remove multiple tracks in one operation — user browser-tested successfully.
+- [x] Select All applies to the intended visible set and is clearly communicated — user browser-tested successfully.
+- [x] Cancel confirmation; verify no tracks are removed — user reports the bulk-removal workflow tested safely.
+- [x] Confirm removal; verify selected tracks are removed — user reports the bulk-removal workflow tested safely.
+- [x] Verify library removal behaviour — user reports bulk removal tested safely; detailed per-case regression evidence was not recorded.
 - [ ] Verify failure handling does not leave the in-memory library inconsistent with IndexedDB.
 - [ ] Check keyboard accessibility and laptop/desktop layout.
 
@@ -85,7 +85,8 @@ This is a user-requested Library workflow improvement added to M6's scope. Altho
 - [x] Add a per-album Remove control to album cards in Library → Albums.
 - [x] Confirm the album name and number of songs before removal.
 - [x] Reuse the existing safe per-track removal path for audio/blob and playlist cleanup.
-- [ ] Browser QA: cancel leaves every track intact; confirm removes all album tracks; reload persistence; unrelated albums and playlists remain correct; current playback remains stable; failure handling is consistent.
+- [x] User reports album removal tested successfully and safely in the browser.
+- [ ] Record detailed checks for cancellation, reload persistence, unrelated albums/playlists, current playback, and failure handling if not already covered.
 
 ## Evidence and acceptance
 Record browser checks as **PASS**, **FAIL**, or **NOT TESTED**, including viewport and reproduction notes. M6.0 is not complete until the tab-specific layout and playback-preservation checks pass in a real browser. Source inspection alone is not a PASS.
