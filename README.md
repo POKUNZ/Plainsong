@@ -123,7 +123,8 @@ The test harness is development-only. Its documented requirements include Node.j
     ├── BACKUP_FORMAT.md
     ├── PLAINSONG_LEDGER.md
     ├── progress.md
-    └── tests/\n        └── metadata-reader.test.html
+    └── tests/
+        └── metadata-reader.test.html
 ```
 
 The root `progress.md` is the concise feature/phase summary. The detailed implementation ledger and test material live under `main/`.
