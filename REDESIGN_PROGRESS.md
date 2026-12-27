@@ -15,13 +15,24 @@
 | M3 | Local library experience | Implemented; real FLAC/M4A imports and album grouping observed working; full persistence and backup/restore integrity remain open |
 | M4 | Metadata intelligence (embedded tags, MusicBrainz / Cover Art Archive) | Embedded metadata foundation implemented; real FLAC and AAC-in-M4A samples imported with metadata and artwork; expanded fixtures and lyrics remain pending; external matching not started |
 | M5 | Metadata editor and library management | **In progress — metadata editor expanded; Audio & Sound / Playback controls moved into a dedicated Settings dialog (browser verification pending)** |
-| M6 | Playback experience | **In progress — M6.0: tab-specific Now Playing layout; implementation and browser verification pending** |
+| M6 | Playback experience | **In progress — M6.0 implemented; basic Lyrics-panel layout confirmed in the local browser; remaining acceptance checks open** |
 | M7 | Regression, optimization and release preparation | Not started |
 
 
 ## M6 initial scope — 27 December 2026
 
-The first M6 issue is the Now Playing side panel showing the artwork/details/visualizer section while the **Lyrics** tab is selected. This pushes lyric content down and reduces the usable reading area. Intended behaviour: preserve the current Now Playing/visualizer/queue composition in **Up next**, but hide or collapse the artwork/details/visualizer section in **Lyrics** so lyrics occupy the available panel space. Track implementation and browser acceptance in [`M6_PLAN.md`](M6_PLAN.md). No fix is claimed yet.
+The first M6 issue was the Now Playing side panel showing the artwork/details/visualizer section while the **Lyrics** tab was selected. M6.0 has now been implemented: **Up next** retains its existing composition, while **Lyrics** hides the artwork, metadata, meter, and visualizer area. The user confirmed that the Lyrics panel displays correctly in the local browser after the JavaScript selector issue was corrected. The Settings header icon was also changed to a sliders-style SVG; Settings functionality was left unchanged. Playback preservation, session restoration, full responsive coverage, tablet checks, and the remaining M6 acceptance items have not yet been verified. See [`M6_PLAN.md`](M6_PLAN.md).
+
+## M6 user-run browser checkpoint — 27 December 2026
+
+- [x] M6.0 implementation synced to the local branch and the app loaded without the earlier JavaScript syntax error.
+- [x] The Settings header icon renders as a sliders-style icon after the branch update.
+- [x] User confirmed that the Lyrics panel layout works in the local browser.
+- [ ] Verify Up next restoration, repeated tab switching, playback continuity, and queue/current-track preservation.
+- [ ] Verify session restoration/reload, long/empty/timed lyrics, and track changes while Lyrics is selected.
+- [ ] Complete laptop/desktop viewport coverage, iPad/tablet check, and accessibility/focus checks.
+
+These are limited user-run observations, not full M6 acceptance or release sign-off. See [`M6_PLAN.md`](M6_PLAN.md) for the remaining checklist.
 
 ## M5 user-run browser checkpoint — 27 December 2026
 
