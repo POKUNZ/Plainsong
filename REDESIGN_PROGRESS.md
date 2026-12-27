@@ -60,6 +60,11 @@ These are limited user-run observations, not full M6 acceptance or release sign-
 
 
 
+## M6 completion checkpoint — 27 December 2026
+
+- [x] User confirmed all M6 implementation and browser acceptance testing is complete.
+- [x] Lyrics / Up next layout, playback behaviour, responsive checks, bulk track removal, and album removal accepted by user.
+
 ## M6.3 implementation checkpoint — bulk Library removal
 
 - [x] Added Select songs mode to Library → Songs.
