@@ -38,7 +38,7 @@ The current application is intentionally lightweight:
 - IndexedDB is used for persistent library data and locally imported audio; browser local storage is used for small preferences.
 - Audius, the Internet Archive, and LRCLIB are accessed through their public web endpoints.
 
-The current source includes local metadata reading and editing. The M4 branch adds an isolated, read-only parser for FLAC Vorbis Comments, Ogg Vorbis/Opus comments, and common MP4/M4A metadata atoms alongside the existing MP3 ID3 reader. This parser foundation still needs browser and real-file verification. **Automatic metadata matching through MusicBrainz and automatic cover lookup through the Cover Art Archive are not implemented yet.**
+The current source includes local metadata reading and editing. The M4 branch adds an isolated, read-only parser for FLAC Vorbis Comments, Ogg Vorbis/Opus comments, and common MP4/M4A metadata atoms alongside the existing MP3 ID3 reader. Browser QA has now exercised the parser against generated smoke-test fixtures and real MP3, FLAC, OGG, Opus, and M4A files, including an M4A with its `moov` atom at the end of an 11.3 MB file. **Automatic metadata matching through MusicBrainz and automatic cover lookup through the Cover Art Archive are not implemented yet.**
 
 ## Run locally
 
@@ -99,6 +99,38 @@ The roadmap describes intended work, not a promise that every item is already av
 
 ## Verification status
 
+### Browser QA — 27 December 2026
+
+A browser-based QA pass was run against branch `redesign/milestone-4-metadata-intelligence` using Chromium through ego-browser and a local HTTP server. The test session ran 14 test sequences: **12 passed and 2 were partial/failing**. No source files were changed, no commit or push was made during the QA run, and the branch was not switched.
+
+| Area | Result | Notes |
+| --- | --- | --- |
+| M1 — Design system | **PASS with layout issues** | Tokens, themes, typography, controls, focus states, reduced motion, and color settings passed. Responsive issues BUG-01 to BUG-04 remain. |
+| M2 — Main interface | **PASS** | Navigation, search, Explore, playback, queue, sound controls, dialogs, and legacy keyboard shortcuts passed in the tested Chromium session. |
+| M3 — Local library | **PASS** | Import, persistence, album/artist grouping, filtering, sorting, ratings, likes, history, playlists, and smart playlists passed. |
+| M4 — Metadata reader (preliminary) | **PASS with an import issue** | Four smoke tests and real MP3/FLAC/OGG/Opus/M4A files passed, including a large tail-moov M4A. Corrupt files are still accepted by the import flow (BUG-05). |
+| Responsive layout | **PARTIAL / FAIL** | The five issues below need correction and regression testing. |
+
+#### QA findings
+
+1. **BUG-01 — High: closed Now Playing panel reserves 356 px on desktop.** At widths around 1101–1280 px, the unused panel grid column squeezes the song list and truncates titles severely.
+2. **BUG-02 — Medium: song-table header columns misalign at 601–760 px.** The RATING header does not line up with the star-rating controls in track rows.
+3. **BUG-03 — Medium–Low: mobile Now Playing panel overlaps the bottom player bar by 24 px.**
+4. **BUG-04 — Low: mobile header search collapses to approximately 48–83 px, clipping its placeholder and typed query.**
+5. **BUG-05 — Medium–Low: corrupt and non-audio files can be added to the library.** The metadata reader safely returns an empty object for malformed inputs, but the legacy import path does not validate that a selected file is decodable audio before storing it.
+
+A further compatibility note: standard MP3 ID3 `USLT` lyrics were read successfully. Some FFmpeg-generated MP3 files store lyrics in a `TXXX` frame described as `USLT`; that variant is not currently handled by the existing MP3 reader.
+
+#### QA scope still outstanding
+
+The following were not tested in this pass: WAV import, drag-and-drop and folder import, end-to-end backup/restore, saving Edit info and Edit cover changes, embedded-lyrics display in the Now Playing panel, offline/network-failure behaviour, forced-colors mode, 200% zoom, other browsers, physical mobile touch behaviour, full screen-reader coverage, and large libraries above 500 tracks. These are not considered verified.
+
+The QA run produced JSON logs and screenshots in a temporary folder outside the repository. The full detailed report records test steps, evidence, viewport measurements, and reproduction notes. The QA session ended with the app's IndexedDB populated with nine tagged MP3 fixtures and confirmed that the repository's pre-existing working-tree state was unchanged.
+
+**Next step:** fix BUG-01 through BUG-05 on a dedicated QA-fix branch, then rerun browser regression tests. Do not treat the QA pass as a release sign-off; outstanding coverage and external metadata matching remain open.
+
+### Upstream baseline evidence
+
 This fork's initial static audit found a substantial existing test harness under `main/tests/`, including browser suites for player behaviour, backup/restore, metadata, cover art, ratings, smart playlists, colours, and visualizers.
 
 Upstream later published a P7 promotion receipt dated 2026-11-16. It records a canonical checkpoint SHA-256, a fresh-extract fourteen-suite matrix result of 4,008/4,011 checks, and exactly three documented obsolete legacy failures. The receipt supersedes the pre-promotion wording retained in the in-archive ledger and progress notes. The exact 29,166,161-byte checkpoint ZIP is not present in the upstream Git tree or its Releases list, so this fork has not independently hashed or extracted that archive.
@@ -143,4 +175,4 @@ Third-party services and their content remain subject to their own terms and pol
 
 ## Status
 
-The redesign is being implemented in isolated milestone branches. M1 establishes the visual system, M2 refreshes the application shell, and M3 improves local album and artist browsing with live filtering and sorting. M4 has started with expanded embedded metadata reading for FLAC, Ogg, and MP4/M4A. Browser-based visual, interaction, and metadata verification is still pending; these changes should be treated as implemented but not yet fully verified.
+M1, M2, and M3 have passed the documented Chromium browser QA scenarios, with responsive defects BUG-01 through BUG-04 still open. M4's embedded metadata reader passed its preliminary smoke tests and real-file checks, while import validation defect BUG-05 remains open. This is an implementation and QA checkpoint, not a release sign-off; see the QA findings and outstanding test scope above.
