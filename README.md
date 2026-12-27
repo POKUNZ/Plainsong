@@ -17,7 +17,7 @@ This repository is an **independently maintained fork** of [Schmovement/Plainson
 - **Playlists** — create playlists, like tracks, and build rule-based smart playlists.
 - **Track details** — edit saved track information and customize cover artwork.
 - **Listening controls** — queue, shuffle, repeat, playback speed, volume, and A–B looping.
-- **Sound tools** — equalizer presets and selectable audio visualizers.
+- **Audio & Sound settings** — equalizer presets and band controls are grouped in Settings; playback speed, A–B looping, and the sleep timer sit under Playback. The live visualizer remains in Now Playing.
 - **Library safety** — export and restore library backups.
 - **Music discovery** — search supported Audius and Internet Archive catalogues.
 - **Lyrics** — retrieve available lyrics through LRCLIB.
