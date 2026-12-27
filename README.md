@@ -6,13 +6,22 @@ Plainsong is a browser-based music player built around your own collection. Impo
 
 This repository is an **independently maintained fork** of [Schmovement/Plainsong](https://github.com/Schmovement). It is not the official upstream project. The original author has granted permission for this fork to be independently developed, modified, and published.
 
-> **Project direction:** this fork is being prepared for a redesign inspired by the clarity and minimalism of modern music clients such as Monochrome. The goal is to keep Plainsong local-first: your music collection remains the centre of the experience. Monochrome is a design reference, not a codebase or backend dependency.
+> **Project direction:** this fork reshapes the experience around a personal, local music collection. The visual system uses **Catppuccin Mocha**, with Catppuccin Latte as the light-mode counterpart. The palette is a visual choice; it does not introduce a runtime dependency.
 
 ---
+
+## Why this fork exists
+
+Plainsong already had a working player, library, playlists, and backup flow. Rebuilding those pieces from zero would throw away useful work without solving the more interesting problem: making the pieces feel like one application. This fork audits what is already there, keeps the behaviours worth keeping, and reshapes how a personal collection is browsed, understood, and played.
+
+The emphasis is deliberately different from a feature-by-feature patch log. The redesign is organized around the experience of living with a music library: albums and their artwork, readable track information, dependable local storage, metadata that survives editing and backup, and a Now Playing view that gives the music room. Work is split into milestones so that presentation changes do not quietly rewrite playback, IndexedDB, or backup behaviour.
+
+The upstream project documents its feature phases and remains the source of the inherited application. This fork documents a separate line of work: an audited redesign, its implementation decisions, user-verified acceptance checkpoints, and the regression still left to do. Existing upstream work is credited rather than presented as newly authored here.
 
 ## At a glance
 
 - **Local-first playback** — import audio files or folders from your device.
+- **Catppuccin visual system** — Mocha dark theme with a coordinated Latte light theme; no framework or runtime theme dependency.
 - **Library management** — browse, search, sort, and filter your collection.
 - **Playlists** — create playlists, like tracks, and build rule-based smart playlists.
 - **Track details** — edit saved track information and customize cover artwork.
@@ -86,14 +95,14 @@ The redesign will be developed in milestones so the existing player and library 
 
 | Milestone | Focus |
 | --- | --- |
-| 0 | Source audit, baseline verification, project documentation, and README |
-| 1 | Visual identity and reusable design system |
-| 2 | Main interface and navigation redesign |
-| 3 | Local library experience |
-| 4 | Metadata intelligence and external metadata lookup |
-| 5 | Metadata editor and library management |
-| 6 | Playback experience |
-| 7 | Regression testing, optimization, and release preparation |
+| 0 | Source audit, baseline verification, project documentation, and README | **Completed** |
+| 1 | Visual identity and reusable design system | **Completed** |
+| 2 | Main interface and navigation redesign | **Completed** |
+| 3 | Local library experience | **Completed** |
+| 4 | Metadata intelligence (embedded tags) | **Completed** |
+| 5 | Metadata editor and library management | **Completed** |
+| 6 | Playback experience | **In progress** |
+| 7 | Regression testing, optimization, and release preparation | Not started |
 
 The roadmap describes intended work, not a promise that every item is already available.
 
@@ -145,11 +154,11 @@ The current responsive acceptance scope is **laptop and desktop monitor first**,
 
 For the current laptop/desktop-focused scope, the manual visual checks above are accepted as **PASS at the viewports shown**; this is not a claim that every possible viewport has been tested. BUG-05 also passed a four-file corrupt-import check; the full eleven-fixture matrix and valid-file regression remain open. The earlier OpenCode M1–M3 regression result remains recorded separately from these manual screenshots.
 
-### Upstream baseline evidence
+### M0 — audit and upstream baseline
 
-This fork's initial static audit found a substantial existing test harness under `main/tests/`, including browser suites for player behaviour, backup/restore, metadata, cover art, ratings, smart playlists, colours, and visualizers.
+M0 is **Completed**. The audit identified the inherited browser test harness under main/tests/ and separated upstream evidence from tests actually run in this fork. The canonical P7 checkpoint archive supplied for review was checked against the upstream promotion receipt: SHA-256 165d32ceaaddb605b119443667c4d404df49ebdae08f82da27dd766a26a91b6e, size 29,166,161 bytes, and unzip -t reported no archive errors.
 
-Upstream later published a P7 promotion receipt dated 2026-11-16. It records a canonical checkpoint SHA-256, a fresh-extract fourteen-suite matrix result of 4,008/4,011 checks, and exactly three documented obsolete legacy failures. The receipt supersedes the pre-promotion wording retained in the in-archive ledger and progress notes. The exact 29,166,161-byte checkpoint ZIP is not present in the upstream Git tree or its Releases list, so this fork has not independently hashed or extracted that archive.
+The upstream receipt records a fourteen-suite matrix result of 4,008/4,011 checks, with exactly three documented obsolete legacy failures. We accepted that published result as the baseline evidence and did **not** rerun the fourteen-suite matrix independently in this fork. This distinction is intentional: archive identity and integrity were checked here; the test verdict remains attributed to upstream. The receipt supersedes the pre-promotion wording retained in the in-archive ledger and progress notes.
 
 Phase 8 remains disputed: the upstream root `progress.md` describes Document Picture-in-Picture as complete, but the detailed ledger and P7 promotion receipt say no Phase 8 work was done, and the current `main/index.html` search found no Document Picture-in-Picture implementation. This fork therefore treats Phase 8 as **NOT VERIFIED** until the source and evidence are reconciled.
 
@@ -195,7 +204,7 @@ No `LICENSE` file is being added until the applicable licensing terms and rights
 
 ## Status
 
-M1–M3 passed their original tested Chromium scenarios. Follow-up user-run checks visually passed the desktop BUG-01/02 cases shown and confirmed BUG-05 rejects four corrupt files. M4's embedded metadata reader is complete: MP3, FLAC, OGG, Opus, and M4A support passed 4/4 smoke tests and was exercised with seven real music files; unusually malformed tags can be corrected with an external tag editor such as Mp3tag. M5 is complete following user-run browser verification of Settings open/close, playback speed, A–B loop, removal of the legacy Sound button, Edit Info, Edit Cover, Remove from Library, backup/restore, and the 1920×1080 laptop layout. EQ persistence across reload was considered non-essential and was not a completion blocker. Sleep Timer was removed from the application. M6.0's tab-specific Lyrics layout has been implemented and its basic browser display was confirmed; playback-preservation, session-restoration, lyrics edge cases, and remaining responsive/accessibility acceptance checks are still open. See [REDESIGN_PROGRESS.md](REDESIGN_PROGRESS.md), [M5_PLAN.md](M5_PLAN.md), and [M6_PLAN.md](M6_PLAN.md).
+M0–M5 are completed. M0 accepted the upstream P7 baseline based on a verified checkpoint archive and its published test receipt; the fourteen-suite matrix was not rerun independently. M1–M3 passed their original tested Chromium scenarios, with remaining regression coverage tracked separately for M7. Follow-up user-run checks visually passed the desktop BUG-01/02 cases shown and confirmed BUG-05 rejects four corrupt files. M4's embedded metadata reader is complete: MP3, FLAC, OGG, Opus, and M4A support passed 4/4 smoke tests and was exercised with seven real music files; unusually malformed tags can be corrected with an external tag editor such as Mp3tag. M5 is complete following user-run browser verification of Settings open/close, playback speed, A–B loop, removal of the legacy Sound button, Edit Info, Edit Cover, Remove from Library, backup/restore, and the 1920×1080 laptop layout. EQ persistence across reload was considered non-essential and was not a completion blocker. Sleep Timer was removed from the application. M6.0's tab-specific Lyrics layout has been implemented and its basic browser display was confirmed. The visual direction is now Catppuccin Mocha, with Catppuccin Latte as the light-mode counterpart; playback-preservation, session-restoration, lyrics edge cases, and remaining responsive/accessibility acceptance checks are still open. See [REDESIGN_PROGRESS.md](REDESIGN_PROGRESS.md), [M5_PLAN.md](M5_PLAN.md), and [M6_PLAN.md](M6_PLAN.md).
 
 ## Contributing
 
