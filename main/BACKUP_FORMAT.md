@@ -170,7 +170,7 @@ A `secret:` key (any letter case) in either file, a missing or extra ZIP entry, 
 
 Raw proof: `tests/evidence-p2c/` (the exports E1 to E4, every oracle `truth` and `compare` JSON, the run logs).
 
-## Track metadata fields (Phase 3A)
+## Track metadata fields (Phase 3A / M5)
 
 The song info editor (title, artist, album, genre, release date, composer, track number, disc number) changes **only Plainsong's own record of a song**. It never rewrites the imported audio file or the tags inside it, never changes the audio blob, and never touches a song's `id`, `key`, `url`, `liked`, `plays`, `last`, `added`, `duration`, `size`, `cover`, lyrics, the queue, history or playlists. There is no database schema change (IndexedDB stays version 1) and no change to the ZIP format or `formatVersion`: the optional metadata snapshot is an ordinary member of a track record in `data/tracks.json`, exactly like the other optional members, and older backups simply do not have it.
 
