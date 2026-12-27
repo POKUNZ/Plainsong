@@ -84,8 +84,14 @@
 - [x] Add ID3 TXXX/USLT lyrics decoding for `USLT`/`LYRICS` descriptions, with UTF-8 and UTF-16 fixture coverage (browser run pending).
 - [x] Add M4A genre (`©gen`), release date (`©day`), composer (`©wrt`), and disc (`disk`) atom extraction; preserve these fields in imported track records.
 - [x] Extend the generated M4A fixture with expectations for genre, date, composer, and disc.
-- [ ] Run the expanded metadata smoke page in Chromium and verify the new fields survive import/backup.
-- [ ] Review parser edge cases (large artwork, fragmented Ogg packets, MP4 atom placement, malformed tags) beyond the cases already exercised.
+- [x] Add declared UTF-16BE decoding for MP4/M4A text atoms and cover it in the generated M4A fixture.
+- [x] Add generated Ogg OpusTags continuation coverage across two pages.
+- [x] Add a generated FLAC PICTURE extraction/MIME fixture.
+- [x] Add a malformed MP4 atom non-throwing fixture.
+- [ ] Run all ten generated metadata checks in Chromium; source fixture additions are not browser-verified yet.
+- [ ] Re-run the seven valid real-file checks and verify added M4A fields survive import and backup/restore.
+- [ ] Verify TXXX lyrics through actual MP3 import and the Now Playing Lyrics panel.
+- [ ] Review remaining parser edge cases (Ogg multi-segment lacing/truncation, FLAC artwork limits, MP4 unusual encodings and atom placement).
 - [ ] Design a compliant MusicBrainz request path with a meaningful User-Agent and rate limiting.
 - [ ] Implement MusicBrainz recording/release matching and Cover Art Archive lookup with reviewable candidates.
 - [ ] Add local metadata lookup caching without changing the IndexedDB schema until backup/restore compatibility is verified.
