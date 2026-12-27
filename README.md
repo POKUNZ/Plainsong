@@ -283,7 +283,7 @@ No `LICENSE` file is being added until the applicable licensing terms and rights
 
 ## Status
 
-**M0–M6 are completed. M7 is in progress.** M1–M3 were UI/UX redesign work by POKUNZ on top of Schmovement's codebase. M4–M5 implementation was carried out by POKUNZ, guided by Schmovement's feature clarifications and POKUNZ's own requirements and ideas. OpenCode provided QA and testing assistance during M5–M7.
+**M0–M6 are completed. M7 is in progress.** M1–M3 were UI/UX redesign work by POKUNZ on top of Schmovement's codebase. M4–M5 implementation was carried out by POKUNZ, guided by Schmovement's feature clarifications and POKUNZ's own requirements and ideas. Testing and bug finding during M5–M7 was done by POKUNZ, with browser-based support from OpenCode and ego lite.
 
 M7 has a working standalone M3U/M3U8 parser with 19/19 browser tests passing, plus the initial Library interface entry and dedicated playlist file input. The end-to-end import flow is not complete: file reading, matching against local Library tracks, ambiguity and missing-track handling, preview, confirmation, persistence, and integration QA remain.
 
