@@ -97,6 +97,10 @@ The redesign will be developed in milestones so the existing player and library 
 
 The roadmap describes intended work, not a promise that every item is already available.
 
+### Current milestone — M6 Playback Experience
+
+M6.0 introduces a tab-specific Now Playing layout: **Up next** retains its artwork and playback context, while **Lyrics** hides the artwork, metadata, meter, and visualizer area to provide more room for reading. The Lyrics-panel layout was manually opened and confirmed working in the local browser. The Settings header control also uses a sliders-style icon; this is a visual change only and does not alter Settings behaviour. Playback-preservation, session-restoration, responsive, accessibility, and broader regression checks remain outstanding. See [M6_PLAN.md](M6_PLAN.md) for the acceptance checklist.
+
 ## Verification status
 
 ### Browser QA — 27 December 2026
@@ -191,7 +195,7 @@ No `LICENSE` file is being added until the applicable licensing terms and rights
 
 ## Status
 
-M1–M3 passed their original tested Chromium scenarios. Follow-up user-run checks visually passed the desktop BUG-01/02 cases shown and confirmed BUG-05 rejects four corrupt files. Real FLAC and AAC-in-M4A samples imported with metadata, artwork, and durations visible. M4's expanded ten-fixture browser suite, full corrupt-file matrix, and backup/restore metadata checks remain open. M5 is in progress. User-run browser checks on the laptop/desktop session passed the Edit info flow (all eight fields visible; save, reload persistence, and revert), Edit cover (choose image, save, reload persistence, and revert), and Remove from library (the selected track stayed removed after reload). Playback remained functional after removal, and the Spacebar play/pause shortcut worked. The Settings dialog and moved Audio & Sound/Playback controls have not yet been browser-verified; backup/restore compatibility and broader library-state regression (playlists, queue, current track, and stored blobs) also remain open. iPad/tablet layout still needs a basic check. M5 is therefore not complete and this is not a release sign-off; see [REDESIGN_PROGRESS.md](REDESIGN_PROGRESS.md) and [M5_PLAN.md](M5_PLAN.md).
+M1–M3 passed their original tested Chromium scenarios. Follow-up user-run checks visually passed the desktop BUG-01/02 cases shown and confirmed BUG-05 rejects four corrupt files. Real FLAC and AAC-in-M4A samples imported with metadata, artwork, and durations visible. M4's expanded ten-fixture browser suite, full corrupt-file matrix, and backup/restore metadata checks remain open. M5 remains in progress, with Settings-dialog and backup/restore regression checks still open. M6.0's tab-specific Lyrics layout has been implemented and its basic browser display was confirmed; the remaining playback-preservation and responsive acceptance checks are still open. User-run browser checks on the laptop/desktop session passed the Edit info flow (all eight fields visible; save, reload persistence, and revert), Edit cover (choose image, save, reload persistence, and revert), and Remove from library (the selected track stayed removed after reload). Playback remained functional after removal, and the Spacebar play/pause shortcut worked. The Settings dialog and moved Audio & Sound/Playback controls have not yet been browser-verified; backup/restore compatibility and broader library-state regression (playlists, queue, current track, and stored blobs) also remain open. iPad/tablet layout still needs a basic check. M5 is therefore not complete and this is not a release sign-off; see [REDESIGN_PROGRESS.md](REDESIGN_PROGRESS.md) and [M5_PLAN.md](M5_PLAN.md).
 
 ## Contributing
 
