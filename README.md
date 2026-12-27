@@ -4,7 +4,7 @@
 
 Plainsong is a browser-based music player built around your own collection. Import audio from your computer, organize your library, build playlists, and listen through a persistent player — with optional discovery from Audius and the Internet Archive.
 
-This repository is an **independently maintained fork** of [Schmovement/Plainsong](https://github.com/Schmovement). It is not the official upstream project. The original author has granted permission for this fork to be independently developed, modified, and published.
+This repository is an **independently maintained fork** of [Schmovement/Plainsong](https://github.com/Schmovement/Plainsong). It is not the official upstream project. The original author has granted permission for this fork to be independently developed, modified, and published.
 
 > **Project direction:** this fork reshapes the experience around a personal, local music collection. The visual system uses **Catppuccin Mocha**, with Catppuccin Latte as the light-mode counterpart. The palette is a visual choice; it does not introduce a runtime dependency.
 
@@ -20,7 +20,7 @@ The upstream project documents its feature phases and remains the source of the 
 
 ## Upstream foundation and fork changes
 
-This fork builds on the original [Schmovement/Plainsong](https://github.com/Schmovement), rather than replacing it from scratch.
+This fork builds on the original [Schmovement/Plainsong](https://github.com/Schmovement/Plainsong), rather than replacing it from scratch.
 
 - **Inherited from upstream:** the core browser-based player, local audio import, library and playlists, queue/playback controls, equalizer, visualizer, online discovery, lyrics, and backup/restore.
 - **Changed or added in this fork:** the Catppuccin visual redesign and interface refinements; expanded local-library and album workflows; broader embedded metadata reading (MP3, FLAC, OGG, Opus, and M4A); metadata editing improvements; safer bulk song and album removal; and the ongoing M3U/M3U8 playlist-import workflow.
