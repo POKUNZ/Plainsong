@@ -13,8 +13,8 @@
 | M1 | Visual identity and reusable design system | Implemented; desktop visual checks pass for the observed layouts; full regression remains open |
 | M2 | Main interface and navigation redesign | Implemented; core desktop flows previously passed; post-remediation regression remains open |
 | M3 | Local library experience | Implemented; real FLAC/M4A imports and album grouping observed working; full persistence and backup/restore integrity remain open |
-| M4 | Metadata intelligence (embedded tags, MusicBrainz / Cover Art Archive) | Embedded metadata foundation implemented; real FLAC and AAC-in-M4A samples imported with metadata and artwork; expanded fixtures and lyrics remain pending; external matching not started |
-| M5 | Metadata editor and library management | **In progress — metadata editor expanded; Audio & Sound / Playback controls moved into a dedicated Settings dialog (browser verification pending)** |
+| M4 | Metadata intelligence (embedded tags) | **Completed — MP3, FLAC, OGG, Opus, and M4A reader; 4/4 smoke tests and seven real music files verified. Broader malformed-tag cleanup can be handled externally with Mp3tag; MusicBrainz / Cover Art Archive remain future scope. |
+| M5 | Metadata editor and library management | **Completed — user verified Settings, playback speed, A–B loop, editors, removal, backup/restore, and 1920×1080 layout; Sleep Timer removed.** |
 | M6 | Playback experience | **In progress — M6.0 implemented; basic Lyrics-panel layout confirmed in the local browser; remaining acceptance checks open** |
 | M7 | Regression, optimization and release preparation | Not started |
 
@@ -34,18 +34,22 @@ The first M6 issue was the Now Playing side panel showing the artwork/details/vi
 
 These are limited user-run observations, not full M6 acceptance or release sign-off. See [`M6_PLAN.md`](M6_PLAN.md) for the remaining checklist.
 
-## M5 user-run browser checkpoint — 27 December 2026
+## M5 completion checkpoint — 27 December 2026
 
-- [x] Edit Info dialog opened and all eight fields were visible with the selected track's metadata.
-- [x] Edit Info save, reload persistence, and Revert to originals were confirmed by the user.
-- [x] Edit Cover flow opened; image selection, save, reload persistence, and Revert to original were confirmed by the user.
-- [x] Remove from Library confirmation was inspected; one selected track was removed and remained absent after reload.
-- [x] Playback remained functional after removal; Spacebar play/pause was also confirmed working.
-- [ ] Settings dialog and moved Audio & Sound/Playback controls still need browser verification.
-- [ ] Backup/restore compatibility and broader playlist, queue, current-track, and stored-audio-blob regression remain open.
-- [ ] Basic iPad/tablet layout check remains open.
+The user confirmed M5 complete after the following local-browser checks:
 
-These are user-reported browser observations from the current local M5 branch. They verify the tested paths only and do not constitute full M5 acceptance or release sign-off.
+- [x] Settings dialog opens and closes.
+- [x] Playback speed works.
+- [x] A–B loop works.
+- [x] Legacy Sound button is absent from Now Playing.
+- [x] Edit Info and Edit Cover work.
+- [x] Remove from Library works.
+- [x] Backup and restore are safe; library and metadata are preserved.
+- [x] Laptop layout at 1920×1080 is safe.
+- [x] Sleep Timer removed from the application at the user's request.
+- [ ] EQ preset/slider persistence after reload was not treated as a meaningful acceptance requirement and is not a blocker.
+
+M5 is accepted as **Completed**. Additional edge-case checks in `M5_PLAN.md` may remain useful as future regression coverage, but they are not blockers for this milestone.
 
 ## M5 starting audit
 
@@ -55,10 +59,12 @@ The current application already includes Edit info, Edit cover, and Remove from 
 
 - [x] Add a dedicated Settings entry in the desktop header.
 - [x] Remove Sound from the Now Playing tabs; keep Up next and Lyrics focused on listening context.
-- [x] Move Equalizer presets/bands and playback controls (speed, A–B loop, sleep timer) into Settings, grouped as Audio & Sound and Playback.
-- [ ] Browser-check Settings dialog, equalizer preset/custom controls, playback controls, focus return, and desktop/iPad layouts.
+- [x] Move Equalizer presets/bands and playback controls (speed and A–B loop) into Settings, grouped as Audio & Sound and Playback.
+- [x] Remove Sleep Timer from the application after usability review; it is not part of the accepted M5 scope.
+- [x] User verified Settings open/close, playback speed, A–B loop, and the 1920×1080 laptop layout.
+- [ ] EQ persistence across reload was intentionally not treated as an M5 blocker.
 - [x] Harden remove-from-library source handling so a failed IndexedDB delete restores the in-memory track and incomplete blob/playlist cleanup is surfaced to the user; browser verification remains pending.
-- [ ] Decide whether the visualizer selector should also move into Settings after usability review; the live visualizer remains in Now Playing for now.
+- [x] Keep the live visualizer in Now Playing; moving its selector is not required for M5.
 
 ## QA checkpoint — 27 December 2026
 
