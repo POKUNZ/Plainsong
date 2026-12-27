@@ -143,3 +143,7 @@ No `LICENSE` file is being added until the applicable licensing terms and rights
 ## Status
 
 The redesign is at the preparation and audit stage. Existing features are being reviewed before the interface or application architecture is changed. Documentation and feature claims will be updated as implementation and verification progress.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on bug reports, testing, documentation, and proposed changes.
