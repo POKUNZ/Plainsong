@@ -1,7 +1,7 @@
 # Plainsong redesign progress
 
 **Repository:** [POKUNZ/Plainsong](https://github.com/POKUNZ/Plainsong)  
-**Current development branch:** `redesign/milestone-6-playback-experience` (branched from `redesign/milestone-5-metadata-editor`)  
+**Current development branch:** `redesign/milestone-7-playlist-integration` (branched from the completed M6 checkpoint)  
 **Direction:** local-first, album-focused music library and player with a Catppuccin Mocha visual identity and a coordinated Latte light theme.  
 **Primary responsive targets:** laptop and desktop monitor (including 1920×1080); iPad/tablet as secondary. Phone-specific refinement is deferred.
 
@@ -11,8 +11,8 @@
 | --- | --- | --- |
 | M0 | Source audit, baseline verification, project documentation and README | **Completed — canonical P7 archive hash and ZIP integrity verified; upstream test receipt accepted, matrix not rerun independently.** |
 | M1 | Visual identity and reusable design system | **Completed** — visual system and desktop checks accepted; regression coverage tracked separately for M8. |
-| M2 | Main interface and navigation redesign | **Completed** — core interface and navigation work accepted; regression coverage tracked separately for M7. |
-| M3 | Local library experience | **Completed** — local library, real FLAC/M4A imports, and album grouping accepted; broader regression tracked separately for M7. |
+| M2 | Main interface and navigation redesign | **Completed** — core interface and navigation work accepted; regression coverage reserved for M8. |
+| M3 | Local library experience | **Completed** — local library, real FLAC/M4A imports, and album grouping accepted; broader regression reserved for M8. |
 | M4 | Metadata intelligence (embedded tags) | **Completed — MP3, FLAC, OGG, Opus, and M4A reader; 4/4 smoke tests and seven real music files verified. Broader malformed-tag cleanup can be handled externally with Mp3tag; MusicBrainz / Cover Art Archive remain future scope.** |
 | M5 | Metadata editor and library management | **Completed — user verified Settings, playback speed, A–B loop, editors, removal, backup/restore, and 1920×1080 layout; Sleep Timer removed.** |
 | M6 | Playback experience | **In progress — M6.0 implemented; basic Lyrics-panel layout confirmed in the local browser; remaining acceptance checks open** |
@@ -45,7 +45,7 @@ The redesign's visual identity is now **Catppuccin Mocha**. The application uses
 
 ## M6 initial scope — 27 December 2026
 
-The first M6 issue was the Now Playing side panel showing the artwork/details/visualizer section while the **Lyrics** tab was selected. M6.0 has now been implemented: **Up next** retains its existing composition, while **Lyrics** hides the artwork, metadata, meter, and visualizer area. The user confirmed that the Lyrics panel displays correctly in the local browser after the JavaScript selector issue was corrected. The Settings header icon was also changed to a sliders-style SVG; Settings functionality was left unchanged. Playback preservation, session restoration, full responsive coverage, tablet checks, and the remaining M6 acceptance items have not yet been verified. See [`M6_PLAN.md`](M6_PLAN.md).
+The first M6 issue was the Now Playing side panel showing the artwork/details/visualizer section while the **Lyrics** tab was selected. M6.0 has now been implemented: **Up next** retains its existing composition, while **Lyrics** hides the artwork, metadata, meter, and visualizer area. The user confirmed that the Lyrics panel displays correctly in the local browser after the JavaScript selector issue was corrected. The Settings header icon was also changed to a sliders-style SVG; Settings functionality was left unchanged. The user subsequently confirmed that all M6 implementation and browser acceptance testing is complete; see the M6 completion checkpoint below. See [`M6_PLAN.md`](M6_PLAN.md).
 
 ## M6 user-run browser checkpoint — 27 December 2026
 
@@ -56,7 +56,7 @@ The first M6 issue was the Now Playing side panel showing the artwork/details/vi
 - [ ] Verify session restoration/reload, long/empty/timed lyrics, and track changes while Lyrics is selected.
 - [ ] Complete laptop/desktop viewport coverage, iPad/tablet check, and accessibility/focus checks.
 
-These are limited user-run observations, not full M6 acceptance or release sign-off. See [`M6_PLAN.md`](M6_PLAN.md) for the remaining checklist.
+These earlier notes are historical checkpoints. The user later confirmed all M6 testing complete; remaining cross-milestone regression and release checks are reserved for M8.
 
 
 
@@ -72,7 +72,7 @@ These are limited user-run observations, not full M6 acceptance or release sign-
 - [x] Added a single confirmation that states the selected count and explains audio/playlist cleanup.
 - [x] Bulk operation reuses the existing `removeTrack` path rather than creating a second deletion mechanism; each selected track retains the existing IndexedDB/blob/playlist cleanup behaviour.
 - [x] Added a library-epoch guard so a restore/replacement while the confirmation is open aborts the operation.
-- [ ] Browser QA remains required: selection/filter behaviour, cancellation, multi-track removal and reload persistence, playlist/audio cleanup, currently playing track, and failure handling.
+- [ ] User confirmed M6 testing complete; detailed per-case evidence is not exhaustively recorded here.
 
 ### M6.3 — Bulk Library removal (new user-requested scope)
 
@@ -81,7 +81,7 @@ The user reported that removing several songs currently requires deleting them o
 
 ### M6.4 — Album-level removal
 
-Added album removal to Library → Albums. User subsequently confirmed that the bulk-removal and album-removal workflows were tested and behaved safely in the browser. Detailed per-case regression evidence is not recorded here. UI refinement: moved album removal out of the low-visibility cover hover action into an explicit album selector and Remove album button beside the sort control in Library → Albums. The action remains disabled until an album is chosen. It confirms the album name and track count, then reuses the existing `removeTrack` path for each track so the existing storage and playlist cleanup behaviour is retained. Browser QA remains pending.
+Added album removal to Library → Albums. User subsequently confirmed that the bulk-removal and album-removal workflows were tested and behaved safely in the browser. Detailed per-case regression evidence is not recorded here. UI refinement: moved album removal out of the low-visibility cover hover action into an explicit album selector and Remove album button beside the sort control in Library → Albums. The action remains disabled until an album is chosen. It confirms the album name and track count, then reuses the existing `removeTrack` path for each track so the existing storage and playlist cleanup behaviour is retained. User confirmed the album-removal workflow was tested successfully.
 
 ## M5 completion checkpoint — 27 December 2026
 
@@ -143,6 +143,14 @@ BUG-03 (mobile Now Playing overlap) and BUG-04 (mobile search width) are deferre
 | BUG-03 | Mobile Now Playing overlaps player | Deferred; not verified |
 | BUG-04 | Mobile search clips placeholder | Deferred; not verified |
 | BUG-05 | Corrupt/non-audio imports accepted | Manual PASS for four invalid samples; full 11-fixture matrix pending |
+
+## M7 direction and working decisions
+
+- M7 focuses on importing external playlist information, beginning with YouTube Music playlist URLs. It does not download or stream audio from YouTube; playback remains based on the user's local library.
+- The intended workflow is to read playlist track metadata, match entries against the local library, create a Plainsong playlist, and clearly identify entries that cannot be matched. Duplicate entries, inaccessible/private playlists, and partial results require explicit handling in the M7 plan.
+- The access method and any API/key requirements are not yet selected. M7 begins with a feasibility and terms-of-service review before implementation.
+- M8 owns final regression QA, optimization, and release preparation.
+- Phone-specific responsive refinement is deferred to a separate future enhancement; it is not an M7 blocker. Laptop/desktop remain primary, with tablet as a secondary target.
 
 ## Working decisions
 
