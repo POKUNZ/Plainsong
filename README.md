@@ -136,7 +136,7 @@ The roadmap describes intended work, not a promise that every item is already av
 
 - **M1–M3 — UI/UX redesign:** POKUNZ redesigned the visual identity, design system, main interface, navigation, and local-library experience on top of Schmovement's existing codebase.
 - **M4–M5 — Feature development:** POKUNZ carried out the implementation work, using feature clarifications from Schmovement together with requirements and ideas defined independently by POKUNZ.
-- **M5–M7 — QA support:** OpenCode assisted with QA and testing. OpenCode's testing assistance is not presented as authorship of the implementation.
+- **M5–M7 — QA:** testing and bug finding by POKUNZ, with browser-based testing support from OpenCode and ego lite. This describes testing support, not authorship of the implementation.
 
 M6 includes the tab-specific Lyrics / Up next layout, playback experience checks, bulk track removal, and album removal. The detailed playback scope is retained in [M6_PLAN.md](M6_PLAN.md).
 
