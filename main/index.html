@@ -352,7 +352,7 @@
       return new Promise(res => {
         const a = new Audio(), u = URL.createObjectURL(blob); let done = false;
         const fin = v => { if (done) return; done = true; URL.revokeObjectURL(u); a.removeAttribute('src'); try { a.load(); } catch (e) { } res(v); };
-        a.preload = 'metadata'; a.onloadedmetadata = () => fin(isFinite(a.duration) ? a.duration : 0); a.onerror = () => fin(0);
+        a.preload = 'auto'; a.onloadeddata = () => fin(isFinite(a.duration) && a.duration > 0 ? a.duration : 0); a.onerror = () => fin(0);
         setTimeout(() => fin(0), 6000); a.src = u;
       });
     }
@@ -397,14 +397,17 @@
       files = [...files].filter(f => (f.type && f.type.startsWith('audio/')) || AUDIO_RE.test(f.name));
       if (!files.length) { toast('No audio files found'); return; }
       const have = new Set([...S.tracks.values()].map(t => t.key).filter(Boolean));
-      let n = 0, skip = 0, failed = 0, i = 0;
+      let n = 0, skip = 0, invalid = 0, failed = 0, i = 0;
       for (const f of files) {
         i++; progress(`Importing ${i} of ${files.length}`, i / files.length);
         const key = `${f.name}|${f.size}|${f.lastModified}`;
         if (have.has(key)) { skip++; continue; }
         const ext = (f.name.split('.').pop() || '').toLowerCase();
+        if (!f.size) { invalid++; continue; }
         const blob = f.type ? f : new Blob([f], { type: MIME[ext] || 'audio/mpeg' });
-        const tags = await readTags(f), dur = await probeDuration(blob), nm = fromName(f.name);
+        const dur = await probeDuration(blob);
+        if (!Number.isFinite(dur) || dur <= 0) { invalid++; continue; }
+        const tags = await readTags(f), nm = fromName(f.name);
         const t = { id: uid(), kind: 'local', key, title: tags.title || nm.title || f.name, artist: tags.artist || nm.artist || 'Unknown artist', album: tags.album || 'Unknown album', track: tags.track || 0, duration: dur, cover: tags.coverBlob ? await makeCover(tags.coverBlob) : '', lyrics: tags.lyrics || '', size: f.size, added: Date.now(), plays: 0, liked: false };
         try {
           if (DB.ok) { await DB.put('blobs', blob, t.id); await DB.put('tracks', t); } else S.mem.set(t.id, blob);
@@ -413,7 +416,7 @@
         if (n % 10 === 0) { libStat(); }
       }
       progress(null); libStat();
-      const bits = [`Added ${n} song${n === 1 ? '' : 's'}`]; if (skip) bits.push(`${skip} already in library`); if (failed) bits.push(`${failed} could not be saved (browser storage full?)`);
+      const bits = [`Added ${n} song${n === 1 ? '' : 's'}`]; if (skip) bits.push(`${skip} already in library`); if (invalid) bits.push(`${invalid} unreadable or invalid file${invalid === 1 ? '' : 's'} skipped`); if (failed) bits.push(`${failed} could not be saved (browser storage full?)`);
       toast(bits.join(', '), 4200); refresh();
     }
     async function collectDrop(dt) {
