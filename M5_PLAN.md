@@ -21,16 +21,17 @@ These existing paths should be audited and tested before they are rewritten.
 ### M5.0 — Settings information architecture
 - [x] Add a dedicated Settings entry in the desktop header.
 - [x] Remove the Sound tab from Now Playing; retain Up next and Lyrics.
-- [x] Move equalizer controls and playback speed, A–B loop, and sleep timer into Settings, grouped into Audio & Sound and Playback.
-- [ ] Browser-verify the Settings dialog and all moved controls at laptop/desktop sizes; perform a basic iPad/tablet check.
+- [x] Move equalizer controls and playback speed and A–B loop into Settings, grouped into Audio & Sound and Playback.
+- [x] Remove Sleep Timer from the application after usability review; it is not part of the accepted M5 scope.
+- [x] User verified Settings open/close, playback speed, A–B loop, and the 1920×1080 laptop layout.
 - [ ] Review whether visualizer mode selection belongs in Settings or should remain in Now Playing.
 
 ### M5.1 — Audit and harden existing editors
 - [x] Browser-check Edit info menu/modal, all eight visible fields, save, reload persistence, and Revert to originals.
-- [ ] Complete backup/restore verification for edited metadata.
+- [x] User confirmed backup and restore are safe and preserve the library/metadata.
 - [ ] Trace remaining validation, refresh, and failure paths (invalid input, no-op save, storage failure, concurrent backup/restore).
 - [x] Browser-check Edit cover image selection, save, reload persistence, and Revert to original.
-- [ ] Complete image validation/size-limit and backup/restore checks.
+- [x] User confirmed backup/restore is safe after the editor flows were verified.
 - [ ] Verify edits update song rows, album/artist grouping, search, queue/Now Playing, and media-session metadata where applicable.
 - [ ] Verify cancel/Escape, no-op save, invalid input, storage failure, and concurrent backup/restore behaviour.
 - [ ] Keep source audio bytes and embedded tags unchanged.
@@ -45,7 +46,7 @@ These existing paths should be audited and tested before they are rewritten.
 - [x] Source-harden remove-from-library failure handling: restore the in-memory song if the IndexedDB track delete fails; report incomplete blob/playlist cleanup instead of silently claiming full success.
 - [x] Browser-check one-track removal and persistence after reload; playback remained functional afterwards.
 - [ ] Verify effects on playlists, queue, current playback when removing the active track, and stored audio blobs.
-- [ ] Verify metadata and cover edits survive reload and backup/restore.
+- [x] User confirmed backup/restore is safe.
 - [ ] Improve destructive-action confirmation and user feedback only where testing identifies a concrete gap.
 - [ ] Consider multi-select or bulk actions only after single-track operations are reliable and the interaction design is clear.
 
@@ -61,5 +62,9 @@ These existing paths should be audited and tested before they are rewritten.
 - MusicBrainz / Cover Art Archive network matching (tracked under M4 follow-up).
 - Replacing the IndexedDB architecture or changing the backup format without a separate compatibility review.
 
-## Acceptance criteria
-M5 is complete when a user can reliably edit and revert the supported metadata and cover art for a local track, remove tracks without corrupting related library state, see updates reflected throughout the UI, and retain those changes across reload and backup/restore. Browser evidence is required; source inspection alone is not a PASS.
+## Completion record — 27 December 2026
+
+**M5 accepted as Completed by the user** after browser verification of Settings open/close, playback speed, A–B loop, removal of the legacy Sound button, Edit Info, Edit Cover, Remove from Library, backup/restore, and the 1920×1080 laptop layout.
+
+EQ preset/slider persistence after reload was considered low-value and was not required for completion. Sleep Timer was removed from the application and excluded from the accepted scope. Remaining unchecked edge-case items above are optional future regression coverage, not blockers for the completed milestone.
+
