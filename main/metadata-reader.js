@@ -82,7 +82,7 @@
       const a=p+header,z=p+n;
       if(['moov','udta','ilst','trak','mdia','minf','stbl'].includes(type)) atoms(b,a,z,depth+1,out);
       else if(type==='meta') atoms(b,Math.min(a+4,z),z,depth+1,out);
-      else if(['©nam','©ART','©alb','aART','trkn','covr','©lyr'].includes(type)){
+      else if(['©nam','©ART','©alb','aART','trkn','disk','covr','©lyr','©gen','©day','©wrt'].includes(type)){
         let q=a;
         while(q+16<=z){
           const dn=u32be(b,q),dt=String.fromCharCode(...b.subarray(q+4,q+8));
@@ -93,6 +93,10 @@
             else if((type==='©ART'||type==='aART')&&!out.artist) out.artist=text(payload);
             else if(type==='©alb'&&!out.album) out.album=text(payload);
             else if(type==='©lyr'&&!out.lyrics) out.lyrics=text(payload);
+            else if(type==='©gen'&&!out.genre) out.genre=text(payload);
+            else if(type==='©day'&&!out.date) out.date=text(payload);
+            else if(type==='©wrt'&&!out.composer) out.composer=text(payload);
+            else if(type==='disk'&&payload.length>=6) out.disc=(payload[2]<<8)|payload[3];
             else if(type==='trkn'&&payload.length>=6) out.track=(payload[2]<<8)|payload[3];
             else if(type==='covr'&&!out.coverBlob&&payload.length>100) out.coverBlob=new Blob([payload],{type:kind===14?'image/png':'image/jpeg'});
           }
