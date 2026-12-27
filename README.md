@@ -80,7 +80,7 @@ Plainsong does not automatically gain access to every folder on your computer. Y
 
 ## Project roadmap
 
-The active fork redesign checklist and current blockers are tracked in [REDESIGN_PROGRESS.md](REDESIGN_PROGRESS.md). The initial source and verification findings are documented in [AUDIT.md](AUDIT.md).
+The active fork redesign checklist and current blockers are tracked in [REDESIGN_PROGRESS.md](REDESIGN_PROGRESS.md). The visual direction and token contract are documented in [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md). The source and verification findings are documented in [AUDIT.md](AUDIT.md).
 
 The redesign will be developed in milestones so the existing player and library are not discarded without review.
 
@@ -113,6 +113,8 @@ The test harness is development-only. Its documented requirements include Node.j
 .
 ├── README.md
 ├── AUDIT.md
+├── DESIGN_SYSTEM.md
+├── REDESIGN_PROGRESS.md
 ├── progress.md
 └── main/
     ├── index.html
