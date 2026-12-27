@@ -2214,28 +2214,11 @@ dialog:has(.cc-form) {
 
 
 /* ==========================================================
-   Plainsong fork redesign — M1 neutral visual foundation
-   Keep the original semantic properties: application JS and
-   custom-colour settings consume several of these directly.
+   Plainsong fork redesign — shared interaction and layout tokens
+   Semantic color tokens are defined at the top of this file
+   using the Catppuccin Mocha / Latte palettes.
    ========================================================== */
 :root {
-  --bg: #f4f4f2;
-  --panel: #ececea;
-  --raise: #ffffff;
-  --line: #d8d8d4;
-  --fg: #191a1b;
-  --dim: #707174;
-  --accent: #252729;
-  --accent-text: #252729;
-  --on-accent: #f7f7f5;
-  --hover: rgba(25, 26, 27, .055);
-  --sel: rgba(25, 26, 27, .085);
-  --led-g: #647b6b;
-  --led-y: #9b8759;
-  --led-r: #a66d69;
-  --led-off: #d9d9d5;
-  --shadow: 0 18px 48px rgba(20, 20, 20, .09);
-
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -2251,48 +2234,6 @@ dialog:has(.cc-form) {
   --motion-base: 200ms;
   --side-w: 248px;
   --np-w: 356px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0c0d0f;
-    --panel: #111315;
-    --raise: #191c1f;
-    --line: #292c30;
-    --fg: #ededeb;
-    --dim: #96999d;
-    --accent: #e4e5e3;
-    --accent-text: #e4e5e3;
-    --on-accent: #111315;
-    --hover: rgba(237, 237, 235, .055);
-    --sel: rgba(237, 237, 235, .09);
-    --led-g: #8ba895;
-    --led-y: #b9a77c;
-    --led-r: #bd8580;
-    --led-off: #292c30;
-    --shadow: 0 18px 52px rgba(0, 0, 0, .34);
-    color-scheme: dark;
-  }
-}
-
-:root[data-theme="dark"] {
-  --bg: #0c0d0f;
-  --panel: #111315;
-  --raise: #191c1f;
-  --line: #292c30;
-  --fg: #ededeb;
-  --dim: #96999d;
-  --accent: #e4e5e3;
-  --accent-text: #e4e5e3;
-  --on-accent: #111315;
-  --hover: rgba(237, 237, 235, .055);
-  --sel: rgba(237, 237, 235, .09);
-  --led-g: #8ba895;
-  --led-y: #b9a77c;
-  --led-r: #bd8580;
-  --led-off: #292c30;
-  --shadow: 0 18px 52px rgba(0, 0, 0, .34);
-  color-scheme: dark;
 }
 
 /* Shared controls */
