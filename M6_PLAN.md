@@ -59,14 +59,14 @@ M6.0's tab-specific layout is implemented and the user confirmed that the Lyrics
 Removing tracks one at a time is slow when the user wants to clean up several songs from the Library.
 
 ### Intended behaviour
-- [ ] Add a clear multi-select mode or selection controls to the Library.
-- [ ] Allow selecting individual tracks and provide a Select All action for the current visible result set.
-- [ ] Show how many tracks are selected and provide a clear way to clear the selection.
-- [ ] Offer one bulk Remove from Library action for the selected tracks.
-- [ ] Show a confirmation that states the number of tracks to be removed before committing.
-- [ ] Reuse the existing safe removal path and preserve its IndexedDB/blob/playlist cleanup guarantees; do not create a separate deletion implementation.
-- [ ] Keep selection state predictable when searching, filtering, sorting, changing pages/views, or when a selected track is no longer visible.
-- [ ] Ensure cancellation leaves the library unchanged and successful removal updates the UI and persisted library consistently.
+- [x] Add a clear multi-select mode or selection controls to Library → Songs.
+- [x] Allow selecting individual tracks and provide Select all visible for the current filtered/sorted result set.
+- [x] Show the selected count and provide Clear.
+- [x] Offer one confirmed Remove selected action for the selected tracks.
+- [x] Show a confirmation that states the number of tracks to be removed before committing.
+- [x] Reuse the existing single-track removal path, including IndexedDB track deletion, blob cleanup, playlist cleanup, and rollback when the track record delete fails.
+- [x] Selection is retained across song filtering/sorting; Select all visible applies only to the current rendered list. Selection is cleared when leaving selection mode.
+- [x] Confirmation cancellation leaves the library unchanged; successful batch completion refreshes the Library once. Browser verification remains pending.
 
 ### Acceptance checklist
 - [ ] Select and remove multiple tracks in one operation.
