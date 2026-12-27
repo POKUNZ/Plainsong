@@ -27,7 +27,8 @@
   const opusComments=commentBlock(['TITLE=Opus Fixture','ARTIST=Ogg Artist','ALBUM=Ogg Album']);
   const packet=join(enc('OpusTags'),opusComments);
   const oggHead=new Uint8Array(28+packet.length);oggHead.set(enc('OggS'),0);oggHead[4]=0;oggHead[5]=2;oggHead[26]=1;oggHead[27]=packet.length;oggHead.set(packet,28);
-  const ilst=atom('ilst',join(item('©nam','M4A Fixture'),item('©ART','MP4 Artist'),item('©alb','MP4 Album')));
+  const disk=atom('disk',atom('data',join(be(0),be(0),new Uint8Array([0,2,0,1]))));
+  const ilst=atom('ilst',join(item('©nam','M4A Fixture'),item('©ART','MP4 Artist'),item('©alb','MP4 Album'),item('©gen','Hard Rock'),item('©day','2025-09-03'),item('©wrt','Myles Kennedy'),disk));
   const meta=atom('meta',join(new Uint8Array(4),ilst));
   const mp4=join(atom('ftyp',enc('M4A ')),atom('moov',atom('udta',meta)));
   const utf16=s=>{const a=[];for(const c of s)a.push(c.charCodeAt(0)&255,(c.charCodeAt(0)>>8)&255);return new Uint8Array(a);};
@@ -37,7 +38,7 @@
   const results=await Promise.all([
     check('FLAC Vorbis comments',new Blob([flac]),{title:'FLAC Fixture',artist:'Test Artist',album:'Test Album'}),
     check('Ogg Opus comments',new Blob([oggHead]),{title:'Opus Fixture',artist:'Ogg Artist',album:'Ogg Album'}),
-    check('MP4/M4A atoms',new Blob([mp4]),{title:'M4A Fixture',artist:'MP4 Artist',album:'MP4 Album'}),
+    check('MP4/M4A atoms',new Blob([mp4]),{title:'M4A Fixture',artist:'MP4 Artist',album:'MP4 Album',genre:'Hard Rock',date:'2025-09-03',composer:'Myles Kennedy',disc:2}),
     Promise.resolve().then(()=>{const got=PlainsongMetadataReader.readTXXXLyrics(txxxUtf8);const ok=got==='Lyrics from TXXX UTF-8';lines.push((ok?'PASS ':'FAIL ')+'TXXX USLT UTF-8'+(ok?'':' — '+JSON.stringify(got)));return ok;}),
     Promise.resolve().then(()=>{const got=PlainsongMetadataReader.readTXXXLyrics(txxxUtf16);const ok=got==='Lyrics';lines.push((ok?'PASS ':'FAIL ')+'TXXX USLT UTF-16'+(ok?'':' — '+JSON.stringify(got)));return ok;}),
     Promise.resolve().then(()=>{const got=PlainsongMetadataReader.readTXXXLyrics(txxxOther);const ok=got==='';lines.push((ok?'PASS ':'FAIL ')+'Ignore unrelated TXXX'+(ok?'':' — '+JSON.stringify(got)));return ok;}),
