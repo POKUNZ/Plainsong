@@ -25,11 +25,11 @@ The ID3 parser handles `USLT` / `ULT` frames but has no `TXXX` branch. Some enco
 
 ### AUDIT-META-02 — MP4/M4A atom coverage is intentionally narrow
 
-**Status:** Confirmed by source inspection.
+**Status:** Partially addressed in source; browser verification pending.
 
-The parser currently extracts title, artist, album, album artist (mapped to artist), track number, cover art, and lyrics. It does not currently extract common atoms such as genre (`©gen`), release date (`©day`), composer (`©wrt`), disc number (`disk`), or compilation metadata. This is not a parser crash, but it means some tagged files will still have incomplete metadata.
+The parser now extracts genre (`©gen`), release date (`©day`), composer (`©wrt`), and disc number (`disk`) in addition to title, artist, album, track number, cover art, and lyrics. Album artist is still mapped to the artist field; compilation metadata is not yet supported. The import record now preserves the four added descriptive fields for later display/editing.
 
-**Recommended fix:** define an explicit supported-field contract and add each atom with fixture coverage. Keep raw source values separate from any future MusicBrainz-enriched values.
+**Implemented:** added `©gen`, `©day`, `©wrt`, and `disk` extraction plus generated fixture expectations. The import record preserves genre, date, composer, and disc. Compilation metadata and a distinct album-artist field remain future work. Keep embedded source values separate from any future MusicBrainz-enriched values.
 
 ### AUDIT-META-03 — Ogg packet assembly and scan limits need edge-case tests
 
