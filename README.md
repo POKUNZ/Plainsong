@@ -129,6 +129,17 @@ The QA run produced JSON logs and screenshots in a temporary folder outside the 
 
 **Remediation checkpoint:** first-pass code changes for BUG-01 through BUG-05 are committed on the dedicated `redesign/qa-fixes` branch. These are implementation changes only; browser re-verification is still pending. Re-run ego-browser at the reported viewports and with the corrupt-file fixtures before marking any bug resolved. Do not treat the original QA pass or these unverified fixes as a release sign-off.
 
+#### Manual visual spot checks — 27 December 2026
+
+After the first QA pass, additional manual screenshots were reviewed while exercising the library and Now Playing panel:
+
+- **Desktop/tablet-style library view:** when Now Playing is closed, the library expands back into the available content area. The visible tabs, filters, track rows, and player controls appeared usable in the screenshots supplied.
+- **Now Playing open/closed:** closing the panel restores the wider library layout. This is a visual spot-check only; it does not replace the exact BUG-01 viewport retest.
+- **Mobile emulation (390 × 844):** the main player and bottom navigation remain visible, and the Now Playing panel can be opened. The panel takes up most of the small viewport, so detailed mobile layout polish is deferred while desktop/laptop and iPad remain the primary targets.
+
+These observations are **not a blanket desktop/laptop PASS**. The exact 1366 × 768 and 1920 × 1080 target checks, BUG-01 through BUG-05 retests, and M1–M3 regression still need their documented browser verification. No bug is marked resolved solely from these screenshots.
+
+
 ### Upstream baseline evidence
 
 This fork's initial static audit found a substantial existing test harness under `main/tests/`, including browser suites for player behaviour, backup/restore, metadata, cover art, ratings, smart playlists, colours, and visualizers.
