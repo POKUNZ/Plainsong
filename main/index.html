@@ -2125,15 +2125,31 @@
       const t = S.tracks.get(id); if (!t) return;
       if (!await confirmBox(`Remove “${t.title}” from your library?`, 'Remove')) return;
       if (S.tracks.get(id) !== t) return;   // the library changed (a restore) while the question was open
-      const epoch = S.epoch;
+      if (S.restoreBusy || S.restoring || S.backupBusy || DB.lock) { toast('A backup or restore is running. Try again when it finishes.', 3200); return; }
+      const epoch = S.epoch, memBlob = S.mem.get(id);
+      // Hide the song immediately so later queued writers skip it; restore it in memory if IndexedDB refuses the delete.
       S.tracks.delete(id); S.mem.delete(id);
-      await dbDelTrack(id, epoch);
-      if (epoch !== S.epoch) return;   // a restore replaced the library while the delete waited: nothing of this removal may touch the restored one (its song, audio, playlists or queue)
-      await dbDel('blobs', id);
-      if (epoch !== S.epoch) return;   // (same, if the restore came while the audio delete was running)
-      S.playlists.forEach(p => { if (p.ids.includes(id)) { p.ids = p.ids.filter(x => x !== id); dbPut('playlists', p); } });
+      const removed = await dbDelTrack(id, epoch);
+      if (epoch !== S.epoch) return;   // a restore replaced the library while the delete waited
+      if (DB.ok && !removed) {
+        S.tracks.set(id, t); if (memBlob !== undefined) S.mem.set(id, memBlob);
+        libStat(); refresh(); toast('Couldn’t remove this song from browser storage. Nothing was removed.', 3600); return;
+      }
+      let cleanupFailed = false;
+      if (DB.ok) { try { await DB.del('blobs', id); } catch (e) { cleanupFailed = true; } }
+      if (epoch !== S.epoch) return;
+      const playlistWrites = [];
+      S.playlists.forEach(p => {
+        if (p.ids.includes(id)) {
+          p.ids = p.ids.filter(x => x !== id);
+          if (DB.ok) playlistWrites.push(DB.put('playlists', p).catch(() => { cleanupFailed = true; }));
+        }
+      });
+      await Promise.all(playlistWrites);
+      if (epoch !== S.epoch) return;
       if (t.kind === 'web') S.cache.set(id, t); else purgeFromQueue(id);
-      libStat(); refresh(); toast('Removed from library');
+      libStat(); refresh();
+      toast(cleanupFailed ? 'Removed from library, but some stored data could not be cleaned up.' : 'Removed from library', 3600);
     }
 
     /* ---- full backup export (Phase 1) ----
