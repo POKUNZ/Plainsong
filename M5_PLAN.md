@@ -1,0 +1,53 @@
+# M5 — Metadata Editor & Library Management
+
+**Branch:** `redesign/milestone-5-metadata-editor`  
+**Base:** `redesign/qa-fixes`  
+**Target devices:** laptop and desktop monitor first; iPad/tablet as a secondary responsive check. Phone-specific refinement is deferred.  
+**Compatibility rule:** preserve the existing IndexedDB stores, track IDs, audio blobs, queue, playlists, and backup format unless a separately reviewed migration is justified.
+
+## Existing functionality found during the M5 source audit
+
+M5 is not starting from zero. The current application already contains:
+- A per-track **Edit info** dialog for title, artist, album, and genre.
+- A per-track **Edit cover** flow with image validation, resizing, revert-to-original support, and local persistence.
+- A **Remove from library** action that also cleans up associated library state.
+- A per-track serialized write queue and guards against concurrent backup/restore operations.
+- Metadata fields parsed by M4 that are not yet exposed in the info editor, including date, composer, track number, and disc number.
+
+These existing paths should be audited and tested before they are rewritten.
+
+## M5 work packages
+
+### M5.1 — Audit and harden existing editors
+- [ ] Trace Edit info from menu entry through validation, persistence, refresh, and backup/restore.
+- [ ] Trace Edit cover and verify image validation, size limits, persistence, and revert behaviour.
+- [ ] Verify edits update song rows, album/artist grouping, search, queue/Now Playing, and media-session metadata where applicable.
+- [ ] Verify cancel/Escape, no-op save, invalid input, storage failure, and concurrent backup/restore behaviour.
+- [ ] Keep source audio bytes and embedded tags unchanged.
+
+### M5.2 — Expand editable metadata
+- [ ] Evaluate and expose the M4 fields that are already imported: release date, composer, track number, and disc number.
+- [ ] Preserve the original imported values on first edit and provide a safe revert-to-originals path.
+- [ ] Define consistent validation and display formatting for numeric fields without silently truncating user input.
+- [ ] Keep the existing track record shape and backup compatibility; do not add an IndexedDB schema migration without evidence it is required.
+
+### M5.3 — Library management
+- [ ] Review remove-from-library behaviour and its effect on playlists, queue, current playback, and stored audio blobs.
+- [ ] Verify metadata and cover edits survive reload and backup/restore.
+- [ ] Improve destructive-action confirmation and user feedback only where testing identifies a concrete gap.
+- [ ] Consider multi-select or bulk actions only after single-track operations are reliable and the interaction design is clear.
+
+### M5.4 — Verification and documentation
+- [ ] Add focused regression fixtures/checks for every new metadata field and edit path.
+- [ ] Browser-test on laptop/desktop widths first (including 1920×1080), then a tablet/iPad-sized viewport.
+- [ ] Record exact PASS/FAIL/NOT TESTED evidence in the QA tracker.
+- [ ] Update README/progress docs only after observed behaviour supports the claims.
+
+## Out of scope for this milestone
+- Phone-specific layout polish (deferred; not a release blocker for the current laptop/monitor target).
+- Writing metadata back into the original audio files. Edits remain library-side only.
+- MusicBrainz / Cover Art Archive network matching (tracked under M4 follow-up).
+- Replacing the IndexedDB architecture or changing the backup format without a separate compatibility review.
+
+## Acceptance criteria
+M5 is complete when a user can reliably edit and revert the supported metadata and cover art for a local track, remove tracks without corrupting related library state, see updates reflected throughout the UI, and retain those changes across reload and backup/restore. Browser evidence is required; source inspection alone is not a PASS.
