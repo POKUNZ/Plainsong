@@ -140,10 +140,12 @@
     }
     const decoder = encoding === 1 ? 'utf-16' : encoding === 2 ? 'utf-16be' : encoding === 3 ? 'utf-8' : 'iso-8859-1';
     try {
-      const description = new TextDecoder(decoder).decode(body.subarray(1, end)).replace(/^\\uFEFF/, '').trim().toUpperCase();
+      let description = new TextDecoder(decoder).decode(body.subarray(1, end)).trim();
+      if (description.charCodeAt(0) === 0xFEFF) description = description.slice(1);
+      description = description.toUpperCase();
       if (description !== 'USLT' && description !== 'LYRICS') return '';
       const valueStart = end + (wide ? 2 : 1);
-      return new TextDecoder(decoder).decode(body.subarray(valueStart)).replace(/\\0+$/g, '').trim();
+      return new TextDecoder(decoder).decode(body.subarray(valueStart)).split(String.fromCharCode(0)).join('').trim();
     } catch (_) { return ''; }
   }
   async function read(file) {
