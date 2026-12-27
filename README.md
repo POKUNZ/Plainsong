@@ -61,6 +61,14 @@ You can serve the app with any static HTTP server. With Python:
 
 No build or dependency installation is required by the current source.
 
+## Development Contributions
+
+- **M1–M3 — UI/UX redesign:** the visual identity, design system, main interface, navigation, and local-library experience were redesigned by POKUNZ on top of Schmovement's existing codebase.
+- **M4–M5 — Feature development:** implementation work was carried out by POKUNZ, guided by feature clarifications from Schmovement and additional requirements and ideas defined by POKUNZ.
+- **M5–M7 — QA support:** OpenCode assisted with testing and QA. This describes the testing support, not authorship of the implementation.
+
+The project builds on Schmovement's original work; this contribution summary distinguishes the inherited foundation, POKUNZ's redesign and feature work, and external QA assistance.
+
 ## Development
 
 This `main` branch is the baseline branch of the fork. Redesign implementation and milestone-specific work are developed on separate `redesign/*` branches so experimental changes can be reviewed before any integration into `main`.
