@@ -118,6 +118,7 @@ The test harness is development-only. Its documented requirements include Node.j
 ├── progress.md
 └── main/
     ├── index.html
+    ├── metadata-reader.js
     ├── style.css
     ├── BACKUP_FORMAT.md
     ├── PLAINSONG_LEDGER.md
@@ -141,4 +142,4 @@ Third-party services and their content remain subject to their own terms and pol
 
 ## Status
 
-The redesign is being implemented in isolated milestone branches. M1 establishes the visual system, M2 refreshes the application shell, and M3 improves local album and artist browsing with live filtering and sorting. Browser-based visual and interaction verification is still pending; these changes should be treated as implemented but not yet fully verified.
+The redesign is being implemented in isolated milestone branches. M1 establishes the visual system, M2 refreshes the application shell, and M3 improves local album and artist browsing with live filtering and sorting. M4 has started with expanded embedded metadata reading for FLAC, Ogg, and MP4/M4A. Browser-based visual, interaction, and metadata verification is still pending; these changes should be treated as implemented but not yet fully verified.
