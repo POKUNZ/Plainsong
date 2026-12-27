@@ -360,6 +360,8 @@
       });
     }
 
+    let LIBSEL_MODE = false;
+    const LIBSEL = new Set();
     const S = {
       tracks: new Map(),
       cache: new Map(),
@@ -1075,8 +1077,9 @@
       const img = t && t.cover, h = hue((t && (t.album || t.title)) || 'x'), ch = esc(((t && t.title) || '♪').trim().charAt(0).toUpperCase() || '♪');
       return `<div class="cover ${cls}" style="--h:${h}${img ? `;background-image:url(&quot;${esc(img)}&quot;)` : ''}">${img ? '' : ch}</div>`;
     }
-    function row(t, i) {
-      return `<div class="row has-rate${S.cur === t.id ? ' playing' : ''}" tabindex="0" data-tid="${esc(t.id)}" data-i="${i}">
+    function row(t, i, selectable = false) {
+      return `<div class="row has-rate${S.cur === t.id ? ' playing' : ''}${selectable && LIBSEL.has(t.id) ? ' bulk-picked' : ''}" tabindex="0" data-tid="${esc(t.id)}" data-i="${i}">
+    ${selectable ? `<div class="r-select"><input type="checkbox" data-act="libToggle" data-id="${esc(t.id)}" aria-label="Select ${esc(t.title)}" ${LIBSEL.has(t.id) ? 'checked' : ''}></div>` : ''}
     <div class="r-cov">${cov(t, 'sm')}<span class="r-btn">${ico('play', 18)}</span><span class="bars"><i></i><i></i><i></i></span></div>
     <div class="r-main"><div class="r-t">${esc(t.title)}</div><div class="r-a">${esc(t.artist)}${t.kind === 'web' ? `<span class="tag">${t.src === 'audius' ? 'Audius' : 'Archive'}</span>` : ''}</div></div>
     <div class="r-alb">${esc(t.album)}</div>
@@ -1085,10 +1088,10 @@
     <div class="r-act"><button class="icon-btn like${t.liked ? ' on' : ''}" data-act="like" aria-label="Like" aria-pressed="${!!t.liked}">${ico(t.liked ? 'heartOn' : 'heart', 18)}</button><button class="icon-btn" data-act="more" aria-label="More actions">${ico('more', 18)}</button></div>
   </div>`;
     }
-    function trackList(ts, { play = false, head = false, ctx = '' } = {}) {
+    function trackList(ts, { play = false, head = false, ctx = '', selectable = false } = {}) {
       ts = ts.map(reg); const li = S.lists.push(ts.map(t => t.id)) - 1;
       return `${play && ts.length ? `<div class="tl-tools"><button class="btn primary" data-act="playList" data-list="${li}">${ico('play', 16)} Play all</button><button class="btn" data-act="playList" data-list="${li}" data-shuffle="1">${ico('shuffle', 16)} Shuffle</button></div>` : ''}
-  <div class="tlist" data-list="${li}" data-ctx="${esc(ctx)}">${head ? '<div class="row head has-rate"><span></span><span>Title</span><span class="r-alb">Album</span><span class="r-rate">Rating</span><span class="r-dur">Time</span><span></span></div>' : ''}${ts.map((t, i) => row(t, i)).join('')}</div>`;
+  <div class="tlist${selectable && LIBSEL_MODE ? ' bulk-select' : ''}" data-list="${li}" data-ctx="${esc(ctx)}">${head ? `<div class="row head has-rate">${selectable && LIBSEL_MODE ? '<span class="r-select">Select</span>' : '<span></span>'}<span></span><span>Title</span><span class="r-alb">Album</span><span class="r-rate">Rating</span><span class="r-dur">Time</span><span></span></div>` : ''}${ts.map((t, i) => row(t, i, selectable && LIBSEL_MODE)).join('')}</div>`;
     }
     function trackCards(ts) {
       ts = ts.map(reg); const li = S.lists.push(ts.map(t => t.id)) - 1;
@@ -1347,7 +1350,7 @@
       const tabs = [['songs', 'Songs'], ['albums', 'Albums'], ['artists', 'Artists'], ['playlists', 'Playlists'], ['liked', 'Liked'], ['history', 'History']];
       let body = '';
       if (tab === 'songs') {
-        body = n ? `<div class="toolbar"><input id="libFilter" type="search" placeholder="Filter songs" value="${esc(v.filter || '')}" aria-label="Filter songs"><select id="libSort" aria-label="Sort songs">${[['added', 'Recently added'], ['title', 'Title'], ['artist', 'Artist'], ['album', 'Album'], ['plays', 'Most played'], ['duration', 'Longest'], ['ratingHigh', 'Rating: high to low'], ['ratingLow', 'Rating: low to high']].map(([k, l]) => `<option value="${k}"${(v.sort || 'added') === k ? ' selected' : ''}>${l}</option>`).join('')}</select><select id="libRate" aria-label="Filter by rating">${RATE_FILTERS.map(([k, l]) => `<option value="${k}"${(v.rate || 'any') === k ? ' selected' : ''}>${l}</option>`).join('')}</select></div><p class="sub mono" id="libCount" role="status" aria-live="polite"></p><div id="songList"></div>` : emptyLib();
+        body = n ? `<div class="toolbar"><input id="libFilter" type="search" placeholder="Filter songs" value="${esc(v.filter || '')}" aria-label="Filter songs"><select id="libSort" aria-label="Sort songs">${[['added', 'Recently added'], ['title', 'Title'], ['artist', 'Artist'], ['album', 'Album'], ['plays', 'Most played'], ['duration', 'Longest'], ['ratingHigh', 'Rating: high to low'], ['ratingLow', 'Rating: low to high']].map(([k, l]) => `<option value="${k}"${(v.sort || 'added') === k ? ' selected' : ''}>${l}</option>`).join('')}</select><select id="libRate" aria-label="Filter by rating">${RATE_FILTERS.map(([k, l]) => `<option value="${k}"${(v.rate || 'any') === k ? ' selected' : ''}>${l}</option>`).join('')}</select></div><div class="bulk-tools" id="libBulkTools"><button class="btn" data-act="libSelectMode">${LIBSEL_MODE ? 'Done selecting' : 'Select songs'}</button>${LIBSEL_MODE ? `<span class="mono" id="libSelectedCount">${LIBSEL.size} selected</span><button class="btn" data-act="libSelectAll">Select all visible</button><button class="btn" data-act="libSelectClear">Clear</button><button class="btn danger" data-act="libBulkRemove" ${LIBSEL.size ? '' : 'disabled'}>Remove selected</button>` : ''}</div><p class="sub mono" id="libCount" role="status" aria-live="polite"></p><div id="songList"></div>` : emptyLib();
       } else if (tab === 'albums' || tab === 'artists') {
         const isA = tab === 'albums';
         body = `<div class="toolbar group-toolbar">
@@ -1408,7 +1411,7 @@
       const tk = tokens(v.filter || ''), rf = v.rate || 'any', all = S.tracks.size;
       const ts = [...S.tracks.values()].filter(t => matches(t, tk) && rateMatch(t, rf)).sort(SORTS[v.sort || 'added'] || SORTS.added);
       const lab = (RATE_FILTERS.find(x => x[0] === rf) || RATE_FILTERS[0])[1];
-      el.innerHTML = ts.length ? trackList(ts, { play: true, head: true })
+      el.innerHTML = ts.length ? trackList(ts, { play: true, head: true, selectable: true })
         : rf === 'any' ? '<div class="empty">No songs match that filter.</div>'
           : `<div class="empty">No songs match “${esc(lab)}”${tk.length ? ` and “${esc(v.filter || '')}”` : ''}.<div class="btn-row"><button class="btn" data-act="libClear">Clear the filters</button></div></div>`;
       const cn = $('#libCount'); if (cn) cn.textContent = (tk.length || rf !== 'any') ? `${ts.length} of ${all} song${all === 1 ? '' : 's'}` : `${all} song${all === 1 ? '' : 's'}`;
@@ -2101,23 +2104,23 @@
       };
       pk.focus();
     }
-    async function removeTrack(id) {
-      const t = S.tracks.get(id); if (!t) return;
-      if (!await confirmBox(`Remove “${t.title}” from your library?`, 'Remove')) return;
-      if (S.tracks.get(id) !== t) return;   // the library changed (a restore) while the question was open
-      if (S.restoreBusy || S.restoring || S.backupBusy || DB.lock) { toast('A backup or restore is running. Try again when it finishes.', 3200); return; }
+    async function removeTrack(id, { ask = true, refreshView = true, notify = true } = {}) {
+      const t = S.tracks.get(id); if (!t) return false;
+      if (ask && !await confirmBox(`Remove “${t.title}” from your library?`, 'Remove')) return false;
+      if (S.tracks.get(id) !== t) return false;   // the library changed (a restore) while the question was open
+      if (S.restoreBusy || S.restoring || S.backupBusy || DB.lock) { if (notify) toast('A backup or restore is running. Try again when it finishes.', 3200); return false; }
       const epoch = S.epoch, memBlob = S.mem.get(id);
       // Hide the song immediately so later queued writers skip it; restore it in memory if IndexedDB refuses the delete.
       S.tracks.delete(id); S.mem.delete(id);
       const removed = await dbDelTrack(id, epoch);
-      if (epoch !== S.epoch) return;   // a restore replaced the library while the delete waited
+      if (epoch !== S.epoch) return false;   // a restore replaced the library while the delete waited
       if (DB.ok && !removed) {
         S.tracks.set(id, t); if (memBlob !== undefined) S.mem.set(id, memBlob);
-        libStat(); refresh(); toast('Couldn’t remove this song from browser storage. Nothing was removed.', 3600); return;
+        libStat(); if (refreshView) refresh(); if (notify) toast('Couldn’t remove this song from browser storage. Nothing was removed.', 3600); return false;
       }
       let cleanupFailed = false;
       if (DB.ok) { try { await DB.del('blobs', id); } catch (e) { cleanupFailed = true; } }
-      if (epoch !== S.epoch) return;
+      if (epoch !== S.epoch) return false;
       const playlistWrites = [];
       S.playlists.forEach(p => {
         if (p.ids.includes(id)) {
@@ -2126,10 +2129,30 @@
         }
       });
       await Promise.all(playlistWrites);
-      if (epoch !== S.epoch) return;
+      if (epoch !== S.epoch) return false;
       if (t.kind === 'web') S.cache.set(id, t); else purgeFromQueue(id);
-      libStat(); refresh();
-      toast(cleanupFailed ? 'Removed from library, but some stored data could not be cleaned up.' : 'Removed from library', 3600);
+      libStat(); if (refreshView) refresh();
+      if (notify) toast(cleanupFailed ? 'Removed from library, but some stored data could not be cleaned up.' : 'Removed from library', 3600);
+      return true;
+    }
+    async function removeSelectedTracks() {
+      const ids = [...LIBSEL].filter(id => S.tracks.has(id));
+      if (!ids.length) { toast('Select at least one song.'); return; }
+      if (S.restoreBusy || S.restoring || S.backupBusy || DB.lock) { toast('A backup or restore is running. Try again when it finishes.', 3200); return; }
+      const count = ids.length;
+      if (!await confirmBox(`Remove ${count} selected song${count === 1 ? '' : 's'} from your library? Their audio files and playlist entries will also be removed.`, 'Remove selected')) return;
+      const epoch = S.epoch;
+      if (epoch !== S.epoch || S.restoreBusy || S.restoring || S.backupBusy || DB.lock) { toast('The library changed or a backup/restore started. Nothing was removed.', 3600); return; }
+      let removed = 0, failed = 0;
+      for (const id of ids) {
+        if (epoch !== S.epoch) break;
+        if (await removeTrack(id, { ask: false, refreshView: false, notify: false })) removed++; else failed++;
+      }
+      LIBSEL.clear(); LIBSEL_MODE = false;
+      if (epoch !== S.epoch) { toast('The library was replaced while removal was running. Reload and check your library.', 4000); return; }
+      refresh();
+      if (failed) toast(`${removed} removed; ${failed} could not be removed. Check the library and try again.`, 4200);
+      else toast(`Removed ${removed} song${removed === 1 ? '' : 's'} from your library.`, 3600);
     }
 
     /* ---- full backup export (Phase 1) ----
@@ -2853,6 +2876,10 @@
         case 'like': toggleLike(tidOf(a)); break;
         case 'rateSong': rateAct(tidOf(a), +d.v); break;   // NOT 'rate': that is the playback-speed preset action below
         case 'libClear': S.view.filter = ''; S.view.rate = 'any'; render(true); break;
+        case 'libSelectMode': LIBSEL_MODE = !LIBSEL_MODE; if (!LIBSEL_MODE) LIBSEL.clear(); refresh(); break;
+        case 'libSelectAll': { const list = a.closest('.blk-body')?.querySelector('.tlist[data-list]'); const ids = list ? (S.lists[+list.dataset.list] || []) : []; ids.forEach(id => { if (S.tracks.has(id)) LIBSEL.add(id); }); refresh(); break; }
+        case 'libSelectClear': LIBSEL.clear(); refresh(); break;
+        case 'libBulkRemove': await removeSelectedTracks(); break;
         case 'more': { const r = a.getBoundingClientRect(); const c = a.closest('[data-ctx]'); openTrackMenu(tidOf(a), r.right, r.bottom, c ? c.dataset.ctx : ''); break; }
         case 'playList': { const ids = S.lists[+d.list]; if (ids && ids.length) playList(ids, 0, { shuffle: !!d.shuffle }); break; }
         case 'libTab': S.view.tab = d.tab; render(); break;
@@ -2901,7 +2928,7 @@
       if (!e.target.closest('#menu')) closeMenu();
       const mi = e.target.closest('[data-mi]');
       if (mi) { const it = $('#menu')._items && $('#menu')._items[+mi.dataset.mi]; if (it) { const keep = it.fn(); if (keep !== 'keep') closeMenu(); } return; }
-      const a = e.target.closest('[data-act]'); if (a) { handleAct(a, e); return; }
+      const a = e.target.closest('[data-act]'); if (a) { if (a.dataset.act === 'libToggle') { e.preventDefault(); const id = a.dataset.id; if (LIBSEL.has(id)) LIBSEL.delete(id); else if (S.tracks.has(id)) LIBSEL.add(id); refresh(); return; } handleAct(a, e); return; }
       const q = e.target.closest('.qrow[data-qi]'); if (q) { jump(+q.dataset.qi); return; }
       const ll = e.target.closest('.ll[data-t]'); if (ll) { A.currentTime = +ll.dataset.t; return; }
       const r = e.target.closest('[data-tid][data-i]'); if (r) playFromList(r);
