@@ -36,5 +36,6 @@
 - **Compatibility report:** The original 14-suite matrix recorded 4,008/4,011 checks, including three documented legacy failures. Separate successor verification remains incomplete.
 
 ## Phase 8 — Document Picture-in-Picture and Fallback
-- **Floating playback window:** Add synchronized Document Picture-in-Picture playback with fallback paths; a headed Chrome/X11 smoke test confirmed it stays visible with the main window minimized and recovers after native close.
-- **Verification:** Focused suite 29/29; mutation gate 5/5 with classifier controls 8/8; Phase 7 regression 162/162; 14-suite matrix 4,008/4,011, with only the three documented obsolete legacy failures. Safari and mobile remain unverified.
+- **Status correction during fork audit:** The detailed `main/PLAINSONG_LEDGER.md` records Phase 8 as queued, and the inspected `main/index.html` contains no Document Picture-in-Picture implementation. Treat Phase 8 as **NOT IMPLEMENTED / NOT VERIFIED** in this fork until the discrepancy is resolved.
+- **Historical note:** Earlier summary text described a headed Chrome/X11 smoke test and focused verification. Those claims are retained in the project history but were not independently reproduced in this fork audit.
+- **Next step:** Reconcile the exact Phase 7 candidate and its pending fresh-extract fourteen-suite matrix before taking on Phase 8.
