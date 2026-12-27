@@ -1,7 +1,7 @@
 # Plainsong redesign progress
 
 **Repository:** [POKUNZ/Plainsong](https://github.com/POKUNZ/Plainsong)  
-**Working branch:** `redesign/milestone-0-audit`  
+**Working branch:** `redesign/milestone-1-design-system`  
 **Direction:** local-first music library and player; modern, minimal, album-focused interface inspired by Monochrome.  
 **Rule:** do not modify the application implementation until the legacy baseline and compatibility constraints are understood.
 
@@ -10,8 +10,8 @@
 | Milestone | Scope | Status |
 | --- | --- | --- |
 | M0 | Source audit, baseline verification, project documentation and README | In progress |
-| M1 | Visual identity and reusable design system | In progress |
-| M2 | Main interface and navigation redesign | Not started |
+| M1 | Visual identity and reusable design system | Implemented; visual verification pending |
+| M2 | Main interface and navigation redesign | Implemented; interaction verification pending |
 | M3 | Local library experience | Not started |
 | M4 | Metadata intelligence (MusicBrainz / Cover Art Archive) | Not started |
 | M5 | Metadata editor and library management | Not started |
@@ -38,9 +38,19 @@
 - [x] Create an isolated M1 branch from the reconciled M0 documentation branch.
 - [x] Write `DESIGN_SYSTEM.md` with visual principles, token contract, and implementation guardrails.
 - [x] Inspect existing theme variables, custom-color JavaScript consumers, fonts, and responsive breakpoints.
-- [ ] Implement the neutral visual token layer in `main/style.css` while preserving existing semantic property names.
-- [ ] Apply the new tokens to shared UI primitives.
-- [ ] Verify custom accent/LED colors, theme switching, focus states, and responsive layouts.
+- [x] Implement the neutral visual token layer in `main/style.css` while preserving existing semantic property names.
+- [x] Apply the new tokens to shared UI primitives.
+- [ ] Verify custom accent/LED colors, theme switching, focus states, and responsive layouts in a browser.
+
+## M2 checklist
+
+- [x] Reorganize the sidebar into a clearer discovery/navigation group and playlist section.
+- [x] Simplify navigation labels and improve selected/hover states.
+- [x] Group header tools and visually separate utility actions from search.
+- [x] Refresh main content spacing, page hierarchy, cards, player, and now-playing surfaces.
+- [x] Preserve existing route names, delegated action attributes, and player/queue markup.
+- [ ] Verify navigation, search, playlist actions, theme switching, and responsive breakpoints in a browser.
+- [ ] Review screenshots at desktop, tablet, and phone widths and refine any overflow.
 
 ## Current blockers
 
@@ -51,7 +61,7 @@
 
 ## Next action
 
-Continue with source-based M1 planning and design-system preparation on an isolated redesign branch, using the tracked `main/` source (whose tree hash matches upstream). Keep the frozen upstream checkpoint evidence separate; do not claim an independent matrix pass. Preserve the three historical failures exactly and do not weaken the tests.
+M1 and M2 presentation changes are implemented on the redesign branch. The next gate is browser-based visual/interaction verification; do not mark either milestone fully complete until that review is done. Keep the frozen upstream checkpoint evidence separate and do not claim an independent matrix pass.
 
 ## Working decisions
 
