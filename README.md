@@ -4,7 +4,7 @@
 
 Plainsong is a browser-based music player built around your own collection. Import audio from your computer, organize your library, build playlists, and listen through a persistent player — with optional discovery from Audius and the Internet Archive.
 
-This repository is an **independent development fork** of [Schmovement/Plainsong](https://github.com/Schmovement/Plainsong). It is not the original upstream project and is not affiliated with its original author.
+This repository is an **independent development fork** of [Schmovement/Plainsong](https://github.com/Schmovement). It is not the original upstream project and is not affiliated with its original author.
 
 > **Project direction:** this fork is being prepared for a redesign inspired by the clarity and minimalism of modern music clients such as Monochrome. The goal is to keep Plainsong local-first: your music collection remains the centre of the experience. Monochrome is a design reference, not a codebase or backend dependency.
 
@@ -22,7 +22,7 @@ This repository is an **independent development fork** of [Schmovement/Plainsong
 - **Music discovery** — search supported Audius and Internet Archive catalogues.
 - **Lyrics** — retrieve available lyrics through LRCLIB.
 
-Feature availability can vary by browser and by the source of a track. See the project progress notes before relying on a feature as release-ready.
+Feature availability can vary by browser and by the source of a track. The current source audit did not find a Document Picture-in-Picture implementation in `main/index.html`; treat PiP as unverified rather than an available feature in this fork.
 
 ## Screenshots
 
@@ -95,11 +95,20 @@ The redesign will be developed in milestones so the existing player and library 
 
 The roadmap describes intended work, not a promise that every item is already available.
 
+## Verification status
+
+This fork's initial static audit found a substantial existing test harness under `main/tests/`, including browser suites for player behaviour, backup/restore, metadata, cover art, ratings, smart playlists, colours, and visualizers.
+
+The detailed project ledger identifies Phase 7 as a release candidate whose exact fresh-extract fourteen-suite matrix is pending, and Phase 8 as queued. The root phase summary previously described Phase 8 as complete; that conflicts with the detailed ledger and inspected application source. See [AUDIT.md](AUDIT.md) for the reconciliation.
+
+The test harness is development-only. Its documented requirements include Node.js, Playwright, Chrome/Chromium, Python 3, curl, and GNU timeout. The documented matrix runner is `main/tests/run_matrix.sh`. The initial audit did not execute the matrix, so no fresh test pass is claimed here.
+
 ## Project structure
 
 ```text
 .
 ├── README.md
+├── AUDIT.md
 ├── progress.md
 └── main/
     ├── index.html
