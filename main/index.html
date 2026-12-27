@@ -157,6 +157,7 @@
   <audio id="aL" preload="auto"></audio>
   <audio id="aW" preload="auto"></audio>
 
+  <script src="metadata-reader.js"></script>
   <script>
     'use strict';
 
@@ -315,6 +316,12 @@
           }
         }
       } catch (e) { }
+      try {
+        if (window.PlainsongMetadataReader) {
+          const extra = await window.PlainsongMetadataReader.read(file);
+          for (const [key, value] of Object.entries(extra || {})) if (!out[key]) out[key] = value;
+        }
+      } catch (e) { /* metadata parsing must never prevent importing playable audio */ }
       return out;
     }
     function parseLRC(txt) {
