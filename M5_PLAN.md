@@ -26,8 +26,11 @@ These existing paths should be audited and tested before they are rewritten.
 - [ ] Review whether visualizer mode selection belongs in Settings or should remain in Now Playing.
 
 ### M5.1 — Audit and harden existing editors
-- [ ] Trace Edit info from menu entry through validation, persistence, refresh, and backup/restore.
-- [ ] Trace Edit cover and verify image validation, size limits, persistence, and revert behaviour.
+- [x] Browser-check Edit info menu/modal, all eight visible fields, save, reload persistence, and Revert to originals.
+- [ ] Complete backup/restore verification for edited metadata.
+- [ ] Trace remaining validation, refresh, and failure paths (invalid input, no-op save, storage failure, concurrent backup/restore).
+- [x] Browser-check Edit cover image selection, save, reload persistence, and Revert to original.
+- [ ] Complete image validation/size-limit and backup/restore checks.
 - [ ] Verify edits update song rows, album/artist grouping, search, queue/Now Playing, and media-session metadata where applicable.
 - [ ] Verify cancel/Escape, no-op save, invalid input, storage failure, and concurrent backup/restore behaviour.
 - [ ] Keep source audio bytes and embedded tags unchanged.
@@ -40,7 +43,8 @@ These existing paths should be audited and tested before they are rewritten.
 
 ### M5.3 — Library management
 - [x] Source-harden remove-from-library failure handling: restore the in-memory song if the IndexedDB track delete fails; report incomplete blob/playlist cleanup instead of silently claiming full success.
-- [ ] Browser-verify remove-from-library behaviour and its effect on playlists, queue, current playback, and stored audio blobs.
+- [x] Browser-check one-track removal and persistence after reload; playback remained functional afterwards.
+- [ ] Verify effects on playlists, queue, current playback when removing the active track, and stored audio blobs.
 - [ ] Verify metadata and cover edits survive reload and backup/restore.
 - [ ] Improve destructive-action confirmation and user feedback only where testing identifies a concrete gap.
 - [ ] Consider multi-select or bulk actions only after single-track operations are reliable and the interaction design is clear.
