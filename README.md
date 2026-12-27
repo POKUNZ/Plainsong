@@ -91,20 +91,24 @@ Plainsong does not automatically gain access to every folder on your computer. Y
 
 The active fork redesign checklist and current blockers are tracked in [REDESIGN_PROGRESS.md](REDESIGN_PROGRESS.md), with the current metadata-editor scope in [M5_PLAN.md](M5_PLAN.md) and playback scope in [M6_PLAN.md](M6_PLAN.md). The visual direction and token contract are documented in [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md). The source and verification findings are documented in [AUDIT.md](AUDIT.md), with the metadata parser review in [METADATA_AUDIT.md](METADATA_AUDIT.md). The embedded reader currently extracts common M4A genre, date, composer, and disc fields alongside its previously supported tags.
 
-The redesign will be developed in milestones so the existing player and library are not discarded without review.
+The roadmap below reflects the project's current status across all milestone branches.
 
 | Milestone | Focus | Status |
 | --- | --- | --- |
-| 0 | Source audit, baseline verification, project documentation, and README | **Completed** |
+| 0 | Project audit, baseline verification, and documentation | **Completed** |
 | 1 | Visual identity and reusable design system | **Completed** |
 | 2 | Main interface and navigation redesign | **Completed** |
 | 3 | Local library experience | **Completed** |
-| 4 | Metadata intelligence (embedded tags) | **Completed** |
+| 4 | Embedded metadata reader | **Completed** |
 | 5 | Metadata editor and library management | **Completed** |
-| 6 | Playback experience | **In progress** |
-| 7 | External playlist integration (starting with YouTube Music URL import) | Planned — after M6 |\n| 8 | Regression testing, optimization, and public release preparation | Not started |
+| 6 | Playback experience | **Completed** |
+| 7 | M3U/M3U8 playlist import and local library matching | **In Progress** |
+| 8 | External playlist integration | Planned |
+| 9 | Library reliability and data integrity | Planned |
+| 10 | UI/UX polish, responsive design, and accessibility | Planned |
+| 11 | Final regression QA, optimization, and release preparation | Planned |
 
-The roadmap describes intended work, not a promise that every item is already available.
+M0–M6 are complete. M7 is currently in progress, while M8–M11 remain planned; these future milestones are not completed features.
 
 ### Current milestone — M6 Playback Experience
 
