@@ -1,7 +1,7 @@
 # Plainsong redesign progress
 
 **Repository:** [POKUNZ/Plainsong](https://github.com/POKUNZ/Plainsong)  
-**Working branch:** `redesign/milestone-2-main-interface`  
+**Working branch:** `redesign/milestone-3-local-library`  
 **Direction:** local-first music library and player; modern, minimal, album-focused interface inspired by Monochrome.  
 **Rule:** do not modify the application implementation until the legacy baseline and compatibility constraints are understood.
 
@@ -12,7 +12,7 @@
 | M0 | Source audit, baseline verification, project documentation and README | In progress |
 | M1 | Visual identity and reusable design system | Implemented; visual verification pending |
 | M2 | Main interface and navigation redesign | Implemented; interaction verification pending |
-| M3 | Local library experience | Not started |
+| M3 | Local library experience | Implemented; browser verification pending |
 | M4 | Metadata intelligence (MusicBrainz / Cover Art Archive) | Not started |
 | M5 | Metadata editor and library management | Not started |
 | M6 | Playback experience | Not started |
@@ -52,7 +52,7 @@
 - [ ] Verify navigation, search, playlist actions, theme switching, and responsive breakpoints in a browser.
 - [ ] Review screenshots at desktop, tablet, and phone widths and refine any overflow.
 
-## Current blockers
+## M3 checklist\n\n- [x] Inspect existing local library views, grouping keys, track list renderer, and delegated event handlers before changing the UI.\n- [x] Add live filtering for album and artist collections.\n- [x] Add sorting by name, collection size, and most recently added content.\n- [x] Add accessible result counts and explicit no-match states.\n- [x] Keep existing album/artist route actions and local track records unchanged.\n- [x] Add responsive styling for the new collection controls.\n- [ ] Verify album and artist filtering/sorting with real library data in a browser.\n- [ ] Review desktop, tablet, and phone layouts; verify empty and one-item collections.\n\n## Current blockers
 
 1. Upstream reports P7 promoted and records a completed fresh-extract matrix (4,008/4,011, with exactly three historical failures). The receipt supersedes the pre-promotion wording in the archived ledger. The actual 29,166,161-byte ZIP is not present in the inspected Git tree or Releases list, so this fork has not independently verified the archive.
 2. This connected GitHub workflow does not provide a local shell/test runner with Node, Playwright, Chromium and the required test utilities. No fork-side test result is claimed.
@@ -61,7 +61,7 @@
 
 ## Next action
 
-M1 and M2 presentation changes are implemented on the redesign branch. The next gate is browser-based visual/interaction verification; do not mark either milestone fully complete until that review is done. Keep the frozen upstream checkpoint evidence separate and do not claim an independent matrix pass.
+M1 and M2 presentation changes are implemented on their redesign branch lineage; M3 adds searchable and sortable local album/artist collections. Browser-based visual/interaction verification remains the next gate; do not mark these milestones fully complete until that review is done. Keep the frozen upstream checkpoint evidence separate and do not claim an independent matrix pass.
 
 ## Working decisions
 
