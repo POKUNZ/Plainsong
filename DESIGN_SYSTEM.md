@@ -71,7 +71,8 @@ JavaScript in main/index.html reads LED and accent properties for the visualizer
 
 ## Theme behaviour
 
-- With no explicit theme choice, follow the operating system preference: Mocha for dark and Latte for light.
+- With no saved theme choice, start in Catppuccin Mocha.
+- An explicit user choice of Light selects Catppuccin Latte and is saved in this browser.
 - An explicit user choice of Dark selects Mocha.
 - An explicit user choice of Light selects Latte.
 - Keep custom accent and LED colors browser-local as currently implemented.
