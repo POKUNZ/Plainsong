@@ -2386,7 +2386,7 @@
     const RESTORE_LIMITS = { maxBytes: BACKUP_LIMITS.maxBytes, maxEntries: Math.min(BACKUP_LIMITS.maxEntries, 65535), maxJson: 256 * 1024 ** 2, maxManifest: 4 * 1024 ** 2, maxName: 64, maxKey: 1024, overhead: 16 * 1024 ** 2 };
     const RS_DATA = ['data/tracks.json', 'data/playlists.json', 'data/kv.json', 'data/localstorage.json'];
     const RS_BLOB_RE = /^blobs\/\d{6}\.bin$/, RS_CRC_RE = /^[0-9a-f]{8}$/, RS_COVER_RE = /^data:image\/(png|jpeg|gif|webp);base64,[A-Za-z0-9+/=]*$/;
-    const RS_TABS = ['queue', 'lyrics'];
+    const RS_TABS = ['queue', 'lyrics', 'sound']; // accept legacy backups; restore normalizes the retired Sound tab to Up next
     const isSecretKey = k => typeof k === 'string' && k.toLowerCase().startsWith(BACKUP.secretPrefix);
     const rsBad = (code, msg, lines) => Object.assign(bkFail('This backup can’t be restored', msg + ' Nothing was changed.', lines), { code });
     const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
