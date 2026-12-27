@@ -2607,3 +2607,68 @@ body {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* M6.3 — bulk selection in the Library song list */
+.bulk-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 8px;
+}
+.bulk-tools .mono {
+  color: var(--dim);
+  font-size: 12px;
+  margin-inline: 4px;
+}
+.btn.danger {
+  color: var(--led-r);
+  border-color: color-mix(in srgb, var(--led-r) 38%, var(--line));
+}
+.btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+.tlist.bulk-select .row.has-rate {
+  grid-template-columns: 28px 44px minmax(0, 1fr) minmax(0, .8fr) 108px 52px 76px;
+}
+.tlist.bulk-select .row.head {
+  grid-template-columns: 28px 44px minmax(0, 1fr) minmax(0, .8fr) 108px 52px 76px;
+}
+.r-select {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.r-select input {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.row.bulk-picked {
+  background: var(--accent-soft);
+}
+@media (max-width: 900px) {
+  .tlist.bulk-select .row.has-rate,
+  .tlist.bulk-select .row.head {
+    grid-template-columns: 28px 44px minmax(0, 1fr) minmax(0, .7fr) 108px 48px 70px;
+  }
+}
+@media (max-width: 600px) {
+  .tlist.bulk-select .row.has-rate,
+  .tlist.bulk-select .row.head {
+    grid-template-columns: 28px 44px minmax(0, 1fr) auto 70px;
+  }
+  .tlist.bulk-select .row.has-rate .r-alb,
+  .tlist.bulk-select .row.has-rate .r-rate,
+  .tlist.bulk-select .row.head .r-alb,
+  .tlist.bulk-select .row.head .r-rate {
+    display: none;
+  }
+  .tlist.bulk-select .row.has-rate .r-dur {
+    display: block;
+  }
+}
