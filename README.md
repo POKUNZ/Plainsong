@@ -127,7 +127,7 @@ The following were not tested in this pass: WAV import, drag-and-drop and folder
 
 The QA run produced JSON logs and screenshots in a temporary folder outside the repository. The full detailed report records test steps, evidence, viewport measurements, and reproduction notes. The QA session ended with the app's IndexedDB populated with nine tagged MP3 fixtures and confirmed that the repository's pre-existing working-tree state was unchanged.
 
-**Next step:** fix BUG-01 through BUG-05 on a dedicated QA-fix branch, then rerun browser regression tests. Do not treat the QA pass as a release sign-off; outstanding coverage and external metadata matching remain open.
+**Remediation checkpoint:** first-pass code changes for BUG-01 through BUG-05 are committed on the dedicated `redesign/qa-fixes` branch. These are implementation changes only; browser re-verification is still pending. Re-run ego-browser at the reported viewports and with the corrupt-file fixtures before marking any bug resolved. Do not treat the original QA pass or these unverified fixes as a release sign-off.
 
 ### Upstream baseline evidence
 
