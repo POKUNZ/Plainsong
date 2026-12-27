@@ -38,7 +38,7 @@ The current application is intentionally lightweight:
 - IndexedDB is used for persistent library data and locally imported audio; browser local storage is used for small preferences.
 - Audius, the Internet Archive, and LRCLIB are accessed through their public web endpoints.
 
-The current source includes local metadata reading and editing. **Automatic metadata matching through MusicBrainz and automatic cover lookup through the Cover Art Archive are planned ideas, not implemented features in this fork yet.**
+The current source includes local metadata reading and editing. The M4 branch adds an isolated, read-only parser for FLAC Vorbis Comments, Ogg Vorbis/Opus comments, and common MP4/M4A metadata atoms alongside the existing MP3 ID3 reader. This parser foundation still needs browser and real-file verification. **Automatic metadata matching through MusicBrainz and automatic cover lookup through the Cover Art Archive are not implemented yet.**
 
 ## Run locally
 
@@ -122,7 +122,7 @@ The test harness is development-only. Its documented requirements include Node.j
     ├── BACKUP_FORMAT.md
     ├── PLAINSONG_LEDGER.md
     ├── progress.md
-    └── tests/
+    └── tests/\n        └── metadata-reader.test.html
 ```
 
 The root `progress.md` is the concise feature/phase summary. The detailed implementation ledger and test material live under `main/`.
