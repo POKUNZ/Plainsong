@@ -101,14 +101,14 @@ The redesign will be developed in milestones so the existing player and library 
 | 3 | Local library experience | **Completed** |
 | 4 | Metadata intelligence (embedded tags) | **Completed** |
 | 5 | Metadata editor and library management | **Completed** |
-| 6 | Playback experience | **In progress** |
-| 7 | External playlist integration (starting with YouTube Music URL import) | Planned — after M6 |\n| 8 | Regression testing, optimization, and public release preparation | Not started |
+| 6 | Playback experience | **Completed** |
+| 7 | External playlist integration (starting with YouTube Music URL import) | **In progress — planning** |\n| 8 | Final regression QA, optimization, and release preparation | Not started |
 
 The roadmap describes intended work, not a promise that every item is already available.
 
-### Current milestone — M6 Playback Experience
+### Completed milestone — M6 Playback Experience
 
-M6.0 introduces a tab-specific Now Playing layout: **Up next** retains its artwork and playback context, while **Lyrics** hides the artwork, metadata, meter, and visualizer area to provide more room for reading. The Lyrics-panel layout was manually opened and confirmed working in the local browser. The Settings header control also uses a sliders-style icon; this is a visual change only and does not alter Settings behaviour. Playback-preservation, session-restoration, responsive, accessibility, and broader regression checks remain outstanding. See [M6_PLAN.md](M6_PLAN.md) for the acceptance checklist.
+M6 is complete following the user's confirmation that implementation and browser acceptance testing are finished. The milestone includes the tab-specific Lyrics / Up next layout, playback experience checks, bulk track removal, and album removal. The detailed plan is retained in [M6_PLAN.md](M6_PLAN.md).
 
 ## Verification status
 
@@ -204,7 +204,7 @@ No `LICENSE` file is being added until the applicable licensing terms and rights
 
 ## Status
 
-M0–M5 are completed. M0 accepted the upstream P7 baseline based on a verified checkpoint archive and its published test receipt; the fourteen-suite matrix was not rerun independently. M1–M3 passed their original tested Chromium scenarios, with remaining regression coverage tracked separately for M8. Follow-up user-run checks visually passed the desktop BUG-01/02 cases shown and confirmed BUG-05 rejects four corrupt files. M4's embedded metadata reader is complete: MP3, FLAC, OGG, Opus, and M4A support passed 4/4 smoke tests and was exercised with seven real music files; unusually malformed tags can be corrected with an external tag editor such as Mp3tag. M5 is complete following user-run browser verification of Settings open/close, playback speed, A–B loop, removal of the legacy Sound button, Edit Info, Edit Cover, Remove from Library, backup/restore, and the 1920×1080 laptop layout. EQ persistence across reload was considered non-essential and was not a completion blocker. Sleep Timer was removed from the application. M6 — Playback Experience is complete following user-confirmed browser acceptance of the tab-specific Lyrics layout, playback behaviour, responsive checks, bulk track removal, and album removal. The visual direction is Catppuccin Mocha, with Catppuccin Latte as the light-mode counterpart. See [REDESIGN_PROGRESS.md](REDESIGN_PROGRESS.md), [M5_PLAN.md](M5_PLAN.md), and [M6_PLAN.md](M6_PLAN.md).
+M0–M6 are completed. M0 accepted the upstream P7 baseline based on a verified checkpoint archive and its published test receipt; the fourteen-suite matrix was not rerun independently. M1–M3 passed their original tested Chromium scenarios, with remaining regression coverage tracked separately for M8. Follow-up user-run checks visually passed the desktop BUG-01/02 cases shown and confirmed BUG-05 rejects four corrupt files. M4's embedded metadata reader is complete: MP3, FLAC, OGG, Opus, and M4A support passed 4/4 smoke tests and was exercised with seven real music files; unusually malformed tags can be corrected with an external tag editor such as Mp3tag. M5 is complete following user-run browser verification of Settings open/close, playback speed, A–B loop, removal of the legacy Sound button, Edit Info, Edit Cover, Remove from Library, backup/restore, and the 1920×1080 laptop layout. EQ persistence across reload was considered non-essential and was not a completion blocker. Sleep Timer was removed from the application. M6 — Playback Experience is complete following user-confirmed browser acceptance of the tab-specific Lyrics layout, playback behaviour, responsive checks, bulk track removal, and album removal. M7 — External Playlist Integration is now the active planning milestone, beginning with YouTube Music playlist URL import. M8 is reserved for final regression QA, optimization, and release preparation. Phone-specific responsive refinement remains a separate future enhancement and is not part of M7. The visual direction is Catppuccin Mocha, with Catppuccin Latte as the light-mode counterpart. See [REDESIGN_PROGRESS.md](REDESIGN_PROGRESS.md), [M5_PLAN.md](M5_PLAN.md), and [M6_PLAN.md](M6_PLAN.md).
 
 ## Contributing
 
