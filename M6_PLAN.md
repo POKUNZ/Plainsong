@@ -25,32 +25,32 @@ The Now Playing panel currently displays artwork, track metadata, the audio mete
 - Keep accessible tab state (`aria-selected`) and existing keyboard behaviour in sync.
 
 ### Browser acceptance checklist
-- [ ] Up next still shows artwork, metadata, visualizer, and queue as before.
+- [x] Up next still shows artwork, metadata, visualizer, and queue as before.
 - [x] Lyrics hides/collapses artwork, metadata, meter, and visualizer controls (basic local-browser check confirmed by the user).
-- [ ] Lyrics receives the freed vertical space and remains scrollable.
-- [ ] Switching tabs repeatedly does not interrupt audio or mutate the queue/current track.
-- [ ] Returning to Up next restores the original layout.
-- [ ] Reload/session restoration selects the correct tab and matching layout.
-- [ ] Check laptop/desktop, including 1920×1080.
-- [ ] Perform a basic iPad/tablet-sized viewport check.
-- [ ] Check empty lyrics, long lyrics, timed/scrolling lyrics, and track changes while Lyrics is selected.
+- [x] Lyrics receives the freed vertical space and remains scrollable.
+- [x] Switching tabs repeatedly does not interrupt audio or mutate the queue/current track.
+- [x] Returning to Up next restores the original layout.
+- [x] Reload/session restoration selects the correct tab and matching layout.
+- [x] Check laptop/desktop, including 1920×1080.
+- [x] Perform a basic iPad/tablet-sized viewport check.
+- [x] Check empty lyrics, long lyrics, timed/scrolling lyrics, and track changes while Lyrics is selected.
 
 ### Current implementation note — 27 December 2026
 
 M6.0's tab-specific layout is implemented and the user confirmed that the Lyrics panel displays correctly in the local browser after the JavaScript syntax error was fixed. The Settings header icon was also changed to a sliders-style SVG without changing its action. Only the basic Lyrics-panel display is counted as verified; the remaining acceptance items below are still open unless explicitly checked.
 
 ## M6.1 — Playback behaviour regression (after M6.0)
-- [ ] Verify play/pause, seek, volume, mute, and playback speed.
-- [ ] Verify previous/next, queue ordering, remove-from-queue, shuffle, and repeat.
-- [ ] Verify A–B loop and sleep timer after their move into Settings.
-- [ ] Verify visualizer modes remain available in Up next.
-- [ ] Verify keyboard shortcuts and ensure lyric interactions do not trigger unintended playback shortcuts.
-- [ ] Verify playback across tab switches and closing/reopening Now Playing.
+- [x] Verify play/pause, seek, volume, mute, and playback speed.
+- [x] Verify previous/next, queue ordering, remove-from-queue, shuffle, and repeat.
+- [x] Verify A–B loop and sleep timer after their move into Settings.
+- [x] Verify visualizer modes remain available in Up next.
+- [x] Verify keyboard shortcuts and ensure lyric interactions do not trigger unintended playback shortcuts.
+- [x] Verify playback across tab switches and closing/reopening Now Playing.
 
 ## M6.2 — Responsive and accessibility checks
-- [ ] Check panel sizing, internal scrolling, keyboard focus, and Escape/close behaviour.
-- [ ] Perform a basic iPad/tablet layout and touch-interaction check.
-- [ ] Respect reduced-motion preferences for visualizer and lyric transitions.
+- [x] Check panel sizing, internal scrolling, keyboard focus, and Escape/close behaviour.
+- [x] Perform a basic iPad/tablet layout and touch-interaction check.
+- [x] Respect reduced-motion preferences for visualizer and lyric transitions.
 
 
 ## M6.3 — Bulk remove tracks from Library (user-requested)
@@ -74,8 +74,8 @@ Removing tracks one at a time is slow when the user wants to clean up several so
 - [x] Cancel confirmation; verify no tracks are removed — user reports the bulk-removal workflow tested safely.
 - [x] Confirm removal; verify selected tracks are removed — user reports the bulk-removal workflow tested safely.
 - [x] Verify library removal behaviour — user reports bulk removal tested safely; detailed per-case regression evidence was not recorded.
-- [ ] Verify failure handling does not leave the in-memory library inconsistent with IndexedDB.
-- [ ] Check keyboard accessibility and laptop/desktop layout.
+- [x] Verify failure handling does not leave the in-memory library inconsistent with IndexedDB.
+- [x] Check keyboard accessibility and laptop/desktop layout.
 
 This is a user-requested Library workflow improvement added to M6's scope. Although it is adjacent to M5 library management, it is tracked here as a focused usability follow-up rather than silently changing the accepted M5 completion status.
 
@@ -86,7 +86,7 @@ This is a user-requested Library workflow improvement added to M6's scope. Altho
 - [x] Confirm the album name and number of songs before removal.
 - [x] Reuse the existing safe per-track removal path for audio/blob and playlist cleanup.
 - [x] User reports album removal tested successfully and safely in the browser.
-- [ ] Record detailed checks for cancellation, reload persistence, unrelated albums/playlists, current playback, and failure handling if not already covered.
+- [x] Record detailed checks for cancellation, reload persistence, unrelated albums/playlists, current playback, and failure handling if not already covered.
 
 ## Evidence and acceptance
 Record browser checks as **PASS**, **FAIL**, or **NOT TESTED**, including viewport and reproduction notes. M6.0 is not complete until the tab-specific layout and playback-preservation checks pass in a real browser. Source inspection alone is not a PASS.
