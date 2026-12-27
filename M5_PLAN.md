@@ -39,7 +39,8 @@ These existing paths should be audited and tested before they are rewritten.
 - [ ] Keep the existing track record shape and backup compatibility; do not add an IndexedDB schema migration without evidence it is required.
 
 ### M5.3 — Library management
-- [ ] Review remove-from-library behaviour and its effect on playlists, queue, current playback, and stored audio blobs.
+- [x] Source-harden remove-from-library failure handling: restore the in-memory song if the IndexedDB track delete fails; report incomplete blob/playlist cleanup instead of silently claiming full success.
+- [ ] Browser-verify remove-from-library behaviour and its effect on playlists, queue, current playback, and stored audio blobs.
 - [ ] Verify metadata and cover edits survive reload and backup/restore.
 - [ ] Improve destructive-action confirmation and user feedback only where testing identifies a concrete gap.
 - [ ] Consider multi-select or bulk actions only after single-track operations are reliable and the interaction design is clear.
