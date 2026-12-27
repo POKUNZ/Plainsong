@@ -10,10 +10,10 @@
 | Milestone | Scope | Status |
 | --- | --- | --- |
 | M0 | Source audit, baseline verification, project documentation and README | Documentation baseline recorded; independent upstream checkpoint verification remains open |
-| M1 | Visual identity and reusable design system | Browser QA passed; BUG-01 to BUG-04 remain open |
-| M2 | Main interface and navigation redesign | Browser QA passed for tested Chromium scenarios |
-| M3 | Local library experience | Browser QA passed for tested Chromium scenarios; some import/backup paths remain untested |
-| M4 | Metadata intelligence (embedded tags, MusicBrainz / Cover Art Archive) | Embedded reader passed preliminary smoke and real-file QA; BUG-05 import validation and external matching remain open |
+| M1 | Visual identity and reusable design system | Original browser QA passed; responsive remediations implemented, re-verification pending |
+| M2 | Main interface and navigation redesign | Browser QA passed for tested Chromium scenarios; responsive regression re-check pending |
+| M3 | Local library experience | Browser QA passed for tested Chromium scenarios; responsive fix re-check pending and some import/backup paths remain untested |
+| M4 | Metadata intelligence (embedded tags, MusicBrainz / Cover Art Archive) | Embedded reader passed preliminary smoke and real-file QA; import validation remediation implemented, re-verification and external matching pending |
 | M5 | Metadata editor and library management | Not started |
 | M6 | Playback experience | Not started |
 | M7 | Regression, optimization and release preparation | Not started |
@@ -42,7 +42,8 @@
 - [x] Apply the new tokens to shared UI primitives.
 - [x] Verify custom accent/LED colors, theme switching, focus states, reduced motion, and color settings in Chromium.
 - [x] Review responsive layouts and record remaining defects BUG-01 to BUG-04.
-- [ ] Fix responsive defects and rerun the relevant browser checks.
+- [x] Implement first-pass fixes for BUG-01 (desktop grid), BUG-02 (rating column alignment), BUG-03 (mobile panel offset), and BUG-04 (mobile search layout) on `redesign/qa-fixes`.
+- [ ] Re-run ego-browser responsive checks at 1101, 1200, 1280, 760, 600, 390, and 360 px.
 
 ## M2 checklist
 
@@ -53,7 +54,7 @@
 - [x] Preserve existing route names, delegated action attributes, and player/queue markup.
 - [x] Verify navigation, search, Explore, playback, queue, sound controls, dialogs, and legacy keyboard shortcuts in Chromium.
 - [x] Exercise desktop, tablet, and phone widths; record responsive defects for follow-up.
-- [ ] Rerun regression checks after QA fixes.
+- [ ] Rerun regression checks after QA fixes; implementation changes are not yet browser-verified.
 
 ## M3 checklist
 
@@ -65,7 +66,7 @@
 - [x] Add responsive styling for the new collection controls.
 - [x] Verify import, persistence, album/artist grouping, filtering, sorting, ratings, likes, history, playlists, and smart playlists in Chromium.
 - [ ] Verify WAV import, drag-and-drop, folder import, backup/restore, and other explicitly outstanding paths.
-- [ ] Rerun library regression checks after QA fixes.
+- [ ] Rerun library regression checks after QA fixes; implementation changes are not yet browser-verified.
 
 ## M4 checklist
 
@@ -77,7 +78,8 @@
 - [x] Run the metadata smoke tests in a browser: 4/4 passed.
 - [x] Verify real MP3, FLAC, OGG/Opus, and M4A files, including an 11.3 MB tail-moov M4A.
 - [x] Verify malformed parser inputs return an empty metadata object without throwing.
-- [ ] Fix import validation so corrupt/non-audio files are rejected or skipped (BUG-05).
+- [x] Add a browser decode check before saving imported files; reject zero-byte and unreadable inputs with a skipped-file count (BUG-05 remediation implemented).
+- [ ] Verify the import guard against all 11 corrupt fixtures and re-import the seven valid real-file fixtures.
 - [ ] Review parser edge cases (large artwork, fragmented Ogg packets, MP4 atom placement, malformed tags) beyond the cases already exercised.
 - [ ] Design a compliant MusicBrainz request path with a meaningful User-Agent and rate limiting.
 - [ ] Implement MusicBrainz recording/release matching and Cover Art Archive lookup with reviewable candidates.
@@ -118,7 +120,7 @@ WAV import, drag-and-drop, folder import, end-to-end backup/restore, saving Edit
 
 ## Next action
 
-Create a dedicated QA-fix branch from this documented QA checkpoint. Fix BUG-01 through BUG-05 without changing the existing IndexedDB schema or original audio files. After each focused change, rerun ego-browser checks for the affected viewport or import path, then perform M1–M3 regression testing. Do not begin M5 until the current QA defects have been addressed and the outstanding verification scope has been reviewed.
+First-pass remediations for BUG-01 through BUG-05 are committed on `redesign/qa-fixes`; no browser re-verification has been claimed. Next, use ego-browser to rerun the affected viewport checks and the valid/corrupt import fixture matrix, then perform M1–M3 regression testing. Do not begin M5 until the fixes pass and the outstanding verification scope has been reviewed.
 
 ## Working decisions
 
