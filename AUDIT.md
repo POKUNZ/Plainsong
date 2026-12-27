@@ -1,0 +1,106 @@
+# Plainsong fork audit
+
+**Audit branch:** `redesign/milestone-0-audit`  
+**Scope:** repository structure, current application source, project ledger, backup specification, and test documentation.  
+**Status:** initial static audit; this is not a fresh runtime test or release certification.
+
+## Executive summary
+
+The current Plainsong application is a single-page, browser-based local music library and player. It is built with vanilla HTML, CSS, and JavaScript. The app has meaningful existing functionality and a substantial browser-test harness. The redesign should preserve the current data model and verified behaviours unless a deliberate migration is designed and tested.
+
+The fork's intended direction is a local-first redesign with a cleaner, album-focused interface inspired by modern music clients. It is not a plan to replace local playback with a streaming backend.
+
+## Repository map
+
+| Path | Role |
+| --- | --- |
+| `README.md` | Fork overview, setup, roadmap, attribution and licensing caveat |
+| `progress.md` | Short project phase summary |
+| `main/index.html` | Current application markup and JavaScript |
+| `main/style.css` | Current application styling and responsive layout |
+| `main/BACKUP_FORMAT.md` | Backup archive format and compatibility rules |
+| `main/PLAINSONG_LEDGER.md` | Detailed historical phase ledger and engineering constraints |
+| `main/tests/` | Browser test suites, Python helpers, mutation tools and evidence records |
+| `main/tests/evidence-p7/` | Phase 7 candidate evidence index and supporting records |
+
+The application source is currently concentrated in `main/index.html` and `main/style.css`. The existing application has no frontend build step or runtime package installation requirement. The test harness has separate development dependencies and instructions in `main/tests/README.md`.
+
+## Current implementation observed in source
+
+| Area | Finding |
+| --- | --- |
+| Application stack | Vanilla HTML, CSS and JavaScript |
+| Persistence | IndexedDB stores tracks, playlists, blobs and key/value data; localStorage is used for browser preferences |
+| Local audio | File import, browser-side audio playback, queue and player controls |
+| Metadata | Local tag reading includes ID3 parsing and filename fallback; metadata editing exists |
+| Cover art | Embedded/custom artwork handling exists |
+| Library | Search, sorting/filtering, likes, ratings and playlists |
+| Smart playlists | Rule evaluation and queued playlist write helpers are present |
+| Audio visualization | Shared analyser/canvas visualizer system and selectable modes are present |
+| Online discovery | Audius and Internet Archive search/playback paths are present |
+| Lyrics | LRCLIB lookup paths are present |
+| Backup/restore | ZIP backup and validated restore flow are documented in `BACKUP_FORMAT.md` and represented in the test harness |
+| External metadata enrichment | MusicBrainz and Cover Art Archive integration were not found in the inspected application source |
+| Document Picture-in-Picture | No implementation identifiers or matching code paths were found in the inspected `main/index.html` |
+
+The MusicBrainz and Cover Art Archive ideas belong in a future milestone. They must not be described as existing features until implemented and tested.
+
+## Phase and verification reconciliation
+
+The root `progress.md` describes Phase 8 as completed. However:
+
+- The detailed `main/PLAINSONG_LEDGER.md` says Phase 7 is a release candidate, not promoted, and Phase 8 is queued.
+- `main/tests/evidence-p7/README.txt` explicitly says the fresh-extract fourteen-suite matrix for the exact Phase 7 candidate is pending.
+- The inspected `main/index.html` contains no Document Picture-in-Picture implementation.
+
+For this fork's working status, the detailed ledger and source inspection take precedence over the contradictory short summary. Phase 8 must be treated as **not verified / queued** until the implementation and its tests are located or completed. This audit does not alter historical evidence or claim that earlier reported tests were rerun.
+
+The test documentation records three known obsolete failures in original legacy suites: original Phase 2B (188/189), original Phase 1 (224/225), and original Phase 2A (215/216). Adapted suites exist for the changed behaviour. These legacy results must remain explicitly documented; do not weaken or silently rewrite the original tests.
+
+## Test harness and coverage
+
+The test tree includes suites for:
+
+- baseline player behaviour;
+- backup, strict archive validation, restore and round trips;
+- song metadata editing and custom cover artwork;
+- ratings and library sorting/filtering;
+- smart playlists;
+- custom accent and LED colours;
+- visualizer modes and lifecycle invariants;
+- mutation runners and classifier controls for selected phases.
+
+The documented matrix is run with `main/tests/run_matrix.sh`. The test README describes requirements including Node.js, Playwright, Chrome/Chromium, Python 3, curl, GNU timeout and unzip (optional).
+
+**Important limitation:** this remote repository audit only inspected source and test documentation. The suites were not executed in a fresh local checkout in this audit session. Existing evidence records are historical evidence for their stated candidate bytes, not proof that the current branch was freshly tested here.
+
+## Data and compatibility constraints
+
+Before changing storage, metadata, playlists or backup behaviour:
+
+1. Preserve the existing IndexedDB store layout unless a migration is required and explicitly tested.
+2. Treat additive track fields as schema changes that must be supported by the strict backup reader and `BACKUP_FORMAT.md`.
+3. Keep track writes on the existing per-track write queue and playlist writes on the existing guarded playlist helpers.
+4. Keep library-epoch protections around delete/restore continuations.
+5. Preserve smart-playlist rules as declarative data; do not persist computed membership as the source of truth.
+6. Preserve the backup allow-list and its security boundaries unless a change is justified and tested.
+7. Do not put secrets or account tokens into backups.
+8. Keep audio processing local-only unless a separate, explicit architecture and privacy review changes that decision.
+
+## Licensing and attribution
+
+No license file was found at the inspected repository root or in the inspected upstream project root. This is not a legal determination about ownership. Until permission and licensing are clarified with the original rights holder, do not claim that the fork is cleared for unrestricted redistribution, relicensing, or binary release. Keep attribution to Schmovement and clearly identify this repository as an independent fork.
+
+## Audit exit criteria
+
+- [x] Identify the current application stack and entry points.
+- [x] Identify persistence, local audio, discovery and metadata paths.
+- [x] Inspect the backup format and detailed project ledger.
+- [x] Locate test suites and their documented run requirements.
+- [x] Record the Phase 7 / Phase 8 status conflict.
+- [ ] Run the documented test matrix from a fresh local checkout and preserve the results.
+- [ ] Reconcile the exact Phase 7 candidate and its pending fresh-extract verification with the project owner.
+- [ ] Clarify licensing/redistribution permission before release planning.
+- [ ] Decide whether to preserve the single-page architecture or modularize it during redesign.
+
+**Conclusion:** initial static audit complete; Milestone 0 remains open pending runtime baseline verification and project-owner decisions.
