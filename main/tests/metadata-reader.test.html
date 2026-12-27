@@ -27,7 +27,7 @@
   const opusComments=commentBlock(['TITLE=Opus Fixture','ARTIST=Ogg Artist','ALBUM=Ogg Album']);
   const packet=join(enc('OpusTags'),opusComments);
   const oggHead=new Uint8Array(28+packet.length);oggHead.set(enc('OggS'),0);oggHead[4]=0;oggHead[5]=2;oggHead[26]=1;oggHead[27]=packet.length;oggHead.set(packet,28);
-  const disk=atom('disk',atom('data',join(be(0),be(0),new Uint8Array([0,2,0,1]))));
+  const disk=atom('disk',atom('data',join(be(0),be(0),new Uint8Array([0,0,0,2,0,1]))));
   const ilst=atom('ilst',join(item('©nam','M4A Fixture'),item('©ART','MP4 Artist'),item('©alb','MP4 Album'),item('©gen','Hard Rock'),item('©day','2025-09-03'),item('©wrt','Myles Kennedy'),disk));
   const meta=atom('meta',join(new Uint8Array(4),ilst));
   const mp4=join(atom('ftyp',enc('M4A ')),atom('moov',atom('udta',meta)));
