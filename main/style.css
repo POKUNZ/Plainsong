@@ -25,30 +25,6 @@
   color-scheme: dark;
 }
 
-/* Follow the OS preference until the user chooses a theme explicitly. */
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]):not([data-theme="light"]) {
-    /* Catppuccin Latte */
-    --bg: #eff1f5;
-    --panel: #e6e9ef;
-    --raise: #dce0e8;
-    --line: #bcc0cc;
-    --fg: #4c4f69;
-    --dim: #6c6f85;
-    --accent: #8839ef;
-    --accent-text: #8839ef;
-    --on-accent: #eff1f5;
-    --hover: rgba(76, 79, 105, .06);
-    --sel: rgba(136, 57, 239, .12);
-    --led-g: #40a02b;
-    --led-y: #df8e1d;
-    --led-r: #d20f39;
-    --led-off: #bcc0cc;
-    --shadow: 0 10px 30px rgba(76, 79, 105, .14);
-    color-scheme: light;
-  }
-}
-
 :root[data-theme="dark"] {
   --bg: #1e1e2e;
   --panel: #181825;
