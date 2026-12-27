@@ -10,10 +10,10 @@
 | Milestone | Scope | Status |
 | --- | --- | --- |
 | M0 | Source audit, baseline verification, project documentation and README | Documentation baseline recorded; independent upstream checkpoint verification remains open |
-| M1 | Visual identity and reusable design system | Original browser QA passed; responsive remediations implemented, re-verification pending |
-| M2 | Main interface and navigation redesign | Browser QA passed for tested Chromium scenarios; responsive regression re-check pending |
-| M3 | Local library experience | Browser QA passed for tested Chromium scenarios; responsive fix re-check pending and some import/backup paths remain untested |
-| M4 | Metadata intelligence (embedded tags, MusicBrainz / Cover Art Archive) | Embedded reader passed preliminary smoke and real-file QA; import validation remediation implemented, re-verification and external matching pending |
+| M1 | Visual identity and reusable design system | Original browser QA passed; BUG-01–04 fixes implemented; targeted retest pending |
+| M2 | Main interface and navigation redesign | Original browser QA passed for tested scenarios; post-remediation regression pending |
+| M3 | Local library experience | Original browser QA passed for tested scenarios; manual restore smoke check completed; full regression and backup/restore integrity pending |
+| M4 | Metadata intelligence (embedded tags, MusicBrainz / Cover Art Archive) | Earlier reader checks passed; expanded fixtures and import guard await browser retest; external matching pending |
 | M5 | Metadata editor and library management | Not started |
 | M6 | Playback experience | Not started |
 | M7 | Regression, optimization and release preparation | Not started |
@@ -43,7 +43,7 @@
 - [x] Verify custom accent/LED colors, theme switching, focus states, reduced motion, and color settings in Chromium.
 - [x] Review responsive layouts and record remaining defects BUG-01 to BUG-04.
 - [x] Implement first-pass fixes for BUG-01 (desktop grid), BUG-02 (rating column alignment), BUG-03 (mobile panel offset), and BUG-04 (mobile search layout) on `redesign/qa-fixes`.
-- [ ] Re-run ego-browser responsive checks at 1101, 1200, 1280, 760, 600, 390, and 360 px.
+- [ ] Re-run ego-browser responsive checks at 1101, 1200, 1280, 760, 600, 390, and 360 px. See `QA_RETEST.md` for exact cases.
 
 ## M2 checklist
 
@@ -65,7 +65,8 @@
 - [x] Keep existing album/artist route actions and local track records unchanged.
 - [x] Add responsive styling for the new collection controls.
 - [x] Verify import, persistence, album/artist grouping, filtering, sorting, ratings, likes, history, playlists, and smart playlists in Chromium.
-- [ ] Verify WAV import, drag-and-drop, folder import, backup/restore, and other explicitly outstanding paths.
+- [x] Perform a manual backup/restore smoke check: preview showed 13 songs / 13 audio files; restore completed and the 13-song library appeared afterward. See `QA_RETEST.md`.
+- [ ] Verify backup/restore integrity (audio bytes, metadata, queue, history, settings, playlists), WAV import, drag-and-drop, folder import, and other explicitly outstanding paths.
 - [ ] Rerun library regression checks after QA fixes; implementation changes are not yet browser-verified.
 
 ## M4 checklist
@@ -79,7 +80,7 @@
 - [x] Verify real MP3, FLAC, OGG/Opus, and M4A files, including an 11.3 MB tail-moov M4A.
 - [x] Verify malformed parser inputs return an empty metadata object without throwing.
 - [x] Add a browser decode check before saving imported files; reject zero-byte and unreadable inputs with a skipped-file count (BUG-05 remediation implemented).
-- [ ] Verify the import guard against all 11 corrupt fixtures and re-import the seven valid real-file fixtures.
+- [ ] Verify the import guard against all 11 corrupt fixtures and re-import the seven valid real-file fixtures; see `QA_RETEST.md`.
 - [x] Complete a static source audit of the legacy ID3 reader and FLAC/Ogg/MP4 metadata parser; record confirmed TXXX/USLT lyrics gap and additional edge-case coverage needs in `METADATA_AUDIT.md`.
 - [x] Add ID3 TXXX/USLT lyrics decoding for `USLT`/`LYRICS` descriptions, with UTF-8 and UTF-16 fixture coverage (browser run pending).
 - [x] Add M4A genre (`©gen`), release date (`©day`), composer (`©wrt`), and disc (`disk`) atom extraction; preserve these fields in imported track records.
@@ -107,15 +108,17 @@
 - No source changes, commits, pushes, or branch switches occurred during the QA run. The pre-existing working-tree status was unchanged.
 - JSON logs, screenshots, scripts, and fixtures were kept outside the repository in the QA temporary directory. See the README QA section for the concise findings and outstanding test scope.
 
-### Open bugs
+### Bug remediation status
 
-| ID | Severity | Summary | Main area |
-| --- | --- | --- | --- |
-| BUG-01 | High | Closed Now Playing panel still reserves a 356 px desktop grid column and squeezes the song list around 1101–1280 px | `main/style.css` |
-| BUG-02 | Medium | Song-table header rating/time columns misalign with track rows at 601–760 px | `main/style.css` |
-| BUG-03 | Medium–Low | Mobile Now Playing panel overlaps the bottom player bar by 24 px | `main/style.css` |
-| BUG-04 | Low | Mobile header search shrinks to approximately 48–83 px | `main/style.css` |
-| BUG-05 | Medium–Low | Import flow accepts corrupt/non-audio files even though metadata parsing safely returns an empty object | `main/index.html` import flow |
+All five fixes have been implemented on `redesign/qa-fixes`, but none should be marked fully resolved until the targeted browser retest passes. BUG-03 and BUG-04 received limited visual spot-checks in user screenshots; exact viewport measurements and full interaction checks are still missing. See [`QA_RETEST.md`](QA_RETEST.md) for the current per-bug status and repeatable test matrix.
+
+| ID | Severity | Summary | Code status | Verification |
+| --- | --- | --- | --- | --- |
+| BUG-01 | High | Closed Now Playing panel reserves a 356 px desktop grid column | Fix implemented | Pending targeted verification |
+| BUG-02 | Medium | Rating/time headers misalign with track rows at 601–760 px | Fix implemented | Pending targeted verification |
+| BUG-03 | Medium–Low | Mobile Now Playing panel overlaps the bottom player bar | Fix implemented | Manual visual spot-check only; pending targeted verification |
+| BUG-04 | Low | Mobile header search shrinks and clips its placeholder | Fix implemented | Manual visual spot-check only; pending targeted verification |
+| BUG-05 | Medium–Low | Import flow accepts corrupt/non-audio files | Fix implemented | Pending corrupt/valid fixture retest |
 
 ### Outstanding test coverage
 
@@ -127,11 +130,11 @@ WAV import, drag-and-drop, folder import, end-to-end backup/restore, saving Edit
 2. This connected GitHub workflow does not provide a local shell/test runner with Node, Playwright, Chromium and the required test utilities. Browser QA was therefore performed separately through OpenCode/ego-browser; the detailed QA artefacts remain outside the repository.
 3. Upstream root `progress.md` says Phase 8 is complete, but the P7 receipt says Phase 8 was not done and current source search found no Document Picture-in-Picture implementation.
 4. No LICENSE file was found in the inspected upstream or fork root. Redistribution and release permission must be clarified before packaging a public release.
-5. Five browser QA bugs remain open; fix and regression-test them before treating this milestone line as stable.
+5. Five browser QA bugs have code remediations, but targeted verification is still pending; do not treat them as resolved before the retest.
 
 ## Next action
 
-First-pass remediations for BUG-01 through BUG-05 are committed on `redesign/qa-fixes`. A source-level review confirms the intended CSS breakpoint adjustments and import decode guard are present, but this review is not a substitute for browser execution. Next, use ego-browser to rerun the affected viewport checks and the valid/corrupt import fixture matrix, then perform M1–M3 regression testing. Do not begin M5 until the fixes pass and the outstanding verification scope has been reviewed.
+First-pass remediations for BUG-01 through BUG-05 are committed on `redesign/qa-fixes`. A manual backup/restore smoke check and visual app checks were performed on 27 December 2026; these do not replace the targeted defect retests. Next, follow `QA_RETEST.md`: rerun each bug at its specified viewport or fixture set, then perform M1–M3 regression and the expanded M4 metadata checks. Do not begin M5 until the fixes pass and the outstanding verification scope has been reviewed.
 
 ## Working decisions
 
