@@ -16,7 +16,9 @@
   const typeBytes=type=>type.startsWith('©')?new Uint8Array([0xa9,...[...type.slice(1)].map(c=>c.charCodeAt(0))]):enc(type);
   const atom=(type,payload)=>join(be(payload.length+8),typeBytes(type),payload);
   const dataAtom=value=>atom('data',join(be(1),be(0),enc(value)));
+  const dataAtomBytes=(value,kind=1)=>atom('data',join(be(kind),be(0),value));
   const item=(type,value)=>atom(type,dataAtom(value));
+  const itemBytes=(type,value,kind=1)=>atom(type,dataAtomBytes(value,kind));
   const commentBlock=(entries)=>{const vendor=enc('Plainsong test');return join(le(vendor.length),vendor,le(entries.length),...entries.map(x=>{const b=enc(x);return join(le(b.length),b);}));};
   const check=async(name,blob,expected)=>{
     try{const got=await PlainsongMetadataReader.read(blob);const ok=Object.entries(expected).every(([k,v])=>got[k]===v);lines.push((ok?'PASS ':'FAIL ')+name+(ok?'':' — '+JSON.stringify(got)));return ok;}
@@ -24,11 +26,17 @@
   };
   const flacComments=commentBlock(['TITLE=FLAC Fixture','ARTIST=Test Artist','ALBUM=Test Album']);
   const flac=join(enc('fLaC'),new Uint8Array([0x84,(flacComments.length>>>16)&255,(flacComments.length>>>8)&255,flacComments.length&255]),flacComments);
+  const picture=join(be(3),be(10),enc('image/jpeg'),be(0),be(1),be(1),be(24),be(0),be(256),new Uint8Array(256).fill(127));
+  const flacPicture=join(enc('fLaC'),new Uint8Array([0x86,(picture.length>>>16)&255,(picture.length>>>8)&255,picture.length&255]),picture);
   const opusComments=commentBlock(['TITLE=Opus Fixture','ARTIST=Ogg Artist','ALBUM=Ogg Album']);
   const packet=join(enc('OpusTags'),opusComments);
   const oggHead=new Uint8Array(28+packet.length);oggHead.set(enc('OggS'),0);oggHead[4]=0;oggHead[5]=2;oggHead[26]=1;oggHead[27]=packet.length;oggHead.set(packet,28);
+  const oggPage=(bytes,flags,sequence)=>{const page=new Uint8Array(28+bytes.length);page.set(enc('OggS'));page[5]=flags;page[18]=sequence&255;page[19]=(sequence>>>8)&255;page[20]=(sequence>>>16)&255;page[21]=(sequence>>>24)&255;page[26]=1;page[27]=bytes.length;page.set(bytes,28);return page;};
+  const continuedPacket=join(enc('OpusTags'),commentBlock(['TITLE=Continued Ogg Fixture','ARTIST=Paged Artist','COMMENT='+('x'.repeat(300))]));
+  const oggMultiPage=join(oggPage(continuedPacket.subarray(0,255),2,0),oggPage(continuedPacket.subarray(255),1,1));
   const disk=atom('disk',atom('data',join(be(0),be(0),new Uint8Array([0,0,0,2,0,1]))));
-  const ilst=atom('ilst',join(item('©nam','M4A Fixture'),item('©ART','MP4 Artist'),item('©alb','MP4 Album'),item('©gen','Hard Rock'),item('©day','2025-09-03'),item('©wrt','Myles Kennedy'),disk));
+  const utf16be=s=>{const a=[];for(const c of s)a.push((c.charCodeAt(0)>>8)&255,c.charCodeAt(0)&255);return new Uint8Array(a);};
+  const ilst=atom('ilst',join(itemBytes('©nam',utf16be('M4A Fixture'),2),item('©ART','MP4 Artist'),item('©alb','MP4 Album'),item('©gen','Hard Rock'),item('©day','2025-09-03'),item('©wrt','Myles Kennedy'),disk));
   const meta=atom('meta',join(new Uint8Array(4),ilst));
   const mp4=join(atom('ftyp',enc('M4A ')),atom('moov',atom('udta',meta)));
   const utf16=s=>{const a=[];for(const c of s)a.push(c.charCodeAt(0)&255,(c.charCodeAt(0)>>8)&255);return new Uint8Array(a);};
@@ -38,11 +46,14 @@
   const results=await Promise.all([
     check('FLAC Vorbis comments',new Blob([flac]),{title:'FLAC Fixture',artist:'Test Artist',album:'Test Album'}),
     check('Ogg Opus comments',new Blob([oggHead]),{title:'Opus Fixture',artist:'Ogg Artist',album:'Ogg Album'}),
+    check('Ogg continued packet across pages',new Blob([oggMultiPage]),{title:'Continued Ogg Fixture',artist:'Paged Artist'}),
+    Promise.resolve().then(async()=>{const got=await PlainsongMetadataReader.read(new Blob([flacPicture]));const ok=got.coverBlob instanceof Blob&&got.coverBlob.size===256&&got.coverBlob.type==='image/jpeg';lines.push((ok?'PASS ':'FAIL ')+'FLAC picture block extraction'+(ok?'':' — '+JSON.stringify({hasCover:!!got.coverBlob,size:got.coverBlob?.size,type:got.coverBlob?.type})));return ok;}),
     check('MP4/M4A atoms',new Blob([mp4]),{title:'M4A Fixture',artist:'MP4 Artist',album:'MP4 Album',genre:'Hard Rock',date:'2025-09-03',composer:'Myles Kennedy',disc:2}),
     Promise.resolve().then(()=>{const got=PlainsongMetadataReader.readTXXXLyrics(txxxUtf8);const ok=got==='Lyrics from TXXX UTF-8';lines.push((ok?'PASS ':'FAIL ')+'TXXX USLT UTF-8'+(ok?'':' — '+JSON.stringify(got)));return ok;}),
     Promise.resolve().then(()=>{const got=PlainsongMetadataReader.readTXXXLyrics(txxxUtf16);const ok=got==='Lyrics';lines.push((ok?'PASS ':'FAIL ')+'TXXX USLT UTF-16'+(ok?'':' — '+JSON.stringify(got)));return ok;}),
     Promise.resolve().then(()=>{const got=PlainsongMetadataReader.readTXXXLyrics(txxxOther);const ok=got==='';lines.push((ok?'PASS ':'FAIL ')+'Ignore unrelated TXXX'+(ok?'':' — '+JSON.stringify(got)));return ok;}),
-    check('Unsupported input returns empty metadata',new Blob([enc('not audio')]),{})
+    check('Unsupported input returns empty metadata',new Blob([enc('not audio')]),{}),
+    check('Malformed MP4 atom returns safely',new Blob([join(enc('0000'),enc('ftyp'),be(1000),enc('moov'))]),{})
   ]);
   lines.push('\n'+results.filter(Boolean).length+'/'+results.length+' tests passed');
   out.textContent=lines.join('\n');
