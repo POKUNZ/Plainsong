@@ -18,6 +18,14 @@ The emphasis is deliberately different from a feature-by-feature patch log. The 
 
 The upstream project documents its feature phases and remains the source of the inherited application. This fork documents a separate line of work: an audited redesign, its implementation decisions, user-verified acceptance checkpoints, and the regression still left to do. Existing upstream work is credited rather than presented as newly authored here.
 
+## Upstream foundation and fork changes
+
+This fork builds on the original [Schmovement/Plainsong](https://github.com/Schmovement), rather than replacing it from scratch.
+
+- **Inherited from upstream:** the core browser-based player, local audio import, library and playlists, queue/playback controls, equalizer, visualizer, online discovery, lyrics, and backup/restore.
+- **Changed or added in this fork:** the Catppuccin visual redesign and interface refinements; expanded local-library and album workflows; broader embedded metadata reading (MP3, FLAC, OGG, Opus, and M4A); metadata editing improvements; safer bulk song and album removal; and the ongoing M3U/M3U8 playlist-import workflow.
+- **Approach:** preserve useful upstream behaviour and data compatibility where possible, then improve the experience incrementally through documented milestones and browser verification.
+
 ## At a glance
 
 - **Local-first playback** — import audio files or folders from your device.
