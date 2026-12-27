@@ -2139,9 +2139,8 @@
       const ids = [...LIBSEL].filter(id => S.tracks.has(id));
       if (!ids.length) { toast('Select at least one song.'); return; }
       if (S.restoreBusy || S.restoring || S.backupBusy || DB.lock) { toast('A backup or restore is running. Try again when it finishes.', 3200); return; }
-      const count = ids.length;
+      const count = ids.length, epoch = S.epoch;
       if (!await confirmBox(`Remove ${count} selected song${count === 1 ? '' : 's'} from your library? Their audio files and playlist entries will also be removed.`, 'Remove selected')) return;
-      const epoch = S.epoch;
       if (epoch !== S.epoch || S.restoreBusy || S.restoring || S.backupBusy || DB.lock) { toast('The library changed or a backup/restore started. Nothing was removed.', 3600); return; }
       let removed = 0, failed = 0;
       for (const id of ids) {
