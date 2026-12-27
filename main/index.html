@@ -880,7 +880,8 @@
     }
     function setTab(tab, open) {
       S.npTab = tab;
-      $$('#npTabs button').forEach(b => { const on = b.dataset.tab === tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+      document.body.classList.toggle('np-lyrics', tab === 'lyrics');
+      $('#npTabs button').forEach(b => { const on = b.dataset.tab === tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
       if (open) document.body.classList.add('np-open');
       renderNP(); if (open) setTimeout(() => { sizeMeter(); startMeter(); }, 240); saveSession();
     }
@@ -3148,7 +3149,8 @@
       S.queue = (ss.queue || []).filter(id => T(id)); S.orig = (ss.orig || S.queue).filter(id => T(id));
       S.qi = S.queue.length ? Math.max(0, S.queue.indexOf(curId)) : -1;
       applyVol(); applyRate(); syncSpeed(); syncModes();
-      $$('#npTabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === S.npTab));
+      document.body.classList.toggle('np-lyrics', S.npTab === 'lyrics');
+      $('#npTabs button').forEach(b => { const on = b.dataset.tab === S.npTab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
       let loading;
       if (S.queue.length) { S.resume = ss.time || 0; loading = loadCurrent(false); }
       if (ss.np && innerWidth > 1100) document.body.classList.add('np-open');
