@@ -43,7 +43,7 @@ Feature availability can vary by browser and by the source of a track. The curre
 
 ## Screenshots
 
-The following screenshots show the redesigned library and player interface. They are captured from the local browser build.
+The following screenshots show the **redesigned Plainsong library and player interface implemented during M1–M6**. They were captured from the local browser build and represent the current state of the redesign before the planned M10 UI/UX polish, responsive design, and accessibility improvements. These screenshots are a reference to the current implementation, not the final M10 interface.
 
 ### Dark theme
 
