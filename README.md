@@ -51,7 +51,7 @@ No build or dependency installation is required by the current source.
 
 This `main` branch is the baseline branch of the fork. Redesign implementation and milestone-specific work are developed on separate `redesign/*` branches so experimental changes can be reviewed before any integration into `main`.
 
-For the active redesign roadmap, implementation notes, and verification status, see the README and progress documents on the relevant redesign branch.
+For the active redesign roadmap, implementation notes, and verification status, see the [current redesign branch](https://github.com/POKUNZ/Plainsong/tree/redesign/milestone-7-playlist-integration) and its [README](https://github.com/POKUNZ/Plainsong/blob/redesign/milestone-7-playlist-integration/README.md).
 
 ## Licensing
 
