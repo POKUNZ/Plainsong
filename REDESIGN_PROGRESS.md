@@ -49,6 +49,11 @@ The first M6 issue was the Now Playing side panel showing the artwork/details/vi
 
 These are limited user-run observations, not full M6 acceptance or release sign-off. See [`M6_PLAN.md`](M6_PLAN.md) for the remaining checklist.
 
+
+### M6.3 — Bulk Library removal (new user-requested scope)
+
+The user reported that removing several songs currently requires deleting them one by one, which is too time-consuming. Add a bulk-removal workflow to M6: multi-select tracks, Select All for the clearly defined visible set, selected-count feedback, and one confirmed Remove from Library action. Reuse the existing safe M5 removal implementation rather than introducing a second deletion path. Browser acceptance must cover cancellation, successful multi-track removal after reload, unaffected metadata/playlists/tracks, and failure consistency. See `M6_PLAN.md`.
+
 ## M5 completion checkpoint — 27 December 2026
 
 The user confirmed M5 complete after the following local-browser checks:
