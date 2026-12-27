@@ -2,7 +2,7 @@
 
 **Milestone:** M1 — visual identity and reusable design system  
 **Current visual identity:** Catppuccin Mocha (dark) / Catppuccin Latte (light)  
-**Status:** M1 accepted; visual token refresh is being applied incrementally on the M6 branch.
+**Status:** M1 accepted; Catppuccin theme tokens are implemented on the M6 branch and awaiting user browser verification.
 
 ## Design intent
 
