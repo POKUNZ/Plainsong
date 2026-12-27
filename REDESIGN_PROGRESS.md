@@ -13,7 +13,7 @@
 | M1 | Visual identity and reusable design system | **Completed** — visual system and desktop checks accepted; regression coverage tracked separately for M7. |
 | M2 | Main interface and navigation redesign | **Completed** — core interface and navigation work accepted; regression coverage tracked separately for M7. |
 | M3 | Local library experience | **Completed** — local library, real FLAC/M4A imports, and album grouping accepted; broader regression tracked separately for M7. |
-| M4 | Metadata intelligence (embedded tags) | **Completed — MP3, FLAC, OGG, Opus, and M4A reader; 4/4 smoke tests and seven real music files verified. Broader malformed-tag cleanup can be handled externally with Mp3tag; MusicBrainz / Cover Art Archive remain future scope. |
+| M4 | Metadata intelligence (embedded tags) | **Completed — MP3, FLAC, OGG, Opus, and M4A reader; 4/4 smoke tests and seven real music files verified. Broader malformed-tag cleanup can be handled externally with Mp3tag; MusicBrainz / Cover Art Archive remain future scope.** |
 | M5 | Metadata editor and library management | **Completed — user verified Settings, playback speed, A–B loop, editors, removal, backup/restore, and 1920×1080 layout; Sleep Timer removed.** |
 | M6 | Playback experience | **In progress — M6.0 implemented; basic Lyrics-panel layout confirmed in the local browser; remaining acceptance checks open** |
 | M7 | Regression, optimization and release preparation | Not started |
@@ -115,7 +115,6 @@ BUG-03 (mobile Now Playing overlap) and BUG-04 (mobile search width) are deferre
 - Keep local files as the primary music source. No SoundCloud/TIDAL/Qobuz streaming backend is planned.
 - Catppuccin Mocha is the current dark visual identity, with Catppuccin Latte for light mode. Monochrome was an early reference for restrained layout, not the final visual identity or a code/backend dependency.
 - Keep MusicBrainz and Cover Art Archive integration as future M4 work.
-- Use Catppuccin Mocha as the default dark visual identity and Catppuccin Latte for light mode; preserve the existing semantic CSS token names and custom color controls.
 - Preserve the existing IndexedDB schema and backup format unless compatibility testing demonstrates a necessary change.
 - M5 will first audit existing Edit info, Edit cover, and Remove from library flows before adding capabilities.
 - Do not touch `main` or merge milestone branches without explicit authorization.
