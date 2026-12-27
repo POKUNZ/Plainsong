@@ -1198,6 +1198,18 @@ body.np-open .np {
   display: none
 }
 
+/* M6.0: give the Lyrics tab the full Now Playing reading area. */
+body.np-lyrics .np-art,
+body.np-lyrics .np-meta,
+body.np-lyrics .meter,
+body.np-lyrics .viz {
+  display: none;
+}
+
+body.np-lyrics .np-body {
+  margin-top: 0;
+}
+
 .np-body {
   flex: 1 1 0;
   min-height: 0;
