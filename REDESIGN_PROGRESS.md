@@ -1,7 +1,7 @@
 # Plainsong redesign progress
 
 **Repository:** [POKUNZ/Plainsong](https://github.com/POKUNZ/Plainsong)  
-**Working branch:** `redesign/milestone-4-metadata-intelligence`  
+**Current remediation branch:** `redesign/qa-fixes` (branched from `redesign/milestone-4-metadata-intelligence`)  
 **Direction:** local-first music library and player; modern, minimal, album-focused interface inspired by Monochrome.  
 **Rule:** do not modify the application implementation until the legacy baseline and compatibility constraints are understood.
 
@@ -120,7 +120,7 @@ WAV import, drag-and-drop, folder import, end-to-end backup/restore, saving Edit
 
 ## Next action
 
-First-pass remediations for BUG-01 through BUG-05 are committed on `redesign/qa-fixes`; no browser re-verification has been claimed. Next, use ego-browser to rerun the affected viewport checks and the valid/corrupt import fixture matrix, then perform M1–M3 regression testing. Do not begin M5 until the fixes pass and the outstanding verification scope has been reviewed.
+First-pass remediations for BUG-01 through BUG-05 are committed on `redesign/qa-fixes`. A source-level review confirms the intended CSS breakpoint adjustments and import decode guard are present, but this review is not a substitute for browser execution. Next, use ego-browser to rerun the affected viewport checks and the valid/corrupt import fixture matrix, then perform M1–M3 regression testing. Do not begin M5 until the fixes pass and the outstanding verification scope has been reviewed.
 
 ## Working decisions
 
