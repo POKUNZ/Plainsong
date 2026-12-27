@@ -1361,6 +1361,7 @@
             <option value="count"${v.groupSort === 'count' ? ' selected' : ''}>Most songs</option>
             <option value="recent"${v.groupSort === 'recent' ? ' selected' : ''}>Recently added</option>
           </select>
+          ${isA ? `<select id="groupAlbumRemove" aria-label="Choose album to remove"><option value="">Choose album to remove…</option>${[...groupBy(albumKey).entries()].sort((a,b) => String(a[1][0]?.album || '').localeCompare(String(b[1][0]?.album || ''))).map(([key, ts]) => `<option value="${esc(key)}">${esc(ts[0].album || 'Unknown album')} · ${ts.length} song${ts.length === 1 ? '' : 's'}</option>`).join('')}</select><button class="btn danger album-remove-action" data-act="removeAlbumSelected" disabled>Remove album</button>` : ''}
         </div><p class="sub mono group-count" id="groupCount" role="status" aria-live="polite"></p><div id="groupGrid"></div>`;
       } else if (tab === 'playlists') {
         v.psig = smartTabSig();
@@ -1403,7 +1404,7 @@
       grid.innerHTML = filtered.length ? `<div class="cards grid">${filtered.map(([key, ts]) => {
         const t0 = ts.find(t => t.cover) || ts[0], label = isA ? t0.album : t0.artist;
         const sub = isA ? (uniq(ts.map(t => t.artist)).length > 1 ? 'Various artists' : t0.artist) : `${ts.length} song${ts.length === 1 ? '' : 's'}`;
-        return `<div class="card" tabindex="0" data-act="${isA ? 'openAlbum' : 'openArtist'}" data-key="${esc(key)}"><div class="card-art">${cov({ ...t0, title: label }, isA ? '' : 'round')}<span class="card-play">${ico('play', 18)}</span>${isA ? `<button class="album-remove" type="button" data-act="removeAlbum" data-key="${esc(key)}" aria-label="Remove album ${esc(label)}" title="Remove album">${ico('trash', 16)}</button>` : ''}</div><div class="card-t">${esc(label)}</div><div class="card-s">${esc(sub)}</div></div>`;
+        return `<div class="card" tabindex="0" data-act="${isA ? 'openAlbum' : 'openArtist'}" data-key="${esc(key)}"><div class="card-art">${cov({ ...t0, title: label }, isA ? '' : 'round')}<span class="card-play">${ico('play', 18)}</span></div><div class="card-t">${esc(label)}</div><div class="card-s">${esc(sub)}</div></div>`;
       }).join('')}</div>` : (q ? '<div class="empty">No matching groups. Try a different search.</div>' : emptyLib());
     }
     function fillSongs() {
@@ -2898,6 +2899,7 @@
         case 'libSelectClear': LIBSEL.clear(); refresh(); break;
         case 'libBulkRemove': await removeSelectedTracks(); break;
         case 'removeAlbum': e.stopPropagation(); await removeAlbum(d.key); break;
+        case 'removeAlbumSelected': { const key = $('#groupAlbumRemove')?.value; if (key) await removeAlbum(key); break; }
         case 'more': { const r = a.getBoundingClientRect(); const c = a.closest('[data-ctx]'); openTrackMenu(tidOf(a), r.right, r.bottom, c ? c.dataset.ctx : ''); break; }
         case 'playList': { const ids = S.lists[+d.list]; if (ids && ids.length) playList(ids, 0, { shuffle: !!d.shuffle }); break; }
         case 'libTab': S.view.tab = d.tab; render(); break;
