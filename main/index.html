@@ -297,6 +297,7 @@
         else if (id === 'TRCK' || id === 'TRK') out.track = parseInt(cleanText(body.subarray(1), body[0])) || 0;
         else if ((id === 'APIC' || id === 'PIC') && !out.coverBlob) { try { const bl = parseAPIC(body, ver); if (bl.size > 100) out.coverBlob = bl; } catch (e) { } }
         else if ((id === 'USLT' || id === 'ULT') && !out.lyrics) { try { const enc = body[0]; const i = skipTerm(body, 4, enc); out.lyrics = decodeText(body.subarray(i), enc).replace(/\0+$/, '').trim(); } catch (e) { } }
+        else if (id === 'TXXX' && !out.lyrics && window.PlainsongMetadataReader) { try { out.lyrics = window.PlainsongMetadataReader.readTXXXLyrics(body); } catch (e) { } }
       }
     }
     async function readTags(file) {
