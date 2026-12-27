@@ -26,9 +26,9 @@ These existing paths should be audited and tested before they are rewritten.
 - [ ] Keep source audio bytes and embedded tags unchanged.
 
 ### M5.2 — Expand editable metadata
-- [ ] Evaluate and expose the M4 fields that are already imported: release date, composer, track number, and disc number.
-- [ ] Preserve the original imported values on first edit and provide a safe revert-to-originals path.
-- [ ] Define consistent validation and display formatting for numeric fields without silently truncating user input.
+- [x] Expose the M4 fields already imported: release date, composer, track number, and disc number (source implementation added; browser verification pending).
+- [x] Extend the one-time original metadata snapshot to include the expanded fields while retaining legacy four-field snapshots (source implementation added; browser verification pending).
+- [x] Add positive-whole-number validation for track/disc inputs and refuse invalid values without truncation (source implementation added; browser verification pending).
 - [ ] Keep the existing track record shape and backup compatibility; do not add an IndexedDB schema migration without evidence it is required.
 
 ### M5.3 — Library management
