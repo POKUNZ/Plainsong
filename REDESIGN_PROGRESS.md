@@ -28,6 +28,7 @@ The current application already includes Edit info, Edit cover, and Remove from 
 - [x] Remove Sound from the Now Playing tabs; keep Up next and Lyrics focused on listening context.
 - [x] Move Equalizer presets/bands and playback controls (speed, A–B loop, sleep timer) into Settings, grouped as Audio & Sound and Playback.
 - [ ] Browser-check Settings dialog, equalizer preset/custom controls, playback controls, focus return, and desktop/iPad layouts.
+- [x] Harden remove-from-library source handling so a failed IndexedDB delete restores the in-memory track and incomplete blob/playlist cleanup is surfaced to the user; browser verification remains pending.
 - [ ] Decide whether the visualizer selector should also move into Settings after usability review; the live visualizer remains in Now Playing for now.
 
 ## QA checkpoint — 27 December 2026
