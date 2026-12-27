@@ -18,6 +18,20 @@
 | M6 | Playback experience | Not started |
 | M7 | Regression, optimization and release preparation | Not started |
 
+
+## M5 user-run browser checkpoint — 27 December 2026
+
+- [x] Edit Info dialog opened and all eight fields were visible with the selected track's metadata.
+- [x] Edit Info save, reload persistence, and Revert to originals were confirmed by the user.
+- [x] Edit Cover flow opened; image selection, save, reload persistence, and Revert to original were confirmed by the user.
+- [x] Remove from Library confirmation was inspected; one selected track was removed and remained absent after reload.
+- [x] Playback remained functional after removal; Spacebar play/pause was also confirmed working.
+- [ ] Settings dialog and moved Audio & Sound/Playback controls still need browser verification.
+- [ ] Backup/restore compatibility and broader playlist, queue, current-track, and stored-audio-blob regression remain open.
+- [ ] Basic iPad/tablet layout check remains open.
+
+These are user-reported browser observations from the current local M5 branch. They verify the tested paths only and do not constitute full M5 acceptance or release sign-off.
+
 ## M5 starting audit
 
 The current application already includes Edit info, Edit cover, and Remove from library. M5 is extending these existing paths rather than recreating them. The Sound tab has also been removed from Now Playing; Equalizer and playback controls now live in a dedicated Settings dialog. The Edit info dialog now exposes title, artist, album, genre, release date, composer, track number, and disc number. Original snapshots and the strict backup reader were extended additively; legacy four-field `origMeta` snapshots remain accepted. This is source implementation only until the browser edit/revert and backup/restore checks pass. See [`M5_PLAN.md`](M5_PLAN.md).
