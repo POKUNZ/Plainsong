@@ -1750,13 +1750,24 @@
       render();
     }
 
-    /* ---- Phase 3A: song info editor (title, artist, album, genre) ----
-       The effective values stay in the track record's own title/artist/album/genre fields, so every list, search, sort, queue, backup and older restore keeps working.
-       The FIRST save also stores a one-time snapshot of the values as they were before it in t.origMeta = {title, artist, album, genre} (all text); it is never
-       rewritten afterwards, and "Revert to originals" copies it back. Nothing here touches the audio Blob, the file's own tags, id, url, queue, playlists, likes,
-       plays, timestamps or duration. Saved web songs can be edited too; songs that are only shown (not in the library) cannot. Contract: BACKUP_FORMAT.md. */
-    const META = { fields: ['title', 'artist', 'album', 'genre'], label: { title: 'Title', artist: 'Artist', album: 'Album', genre: 'Genre' }, max: { title: 200, artist: 200, album: 200, genre: 80 }, dflt: { artist: 'Unknown artist', album: 'Unknown album' } };
-    const metaOf = t => ({ title: t.title, artist: t.artist, album: t.album, genre: typeof t.genre === 'string' ? t.genre : '' });
+    /* ---- M5: editable library metadata ----
+       Values remain on the existing track record so lists, grouping, search, queue and backups keep using the same fields.
+       The first save captures a one-time original snapshot. Edits are library-side only: audio bytes and embedded file tags are never rewritten. */
+    const META = {
+      fields: ['title', 'artist', 'album', 'genre', 'date', 'composer', 'track', 'disc'],
+      label: { title: 'Title', artist: 'Artist', album: 'Album', genre: 'Genre', date: 'Release date', composer: 'Composer', track: 'Track number', disc: 'Disc number' },
+      max: { title: 200, artist: 200, album: 200, genre: 80, date: 40, composer: 200, track: 5, disc: 3 },
+      numeric: ['track', 'disc'],
+      dflt: { artist: 'Unknown artist', album: 'Unknown album' }
+    };
+    const metaOf = t => ({
+      title: t.title, artist: t.artist, album: t.album,
+      genre: typeof t.genre === 'string' ? t.genre : '',
+      date: typeof t.date === 'string' ? t.date : '',
+      composer: typeof t.composer === 'string' ? t.composer : '',
+      track: Number.isInteger(t.track) && t.track > 0 ? String(t.track) : '',
+      disc: Number.isInteger(t.disc) && t.disc > 0 ? String(t.disc) : ''
+    });
     const metaEdited = t => !!(t.origMeta && META.fields.some(f => metaOf(t)[f] !== t.origMeta[f]));
     const metaWell = s => s.replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, '\uFFFD');
     // control and invisible direction characters become spaces, runs of spaces collapse, ends are trimmed; too long is REFUSED, never silently cut
@@ -1771,6 +1782,9 @@
       for (const f of META.fields) {
         next[f] = metaClean(vals[f]);
         if (next[f].length > META.max[f]) return { ok: false, field: f, msg: `${META.label[f]} is too long (at most ${META.max[f]} characters). Nothing was saved.` };
+        if (META.numeric.includes(f) && next[f] && (!/^[1-9]\\d*$/.test(next[f]) || !Number.isSafeInteger(Number(next[f])))) {
+          return { ok: false, field: f, msg: `${META.label[f]} must be a positive whole number. Nothing was saved.` };
+        }
       }
       if (!next.title) return { ok: false, field: 'title', msg: 'Title can’t be empty.' };
       if (!next.artist) next.artist = META.dflt.artist; if (!next.album) next.album = META.dflt.album;
@@ -1779,7 +1793,13 @@
       const before = { ...cur };
       // the same change applied to a CLONE (what is written) and, once that write is durable, to the shared record: only this editor's own fields, never a whole stale copy
       const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
-      const apply = o => { if (!has(o, 'origMeta')) o.origMeta = { ...cur }; o.title = next.title; o.artist = next.artist; o.album = next.album; if (next.genre) o.genre = next.genre; else delete o.genre; };
+      const apply = o => {
+        if (!has(o, 'origMeta')) o.origMeta = { ...cur };
+        else for (const f of META.fields) if (!has(o.origMeta, f)) o.origMeta[f] = cur[f];
+        o.title = next.title; o.artist = next.artist; o.album = next.album;
+        for (const f of ['genre', 'date', 'composer']) { if (next[f]) o[f] = next[f]; else delete o[f]; }
+        for (const f of META.numeric) { if (next[f]) o[f] = Number(next[f]); else delete o[f]; }
+      };
       return trackWrite(tid, async () => {
         // the queue made this wait for earlier writes of the song: re-check that the editor's basis still holds
         if (S.tracks.get(tid) !== t) return { ok: false, msg: 'This song is no longer in your library. Nothing was saved.' };
@@ -1873,7 +1893,8 @@
     function openMetaEditor(tid) {
       const t0 = S.tracks.get(tid); if (!t0) return;
       if (S.restoreBusy || S.restoring || S.backupBusy) { toast('A backup or restore is running. Try editing again when it finishes.', 3200); return; }
-      const base = metaOf(t0), epoch = S.epoch, orig = t0.origMeta ? { ...t0.origMeta } : null;
+      const base = metaOf(t0), epoch = S.epoch;
+      const orig = t0.origMeta ? Object.fromEntries(META.fields.map(f => [f, Object.prototype.hasOwnProperty.call(t0.origMeta, f) ? String(t0.origMeta[f] ?? '') : base[f]])) : null;
       const d = dialog(`<h3>Edit song info</h3><form id="metaForm" class="meta-form" autocomplete="off" novalidate>${META.fields.map(f => `<label class="meta-l" for="meta_${f}">${META.label[f]}</label><input id="meta_${f}" data-f="${f}" type="text" maxlength="${META.max[f]}" spellcheck="false" autocomplete="off">`).join('')}
         <p class="meta-note">This only changes how the song is shown in Plainsong. The audio file and the tags inside it are never changed.</p>
         <div id="metaOrig" class="meta-orig"></div><div id="metaErr" class="meta-err" role="alert" aria-live="assertive"></div>
