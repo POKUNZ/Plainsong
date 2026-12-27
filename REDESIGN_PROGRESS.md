@@ -27,19 +27,22 @@
 - [x] Inspect backup format, detailed ledger and test harness documentation.
 - [x] Record the Phase 7 / Phase 8 discrepancy; correct the fork's root phase summary.
 - [x] Add `AUDIT.md` with architecture findings and compatibility constraints.
-- [ ] Obtain the exact preserved `plainsong-checkpoint-p7-c1.zip` and external identity/verification record.
-- [ ] Run the fourteen-suite matrix from a fresh extraction of that exact candidate.
-- [ ] Reconcile the result and licensing/redistribution status with the project owner.
+- [x] Inspect the upstream P7 promotion receipt and external SHA-256 record.
+- [x] Confirm the upstream and fork `main/` directory tree hashes match.
+- [ ] Obtain the external P7 ZIP if available and independently verify its identity.
+- [ ] Run a fork-specific fresh-extract regression matrix in a suitable local environment.
+- [ ] Reconcile the contradictory Phase 8 claim and licensing/redistribution status.
 
 ## Current blockers
 
-1. The detailed project ledger says the Phase 7 candidate's fresh-extract fourteen-suite matrix is pending. The evidence README requires the exact preserved candidate archive; it is not present in the inspected repository evidence directory.
-2. The current connected GitHub workflow does not provide a local shell/test runner with Node, Playwright, Chromium and the required test utilities. No test result is claimed.
-3. No LICENSE file was found in the inspected upstream or fork root. Redistribution and release permission must be clarified before packaging a public release.
+1. Upstream reports P7 promoted and records a completed fresh-extract matrix (4,008/4,011, with exactly three historical failures). The receipt supersedes the pre-promotion wording in the archived ledger. The actual 29,166,161-byte ZIP is not present in the inspected Git tree or Releases list, so this fork has not independently verified the archive.
+2. This connected GitHub workflow does not provide a local shell/test runner with Node, Playwright, Chromium and the required test utilities. No fork-side test result is claimed.
+3. Upstream root `progress.md` says Phase 8 is complete, but the P7 receipt says Phase 8 was not done and current source search found no Document Picture-in-Picture implementation.
+4. No LICENSE file was found in the inspected upstream or fork root. Redistribution and release permission must be clarified before packaging a public release.
 
 ## Next action
 
-Preserve and verify the exact Phase 7 candidate archive and its external identity record. Then run `main/tests/run_matrix.sh` once against a fresh extraction, with evidence stored outside the project tree. Do not edit the frozen candidate before this gate. Keep the three documented original-suite legacy failures exact; do not weaken the tests.
+Continue with source-based M1 planning and design-system preparation on an isolated redesign branch, using the tracked `main/` source (whose tree hash matches upstream). Keep the frozen upstream checkpoint evidence separate; do not claim an independent matrix pass. Preserve the three historical failures exactly and do not weaken the tests.
 
 ## Working decisions
 
