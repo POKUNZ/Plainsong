@@ -113,7 +113,7 @@ BUG-03 (mobile Now Playing overlap) and BUG-04 (mobile search width) are deferre
 ## Working decisions
 
 - Keep local files as the primary music source. No SoundCloud/TIDAL/Qobuz streaming backend is planned.
-- Treat Monochrome as a visual/interaction reference, not a code or backend dependency.
+- Catppuccin Mocha is the current dark visual identity, with Catppuccin Latte for light mode. Monochrome was an early reference for restrained layout, not the final visual identity or a code/backend dependency.
 - Keep MusicBrainz and Cover Art Archive integration as future M4 work.
 - Use Catppuccin Mocha as the default dark visual identity and Catppuccin Latte for light mode; preserve the existing semantic CSS token names and custom color controls.
 - Preserve the existing IndexedDB schema and backup format unless compatibility testing demonstrates a necessary change.
