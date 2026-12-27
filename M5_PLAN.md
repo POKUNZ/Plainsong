@@ -5,6 +5,10 @@
 **Target devices:** laptop and desktop monitor first; iPad/tablet as a secondary responsive check. Phone-specific refinement is deferred.  
 **Compatibility rule:** preserve the existing IndexedDB stores, track IDs, audio blobs, queue, playlists, and backup format unless a separately reviewed migration is justified.
 
+## Contribution note
+
+M5 feature direction and implementation were led by POKUNZ. The work was guided by feature clarifications from Schmovement and additional requirements and ideas defined by POKUNZ, while extending and hardening existing application functionality rather than claiming a from-scratch rewrite. OpenCode provided QA/testing assistance; that assistance is not authorship of the implementation.
+
 ## Existing functionality found during the M5 source audit
 
 M5 is not starting from zero. The current application already contains:
