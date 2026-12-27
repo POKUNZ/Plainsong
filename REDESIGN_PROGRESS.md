@@ -10,7 +10,7 @@
 | Milestone | Scope | Status |
 | --- | --- | --- |
 | M0 | Source audit, baseline verification, project documentation and README | **Completed — canonical P7 archive hash and ZIP integrity verified; upstream test receipt accepted, matrix not rerun independently.** |
-| M1 | Visual identity and reusable design system | **Completed** — visual system and desktop checks accepted; regression coverage tracked separately for M7. |
+| M1 | Visual identity and reusable design system | **Completed** — visual system and desktop checks accepted; regression coverage tracked separately for M8. |
 | M2 | Main interface and navigation redesign | **Completed** — core interface and navigation work accepted; regression coverage tracked separately for M7. |
 | M3 | Local library experience | **Completed** — local library, real FLAC/M4A imports, and album grouping accepted; broader regression tracked separately for M7. |
 | M4 | Metadata intelligence (embedded tags) | **Completed — MP3, FLAC, OGG, Opus, and M4A reader; 4/4 smoke tests and seven real music files verified. Broader malformed-tag cleanup can be handled externally with Mp3tag; MusicBrainz / Cover Art Archive remain future scope.** |
