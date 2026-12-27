@@ -2541,3 +2541,69 @@ body {
   .settings-section .snd-row { align-items: stretch; flex-direction: column; }
   .settings-section .snd-row select { width: 100%; }
 }
+
+
+/* ==========================================================
+   Catppuccin finish — consistent interactive accent surfaces
+   Keep artwork-generated cover colors untouched.
+   ========================================================== */
+:root {
+  --accent-soft: rgba(203, 166, 247, .16);
+  --accent-border: rgba(203, 166, 247, .34);
+  --overlay: rgba(17, 17, 27, .62);
+}
+:root[data-theme="light"] {
+  --accent-soft: rgba(136, 57, 239, .12);
+  --accent-border: rgba(136, 57, 239, .28);
+  --overlay: rgba(76, 79, 105, .48);
+}
+
+/* Use the palette accent consistently for selected and primary controls. */
+.btn.primary,
+.play-btn,
+.card-play,
+.side-foot .btn.primary,
+.chip.on,
+.vopt input:checked + span {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.btn.primary,
+.play-btn,
+.card-play,
+.side-foot .btn.primary {
+  border-color: transparent;
+}
+.nav button.on .ico,
+.icon-btn.on,
+.row.playing .r-t,
+.qrow.playing .r-t,
+.ll.on {
+  color: var(--accent-text);
+}
+.row.playing,
+.qrow.playing,
+.tabs button.on {
+  background: var(--accent-soft);
+}
+.search input:focus,
+.group-toolbar input:focus,
+.group-toolbar select:focus,
+.toolbar input:focus,
+.toolbar select:focus {
+  border-color: var(--accent-border);
+}
+.r-btn,
+.bars {
+  background: var(--overlay);
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
