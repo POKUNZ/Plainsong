@@ -141,4 +141,4 @@ Third-party services and their content remain subject to their own terms and pol
 
 ## Status
 
-The redesign is at the preparation and audit stage. Existing features are being reviewed before the interface or application architecture is changed. Documentation and feature claims will be updated as implementation and verification progress.
+The redesign is being implemented in isolated milestone branches. M1 establishes the visual system, M2 refreshes the application shell, and M3 improves local album and artist browsing with live filtering and sorting. Browser-based visual and interaction verification is still pending; these changes should be treated as implemented but not yet fully verified.
