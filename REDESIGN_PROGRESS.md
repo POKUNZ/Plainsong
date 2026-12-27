@@ -52,7 +52,18 @@
 - [ ] Verify navigation, search, playlist actions, theme switching, and responsive breakpoints in a browser.
 - [ ] Review screenshots at desktop, tablet, and phone widths and refine any overflow.
 
-## M3 checklist\n\n- [x] Inspect existing local library views, grouping keys, track list renderer, and delegated event handlers before changing the UI.\n- [x] Add live filtering for album and artist collections.\n- [x] Add sorting by name, collection size, and most recently added content.\n- [x] Add accessible result counts and explicit no-match states.\n- [x] Keep existing album/artist route actions and local track records unchanged.\n- [x] Add responsive styling for the new collection controls.\n- [ ] Verify album and artist filtering/sorting with real library data in a browser.\n- [ ] Review desktop, tablet, and phone layouts; verify empty and one-item collections.\n\n## M4 checklist
+## M3 checklist
+
+- [x] Inspect existing local library views, grouping keys, track list renderer, and delegated event handlers before changing the UI.
+- [x] Add live filtering for album and artist collections.
+- [x] Add sorting by name, collection size, and most recently added content.
+- [x] Add accessible result counts and explicit no-match states.
+- [x] Keep existing album/artist route actions and local track records unchanged.
+- [x] Add responsive styling for the new collection controls.
+- [ ] Verify album and artist filtering/sorting with real library data in a browser.
+- [ ] Review desktop, tablet, and phone layouts; verify empty and one-item collections.
+
+## M4 checklist
 
 - [x] Audit the existing ID3v2/ID3v1 reader, import fallback order, and IndexedDB track record shape.
 - [x] Add a separate read-only metadata reader for FLAC Vorbis Comments, Ogg Vorbis/Opus comments, and common MP4/M4A metadata atoms.
